@@ -1,0 +1,45 @@
+# Action: nuitka
+
+`Kings-Platform/KingsActions/actions/nuitka@v2`
+
+Builds the Windows `.exe` with Nuitka from the repo's entry module, found from the `pyproject.toml`
+project name. Needs a Windows runner and the dependencies already installed (see [build](Action-build)).
+
+The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__company__`,
+`__description__` and `__copyright__`.
+
+## Inputs
+
+| Name | Required | Default | Description |
+|---|---|---|---|
+| `path` | No | `'.'` | Repo root (where `pyproject.toml` lives) |
+| `python` | No | `'python'` | Interpreter to use (the `python` output of [build](Action-build)) |
+| `plugins` | No | `''` | Space-separated Nuitka plugins (e.g. `pyqt6`) |
+| `console-mode` | No | `'disable'` | `--windows-console-mode`: `disable`, `attach`, `force` or `hide` |
+| `include-data-dir` | No | `''` | Space-separated `<source>=<target>` dirs; `{entry}` = entry module name |
+| `include-package-data` | No | `''` | Space-separated packages whose data files to embed |
+| `extra-args` | No | `''` | Extra Nuitka arguments, appended before the entry module |
+
+## Outputs
+
+| Name | Description |
+|---|---|
+| `app-name` | App name (`__app_name__`) |
+| `exe-path` | Path of the generated `.exe` |
+
+## Usage
+
+```yaml
+- id: build
+  uses: Kings-Platform/KingsActions/actions/build@v2
+- id: exe
+  uses: Kings-Platform/KingsActions/actions/nuitka@v2
+  with:
+    python: ${{ steps.build.outputs.python }}
+    include-data-dir: '{entry}/assets={entry}/assets'
+    extra-args: '--include-module=my_plugin'
+```
+
+> [!WARNING]
+> `extra-args` is POSIX shell-quoted on every OS, Windows included: quote values with spaces and use
+> forward slashes in paths.
