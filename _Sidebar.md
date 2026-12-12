@@ -28,6 +28,7 @@
 - [workflow-audit](Workflow-workflow-audit)
 - [dev-dependency-check](Workflow-dev-dependency-check)
 - [docs-ci](Workflow-docs-ci)
+- [docs-eval](Workflow-docs-eval)
 
 ### UI snapshots
 - [ui-snapshot](Workflow-ui-snapshot)
@@ -72,6 +73,7 @@
 - [zizmor](Action-zizmor)
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
+- [docs-eval](Action-docs-eval)
 
 ### UI snapshots
 - [snapshot-report](Actions-ui-snapshot#snapshot-report)

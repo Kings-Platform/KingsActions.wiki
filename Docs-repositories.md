@@ -40,3 +40,9 @@ jobs:
 | `lint` | `true` | Turns markdownlint on |
 | `paths` | `**/*.md` | Markdown globs to check, one per line |
 | `exclude` | `''` | Globs to skip, one per line (for the link check they become `--exclude-path` regexes) |
+
+## Docs eval
+
+Lint and links check the form. [docs-eval](Workflow-docs-eval) checks the content: an AI answers YAML
+cases (question, expected points, sources) reading only the repo, and a judge model scores the answer.
+Haiku by default, Sonnet by input; informative unless `fail-on-error`.
