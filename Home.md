@@ -7,6 +7,7 @@ decides *when* (the trigger and the permissions live in the consumer's own thin 
 #### Index
 
 - [How to consume](#how-to-consume)
+- [Guides](#guides)
 - [Reusable workflows](#reusable-workflows)
 - [Composite actions](#composite-actions)
 - [More](#more)
@@ -32,6 +33,8 @@ jobs:
     uses: Kings-Platform/KingsActions/.github/workflows/publish-release.yml@v2
     with:
       tag-prefix: v
+    secrets:
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
 A composite action is used as a step:
@@ -45,6 +48,17 @@ steps:
 > Permissions propagate from the caller to the reusable workflow, never the other way around. Each
 > workflow page lists what the caller must grant.
 
+## Guides
+
+| Guide | What it covers |
+|---|---|
+| [Delivery graph](Delivery-graph) | The `ci` → `release` → `deploy` standard, `[NONE]` and hardening |
+| [Versioning](Versioning) | Version by PR title, `no-version`, tags, suffix tags, `RELEASES.md` |
+| [Kings Actions Bot](Kings-Actions-Bot) | Why and how workflows write as the bot App, and the fallback |
+| [Script repositories](Script-repositories) | Shell, Python and Node script repos with `scripts-ci` |
+| [Python modules](Python-modules) | CI, release, hatch-vcs and PyPI trusted publishing |
+| [Claude Code plugins](Claude-Code-plugins) | Plugin CI, per-plugin releases and evals |
+
 ## Reusable workflows
 
 | Workflow | What it does |
@@ -53,9 +67,15 @@ steps:
 | [app-snapshot](Workflow-app-snapshot) | Builds the `.exe` and publishes it as a pre-release `x.y.z.<run>-SNAPSHOT` |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch` |
+| [plugin-ci](Workflow-plugin-ci) | Validates and lints Claude Code plugins, no credentials |
+| [plugin-eval](Workflow-plugin-eval) | Runs `claude plugin eval` with a cost ceiling |
+| [plugin-release](Workflow-plugin-release) | `ci` → `release` → `deploy` for plugins, one tag sequence per plugin |
 | [pr-release](Workflow-pr-release) | Creates `release/<version>` with the bumped version and badge, and opens its PR |
 | [pr-title](Workflow-pr-title) | Fails when the PR title has no release type and the PR has no `no-version` label |
 | [publish-release](Workflow-publish-release) | Checks branch and version and publishes the release `<tag-prefix><version>` |
+| [python-module-ci](Workflow-python-module-ci) | Checks a Python module on a matrix of versions and runners |
+| [python-module-release](Workflow-python-module-release) | `ci` → `release` for a Python package; the caller adds the PyPI `deploy` |
+| [scripts-ci](Workflow-scripts-ci) | Checks a repo of shell, Python and Node scripts |
 | [workflow-audit](Workflow-workflow-audit) | Audits workflows and actions with zizmor, failing at or above a severity |
 
 ## Composite actions
@@ -69,14 +89,19 @@ steps:
 | [graphify-update](Action-graphify-update) | Updates the knowledge graph with graphify, forcing the rebuild when refused |
 | [isort-fix](Action-isort-fix) | Sorts Python imports with isort and reports how many files changed |
 | [nuitka](Action-nuitka) | Builds the `.exe` with Nuitka from the entry module metadata |
+| [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage` |
 | [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject |
+| [Python actions](Actions-python) | `python-check`, `python-unit-test`, `python-package-build` |
+| [releases-file](Action-releases-file) | Keeps a `RELEASES.md` table with the current release of each component |
+| [Script checks](Actions-scripts) | `shell-lint`, `text-guard`, `shell-unit-test` (alias `bats-run`), `node-unit-test` (alias `node-test`) |
 | [snapshot-version](Action-snapshot-version) | Builds the snapshot tag `x.y.z.<run>-SNAPSHOT` |
 | [to-zip](Action-to-zip) | Compresses a file into a `.zip` next to it |
-| [version-bump](Action-version-bump) | Computes the next version from the latest release tag plus a bump type |
+| [version-bump](Action-version-bump) | Computes the next version from the latest release tag (optionally per suffix) plus a bump type |
 | [zizmor](Action-zizmor) | Installs a pinned zizmor and audits workflows and actions offline |
 | [git/actions-cache-clear](Action-git#actions-cache-clear) | Deletes an Actions cache entry by key |
 | [git/actions-notice](Action-git#actions-notice) | Emits a notice annotation when the message is set |
 | [git/badge-update](Action-git#badge-update) | Updates the version badge and release link in the README |
+| [git/bot-token](Action-git#bot-token) | Mints a Kings Actions Bot token, falling back to the default token |
 | [git/branch-check](Action-git#branch-check) | Fails the run when not on the expected branch |
 | [git/branch-release](Action-git#branch-release) | Computes the bump, creates `release/<version>` and bumps `pyproject.toml` |
 | [git/commit-bot](Action-git#commit-bot) | Sets the bot identity, commits what changed and pushes |
@@ -89,4 +114,5 @@ steps:
 ## More
 
 - [Maintenance](Maintenance): how a release of this repo happens.
+- Full reference and long input tables: the [README](https://github.com/Kings-Platform/KingsActions#readme).
 - [Standards](Standards): PR titles, labels, branches, pinning, adding a new action.

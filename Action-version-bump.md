@@ -12,6 +12,7 @@ the same result. No release yet = base `0.0.0`.
 |---|---|---|---|
 | `bump` | Yes | | `major`, `minor` or `patch` |
 | `tag-prefix` | No | `''` | Prefix of the release tags (e.g. `v`) |
+| `tag-suffix` | No | `''` | Suffix of the release tags (e.g. `-ab` gives `1.2.0-ab`). Only tags with this suffix count, so each suffix is its own version sequence (see [Versioning](Versioning#suffix-tags)) |
 | `sha` | No | `''` | Commit being released; when it already has a version tag, that version is reused. Empty = always compute a new one |
 
 ## Outputs
@@ -40,4 +41,5 @@ when `sha` is set.
     GH_TOKEN: ${{ github.token }}
 ```
 
-This is what this repo's own release uses (see [Maintenance](Maintenance)).
+This is what this repo's own release uses (see [Maintenance](Maintenance)). Tag order: number first,
+then the suffix (`1.2.0-wd`).

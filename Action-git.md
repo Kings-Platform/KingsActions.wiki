@@ -8,6 +8,7 @@ Composite actions for git and GitHub operations (branch, tag, commit, PR, releas
 - [actions-cache-clear](#actions-cache-clear)
 - [actions-notice](#actions-notice)
 - [badge-update](#badge-update)
+- [bot-token](#bot-token)
 - [branch-check](#branch-check)
 - [branch-release](#branch-release)
 - [commit-bot](#commit-bot)
@@ -68,6 +69,33 @@ Silent when the expected pattern is not found. Writes the file only; commit it w
   with:
     version: 5.2.1
     tag-prefix: v
+```
+
+## bot-token
+
+Mints an installation token for the Kings Actions Bot GitHub App and returns it as `token`. Pass it as
+the `token` of the checkout that pushes, or as `GH_TOKEN` for `gh` and the release actions. When no
+private key or client id is given it returns `fallback-token` (the default token), so callers that
+have not set the bot up keep working. The token is revoked when the job ends. Why and how:
+[Kings Actions Bot](Kings-Actions-Bot).
+
+| Input | Required | Default | Description |
+|---|---|---|---|
+| `client-id` | No | `''` | Client ID of the App (organization variable `KINGS_ACTIONS_BOT_CLIENT_ID`) |
+| `private-key` | No | `''` | Private key of the App; empty = fallback token |
+| `fallback-token` | No | `${{ github.token }}` | Returned when the App is not configured |
+| `contents` | No | `write` | `read` or `write`, narrower than the App's grant |
+| `pull-requests` | No | `''` | `read` or `write`; empty = none |
+
+```yaml
+- id: bot
+  uses: Kings-Platform/KingsActions/actions/git/bot-token@v2
+  with:
+    client-id: ${{ vars.KINGS_ACTIONS_BOT_CLIENT_ID }}
+    private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
+- uses: actions/checkout@v7  # zizmor: ignore[artipacked]
+  with:
+    token: ${{ steps.bot.outputs.token }}
 ```
 
 ## branch-check
@@ -131,8 +159,9 @@ credentials.
 ```
 
 > [!NOTE]
-> A push made with the default token does not trigger other workflows; a workflow that must react to
-> the commit needs another trigger.
+> The push uses the checkout's credentials. With a [bot-token](#bot-token) checkout it passes the
+> rulesets the bot may bypass and starts the required checks; with the default token it does neither.
+> The commit identity is `github-actions[bot]` either way.
 
 ## major-tag-move
 
@@ -163,7 +192,7 @@ Creates the PR from a branch into a target branch, or reuses/reopens an existing
 | `target` | No | `'main'` | Target branch (the PR base) |
 | `title` | Yes | | PR title (used only on creation) |
 
-Needs `pull-requests: write` and `GH_TOKEN` in the step's environment. With `GITHUB_TOKEN`, the repo
+Needs `pull-requests: write` and `GH_TOKEN` in the step's environment. With the bot token the PR's checks run; with `GITHUB_TOKEN` they do not, and the repo
 setting **Allow GitHub Actions to create and approve pull requests** must be on.
 
 ```yaml
@@ -177,13 +206,14 @@ setting **Allow GitHub Actions to create and approve pull requests** must be on.
 
 ## release-publish
 
-Creates (or reuses) the release `<tag-prefix><version>`, fills its notes and uploads an optional
+Creates (or reuses) the release `<tag-prefix><version><tag-suffix>`, fills its notes and uploads an optional
 asset.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `version` | Yes | | Release version, without prefix (`x.y.z`) |
 | `tag-prefix` | No | `''` | Prefix of the tag and release name (`v` gives `v1.2.0`) |
+| `tag-suffix` | No | `''` | Suffix of the tag and release name (`-ab` gives `1.2.0-ab`) |
 | `asset-path` | No | `''` | File to upload as a release asset |
 | `draft` | No | `'false'` | `'true'` creates the release as a draft |
 | `prerelease` | No | `'false'` | `'true'` marks it as a pre-release |

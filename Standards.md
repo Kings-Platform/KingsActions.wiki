@@ -1,6 +1,6 @@
 # Standards
 
-Conventions shown by the repo itself. See [Maintenance](Maintenance) for the release flow.
+Conventions shown by the repo itself. See [Maintenance](Maintenance) for the release flow and [Versioning](Versioning) for how versions are decided.
 
 #### Index
 
@@ -25,7 +25,7 @@ Conventions shown by the repo itself. See [Maintenance](Maintenance) for the rel
 
 | Label | Where | Effect |
 |---|---|---|
-| `no-version` | This repo and any consumer of [pr-title](Workflow-pr-title) | A PR without a type passes as "no release". The type in the title wins when both exist |
+| `no-version` | This repo and any consumer of [pr-title](Workflow-pr-title) | A PR without a type passes as "no release": no version and no deploy ([Versioning](Versioning)). The type in the title wins when both exist |
 | `no-evidence` | Consumers of [evidence-check](Workflow-evidence-check) (default `skip-label`) | The evidence job passes with "skipped by label" |
 
 ## Branches
@@ -73,7 +73,9 @@ rules:
 ## Workflow conventions
 
 - A workflow's name says **what** it does, never **when**: the trigger belongs to the consumer.
-- Minimal `permissions` per job; they propagate only from the caller to the reusable workflow.
+- `permissions: {}` at the top of every workflow, minimal `permissions` per job; they propagate only from the caller to the reusable workflow.
+- Workflows that deliver follow the [Delivery graph](Delivery-graph) (`ci` → `release` → `deploy`); every write is made as the [Kings Actions Bot](Kings-Actions-Bot) token, with the default token only as a fallback.
+- `release` and `deploy` serialize with a `concurrency` group and `cancel-in-progress: false`.
 - Each `.yml` should be readable in 30 seconds; otherwise extract an action.
 - Inside a reusable workflow or composite action, reference this repo's actions by full path:
   `Kings-Platform/KingsActions/actions/...@v2`. A `./` path resolves in the **caller's** checkout.
@@ -92,6 +94,7 @@ rules:
 4. **Tests.** A `tests/test_<name>.py` with `unittest` (load the script through `tests/loader.py`
    like the existing tests). `tests/test_action_yaml.py` parses every `action.yml`.
 5. **README.** Add a row to the *Actions* table (and to the *Workflows* table for a new reusable
-   workflow), plus a wiki page linked from [Home](Home) and the sidebar.
+   workflow), plus a wiki page (or a section of a grouped page such as [Actions-scripts](Actions-scripts))
+   linked from [Home](Home) and the sidebar. Keep long input tables in one place and link to them.
 6. **PR.** Title `[CARD][MINOR] Add the <name> action`; `validate` must pass (actionlint,
    compileall, tests, zizmor at `low`).

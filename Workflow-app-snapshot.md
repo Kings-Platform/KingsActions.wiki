@@ -19,6 +19,10 @@ a release" with branch, commit and run link; a notice annotation links the pre-r
 | `extra-args` | No | `''` | Extra Nuitka arguments, POSIX shell-quoted on every OS (quote values with spaces, forward slashes in paths) |
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
 
+## Secrets
+
+Optional `actions-bot-private-key`: the pre-release is created as the bot (see [Kings Actions Bot](Kings-Actions-Bot)).
+
 ## Jobs
 
 | Job | Runner | Permissions | Steps |
@@ -46,6 +50,8 @@ jobs:
     uses: Kings-Platform/KingsActions/.github/workflows/app-snapshot.yml@v2
     with:
       plugins: pyqt6
+    secrets:
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
 ## Notes

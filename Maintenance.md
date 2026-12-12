@@ -1,6 +1,6 @@
 # Maintenance
 
-How a change of this repo becomes a release. Everything here is automated by the repo's own CI:
+How a change of this repo becomes a release. Everything here is automated by the repo's own CI (decision rules: [Versioning](Versioning)):
 [`main.yml`](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/main.yml),
 [`pr-title-check.yml`](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/pr-title-check.yml)
 and [`validate.yml`](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/validate.yml).
@@ -24,7 +24,7 @@ the PR title and happen after the merge, with tags only: nothing is committed to
 |---|---|
 | PR | `pr-title-check` fails a PR with neither a valid type in the title nor the `no-version` label; `validate` runs lint, tests and the audit |
 | Merge | Squash merge: the commit subject is the PR title (`… (#13)`) |
-| Release | `main.yml` reads the type from the commit subject. `major`/`minor`/`patch` → new `vX.Y.Z` release and the major tag moves. `none`, the `no-version` label or no type → nothing is published |
+| Release | `main.yml` reads the type from the commit subject. `major`/`minor`/`patch` → new `vX.Y.Z` release and the major tag moves. `none`, the `no-version` label or no type → nothing is published, no deploy |
 
 ## PR title
 
@@ -47,18 +47,23 @@ label re-runs it. Details: [pr-title-check](Action-pr-title-check).
 
 ## Release after merge
 
-`main.yml` runs on every push to `main`, in the concurrency group `release`
-(`cancel-in-progress: false`), so two merges in a row never compute the next version from the same
-latest release.
+`main.yml` runs on every push to `main` and follows the [Delivery graph](Delivery-graph):
+`ci` → `release` → `deploy`. The workflow-level concurrency group `release`
+(`cancel-in-progress: false`) means two merges in a row never compute the next version from the same
+latest release. The workflow starts with `permissions: {}`.
 
 | Job | Permissions | Steps |
 |---|---|---|
-| `plan` | `contents: read`, `pull-requests: read` | [`pr-title-check`](Action-pr-title-check) on `github.event.head_commit.message` with `sha` and `required: 'false'` → output `type` |
-| `release` (only when `type` is `major`, `minor` or `patch`) | `contents: write`, `pull-requests: read` | [`version-bump`](Action-version-bump) (`tag-prefix: v`, `sha`) → [`release-publish`](Action-git#release-publish) (`target: github.sha`) → [`major-tag-move`](Action-git#major-tag-move) |
+| `ci` | `contents: read` | [`validate.yml`](#ci-gates) on the pushed commit; `release` has `needs: ci` |
+| `release` | `contents: write`, `pull-requests: read` | First step: [`pr-title-check`](Action-pr-title-check) on `github.event.head_commit.message` with `sha` and `required: 'false'`. The rest only runs for `major`, `minor` or `patch`: mint the [bot token](Kings-Actions-Bot) → [`version-bump`](Action-version-bump) (`tag-prefix: v`, `sha`) → [`release-publish`](Action-git#release-publish) (`target: github.sha`). Outputs `released` and `version` |
+| `deploy` | `contents: write` | `needs: release`, only when `released == 'true'`; environment `release` with the release page as url. Bot token, checkout, [`major-tag-move`](Action-git#major-tag-move) |
+
+With `none`, the `no-version` label or no type, `release` ends green at its first step with
+`released: 'false'` and `deploy` is skipped.
 
 - **Tags are the only version source.** `pyproject.toml` has no version; the next version is the
   latest published release (drafts and pre-releases excluded) plus the type. No release yet = base
-  `0.0.0`.
+  `0.0.0`. See [Versioning](Versioning).
 - **Re-runs are safe.** When the merged commit already carries a version tag, `version-bump`
   returns that version (`reused: 'true'`) instead of computing a new one, and `release-publish`
   reuses an existing release.
@@ -66,6 +71,8 @@ latest release.
   The same PR must change every internal `Kings-Platform/KingsActions/...@vN` reference to the new
   major: a unit test (`tests/test_internal_refs.py`) fails while they disagree.
 - Release notes default to the body of the merged PR.
+- The tag, the release and the major tag are pushed as the **Kings Actions Bot** (the repo's own
+  `KINGS_ACTIONS_BOT_PRIVATE_KEY` secret and `KINGS_ACTIONS_BOT_CLIENT_ID` variable).
 
 ## Tags
 
@@ -90,7 +97,7 @@ Two tag rulesets protect them (no bypass actors):
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `validate.yml` | `pull_request` and `push` to `main` | `actionlint` (installer pinned by commit SHA), `python` (`compileall` over `actions/` and `python -m unittest discover -s tests`), `zizmor` (the [zizmor](Action-zizmor) action at `min-severity: low`) |
+| `validate.yml` | `pull_request`, and called by `main.yml` as its `ci` job | `actionlint` (installer pinned by commit SHA), `python` (`compileall` over `actions/` and `python -m unittest discover -s tests`), `zizmor` (the [zizmor](Action-zizmor) action at `min-severity: low`) |
 | `pr-title-check.yml` | `pull_request` to `main` | `pr-title` ([pr-title-check](Action-pr-title-check) with the PR number, so the `no-version` label counts) |
 
 Run them locally:

@@ -23,6 +23,10 @@ The entry module (the `pyproject.toml` project name) must expose `__app_name__`,
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
 | `test-tag-pattern` | No | `{major}.{minor}-Test` | Test tag deleted after publishing; empty = none |
 
+## Secrets
+
+Optional `actions-bot-private-key`: the release is published as the bot (see [Kings Actions Bot](Kings-Actions-Bot)).
+
 ## Jobs
 
 | Job | Runner | Permissions | Steps |
@@ -55,9 +59,11 @@ jobs:
       tag-prefix: v
       plugins: pyqt6
       include-data-dir: '{entry}/assets={entry}/assets'
+    secrets:
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
 ## Notes
 
 - Runs only from `main`: `branch-check` is called with its default.
-- The version comes from `pyproject.toml` here (unlike this repo's own release, which uses tags).
+- The version comes from `pyproject.toml` here (unlike the [PR-title flow](Versioning), which uses tags). Not yet on the [Delivery graph](Delivery-graph) standard.

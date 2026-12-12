@@ -17,15 +17,20 @@ the PR is reused or reopened.
 | `tag-prefix` | No | `''` | Prefix of the release tag, used in the PR title and the README release link |
 | `badge-color` | No | `orange` | Color written in the README version badge |
 
+## Secrets
+
+Optional `actions-bot-private-key`: the branch, the commit and the PR are made as the bot, so the PR's
+checks run. See [Kings Actions Bot](Kings-Actions-Bot).
+
 ## Steps
 
-[branch-release](Action-git#branch-release) → [badge-update](Action-git#badge-update) and
+[bot-token](Action-git#bot-token) → [branch-release](Action-git#branch-release) → [badge-update](Action-git#badge-update) and
 [commit-bot](Action-git#commit-bot) (only when the branch was created) →
 [pr-ensure](Action-git#pr-ensure).
 
 ## Caller permissions
 
-`contents: write`, `pull-requests: write`.
+`contents: write`, `pull-requests: write` (`pull-requests: write` is only used by the fallback without the bot key).
 
 ## Usage
 
@@ -48,8 +53,11 @@ jobs:
       branch: develop
       bump: ${{ inputs.bump }}
       tag-prefix: v
+    secrets:
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
 > [!IMPORTANT]
-> The PR is opened with `GITHUB_TOKEN`: turn on **Settings → Actions → General → Allow GitHub
-> Actions to create and approve pull requests**.
+> Without the bot key the PR is opened with `GITHUB_TOKEN`: turn on **Settings → Actions → General →
+> Allow GitHub Actions to create and approve pull requests**, and its checks will not start. With the
+> key neither applies.
