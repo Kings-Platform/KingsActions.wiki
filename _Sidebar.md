@@ -1,60 +1,98 @@
-**[Home](Home)**
+**[Home](Home)** · [Maintenance](Maintenance) · [Standards](Standards)
 
-**Repo**
-- [Maintenance](Maintenance)
-- [Standards](Standards)
+## Guides
 
-**Guides**
+### Delivery
 - [Delivery graph](Delivery-graph)
 - [Versioning](Versioning)
 - [Dev releases](Dev-releases)
-- [UI snapshot tests](UI-snapshot-tests)
 - [Kings Actions Bot](Kings-Actions-Bot)
+
+### Testing
+- [UI snapshot tests](UI-snapshot-tests)
+
+### By repository type
 - [Script repositories](Script-repositories)
 - [Python modules](Python-modules)
 - [Claude Code plugins](Claude-Code-plugins)
 
-**Reusable workflows**
-- [app-distribution](Workflow-app-distribution)
-- [app-dev-release](Workflow-app-dev-release)
-- [app-snapshot](Workflow-app-snapshot)
-- [code-standardize](Workflow-code-standardize)
-- [evidence-check](Workflow-evidence-check)
+## Reusable workflows
+
+### CI
+- [scripts-ci](Workflow-scripts-ci)
+- [python-module-ci](Workflow-python-module-ci)
+- [pyqt-app-ci](Workflow-pyqt-app-ci)
 - [plugin-ci](Workflow-plugin-ci)
 - [plugin-eval](Workflow-plugin-eval)
-- [plugin-release](Workflow-plugin-release)
-- [pr-release](Workflow-pr-release)
-- [pr-title](Workflow-pr-title)
-- [publish-release](Workflow-publish-release)
-- [pyqt-app-ci](Workflow-pyqt-app-ci)
-- [python-module-ci](Workflow-python-module-ci)
-- [python-module-dev-release](Workflow-python-module-dev-release)
-- [python-module-release](Workflow-python-module-release)
-- [scripts-ci](Workflow-scripts-ci)
-- [ui-snapshot](Workflow-ui-snapshot)
-- [ui-snapshot-accept](Workflow-ui-snapshot-accept)
 - [workflow-audit](Workflow-workflow-audit)
 
-**Actions**
-- [actionlint](Action-actionlint)
-- [app-build](Action-app-build)
+### UI snapshots
+- [ui-snapshot](Workflow-ui-snapshot)
+- [ui-snapshot-accept](Workflow-ui-snapshot-accept)
+
+### Release
+- [python-module-release](Workflow-python-module-release)
+- [plugin-release](Workflow-plugin-release)
+- [publish-release](Workflow-publish-release)
+- [pr-release](Workflow-pr-release)
+
+### Dev release
+- [python-module-dev-release](Workflow-python-module-dev-release)
+- [app-dev-release](Workflow-app-dev-release)
+- [app-snapshot](Workflow-app-snapshot) (alias)
+
+### Build and distribution
+- [app-distribution](Workflow-app-distribution)
+
+### Pull requests
+- [pr-title](Workflow-pr-title)
+- [evidence-check](Workflow-evidence-check)
+- [code-standardize](Workflow-code-standardize)
+
+## Actions
+
+### Unit tests
+- [Bash (shell-unit-test)](Actions-scripts#shell-unit-test)
+- [Node (node-unit-test)](Actions-scripts#node-unit-test)
+- [Python (python-unit-test)](Actions-python#python-unit-test)
+- [Optional pytest](Actions-pyqt#optional-pytest)
+
+### Code checks
+- [Shell lint and text guard](Actions-scripts)
+- [python-check](Actions-python#python-check)
+- [import-all](Actions-pyqt#import-all)
 - [assets-check](Action-assets-check)
-- [build](Action-build)
+- [actionlint](Action-actionlint)
+- [zizmor](Action-zizmor)
+
+### UI snapshots
+- [snapshot-report](Actions-ui-snapshot#snapshot-report)
+- [snapshot-commit](Actions-ui-snapshot#snapshot-commit)
+
+### Versioning and release
+- [pr-title-check](Action-pr-title-check)
+- [version-bump](Action-version-bump)
 - [check-version](Action-check-version)
 - [dev-version](Action-dev-version)
-- [evidence-check](Action-evidence-check)
-- [graphify-update](Action-graphify-update)
-- [isort-fix](Action-isort-fix)
-- [PyQt checks](Actions-pyqt)
-- [nuitka](Action-nuitka)
-- [Plugin actions](Actions-plugins)
-- [pr-title-check](Action-pr-title-check)
-- [Python actions](Actions-python)
+- [snapshot-version](Action-snapshot-version) (alias)
 - [releases-file](Action-releases-file)
-- [Script checks](Actions-scripts)
-- [snapshot-version](Action-snapshot-version)
-- [UI snapshot actions](Actions-ui-snapshot)
+
+### Build
+- [python-package-build](Actions-python#python-package-build)
+- [app-build](Action-app-build)
+- [nuitka](Action-nuitka)
+- [build](Action-build)
 - [to-zip](Action-to-zip)
-- [version-bump](Action-version-bump)
-- [zizmor](Action-zizmor)
-- [git/*](Action-git)
+
+### Git and the bot
+- [git/* (bot-token, commit-bot, tags, releases…)](Action-git)
+
+### Code standardization
+- [isort-fix](Action-isort-fix)
+- [graphify-update](Action-graphify-update)
+
+### Pull requests
+- [evidence-check](Action-evidence-check)
+
+### Claude Code plugins
+- [Plugin actions](Actions-plugins)
