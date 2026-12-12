@@ -52,6 +52,9 @@
 - [evidence-check](Workflow-evidence-check)
 - [code-standardize](Workflow-code-standardize)
 
+### Wiki
+- [wiki-sync](Workflow-wiki-sync)
+
 ## Actions
 
 ### Unit tests
@@ -98,6 +101,9 @@
 
 ### Pull requests
 - [evidence-check](Action-evidence-check)
+
+### Wiki
+- [wiki-merge](Action-wiki-merge)
 
 ### Claude Code plugins
 - [Plugin actions](Actions-plugins)
