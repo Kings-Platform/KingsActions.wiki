@@ -33,8 +33,9 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 
 - Every workflow starts with `permissions: {}`; each job grants only what it needs.
 - `release` and `deploy` serialize with a `concurrency` group and `cancel-in-progress: false`, so a
-  merge never cancels a release in flight. `queue: max` is valid on GitHub, but actionlint 1.7.12
-  rejects the key, so it is not used yet.
+  merge never cancels a release in flight. They also set `queue: max`, so consecutive runs wait in
+  order instead of a pending one being replaced. actionlint 1.7.12 rejects the key, so the repo's
+  `.github/actionlint.yaml` ignores that one message until a release knows it.
 - Every `deploy` declares an `environment` with `name` and `url` (the release page or the package
   page), created on first use without protection rules. [plugin-release](Workflow-plugin-release)
   takes the name as the optional `environment` input (default `release`).

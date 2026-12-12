@@ -13,6 +13,7 @@
 
 ### By repository type
 - [Script repositories](Script-repositories)
+- [Docs repositories](Docs-repositories)
 - [Python modules](Python-modules)
 - [Claude Code plugins](Claude-Code-plugins)
 
@@ -25,6 +26,8 @@
 - [plugin-ci](Workflow-plugin-ci)
 - [plugin-eval](Workflow-plugin-eval)
 - [workflow-audit](Workflow-workflow-audit)
+- [dev-dependency-check](Workflow-dev-dependency-check)
+- [docs-ci](Workflow-docs-ci)
 
 ### UI snapshots
 - [ui-snapshot](Workflow-ui-snapshot)
@@ -64,6 +67,8 @@
 - [assets-check](Action-assets-check)
 - [actionlint](Action-actionlint)
 - [zizmor](Action-zizmor)
+- [dev-dependency-check](Action-dev-dependency-check)
+- [docs-ci-config](Action-docs-ci-config)
 
 ### UI snapshots
 - [snapshot-report](Actions-ui-snapshot#snapshot-report)

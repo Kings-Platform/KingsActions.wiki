@@ -58,6 +58,7 @@ steps:
 | [UI snapshot tests](UI-snapshot-tests) | Compare rendered images to baselines in the PR: flow, report contract, when and how to accept |
 | [Kings Actions Bot](Kings-Actions-Bot) | Why and how workflows write as the bot App, who signs commits and tags, and the fallback |
 | [Script repositories](Script-repositories) | Shell, Python and Node script repos with `scripts-ci` |
+| [Docs repositories](Docs-repositories) | Markdown-only repos with `docs-ci`: offline link and anchor check plus markdownlint |
 | [Python modules](Python-modules) | CI, release, dev builds, hatch-vcs and PyPI trusted publishing |
 | [Claude Code plugins](Claude-Code-plugins) | Plugin CI, per-plugin releases and evals |
 
@@ -69,6 +70,8 @@ steps:
 | [app-dev-release](Workflow-app-dev-release) | Builds the `.exe` and publishes it as a pre-release `X.Y.Z-dev.<run>` |
 | [app-snapshot](Workflow-app-snapshot) | Old name of `app-dev-release` (alias until the next major) |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
+| [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
+| [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |
 | [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch` |
 | [plugin-ci](Workflow-plugin-ci) | Validates and lints Claude Code plugins, no credentials |
 | [plugin-eval](Workflow-plugin-eval) | Runs `claude plugin eval` with a cost ceiling |
@@ -94,7 +97,9 @@ steps:
 | [assets-check](Action-assets-check) | Checks the asset folders: safe SVGs, file names, size limit, no conflict markers |
 | [build](Action-build) | Runs the repo's `build.bat`/`build.sh` and exposes the Python of the venv it created |
 | [check-version](Action-check-version) | Compares the `pyproject.toml` version with the latest published release |
+| [dev-dependency-check](Action-dev-dependency-check) | Fails when a `pyproject.toml` dependency pins a pre-release version; skips PR bases that are not guarded |
 | [dev-version](Action-dev-version) | Builds the dev release version `X.Y.Z-dev.<run>` plus its PEP 440 and numeric forms (alias `snapshot-version`) |
+| [docs-ci-config](Action-docs-ci-config) | Resolves the lychee arguments, markdownlint globs and config of the docs checks |
 | [evidence-check](Action-evidence-check) | The Notion evidence gate behind the workflow of the same name |
 | [graphify-update](Action-graphify-update) | Updates the knowledge graph with graphify, forcing the rebuild when refused |
 | [import-all](Actions-pyqt#import-all) | Imports every module of a package and fails when any import raises |

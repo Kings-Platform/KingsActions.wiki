@@ -49,8 +49,9 @@ label re-runs it. Details: [pr-title-check](Action-pr-title-check).
 
 `main.yml` runs on every push to `main` and follows the [Delivery graph](Delivery-graph):
 `ci` → `release` → `deploy`. The workflow-level concurrency group `release`
-(`cancel-in-progress: false`) means two merges in a row never compute the next version from the same
-latest release. The workflow starts with `permissions: {}`.
+(`cancel-in-progress: false`, `queue: max`) means two merges in a row wait in order and never compute
+the next version from the same latest release. actionlint 1.7.12 rejects `queue`, so
+`.github/actionlint.yaml` ignores that message. The workflow starts with `permissions: {}`.
 
 | Job | Permissions | Steps |
 |---|---|---|

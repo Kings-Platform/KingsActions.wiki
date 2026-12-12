@@ -58,3 +58,11 @@ jobs:
     secrets:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
+
+## Concurrency
+
+`release` runs in the group `plugin-release-<repo>`, and each `deploy` matrix entry in
+`plugin-deploy-<repo>-<suffix>` (one group per plugin, since a matrix shares the job and a single group
+would keep only one pending plugin). Both use `cancel-in-progress: false` and `queue: max`, so
+consecutive runs wait in order. actionlint 1.7.12 rejects `queue`; the repo's
+`.github/actionlint.yaml` ignores that one message.

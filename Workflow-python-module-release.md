@@ -39,6 +39,13 @@ Optional secret `actions-bot-private-key` ([Kings Actions Bot](Kings-Actions-Bot
 | `version` | Released version (`x.y.z`) |
 | `tag` | Release tag |
 
+## Concurrency
+
+The `release` job runs in the group `python-module-release-<repo>` with `cancel-in-progress: false` and
+`queue: max`: consecutive merges release in order instead of a pending run being replaced. The
+caller's `deploy` should do the same (`queue: max` is valid on GitHub; this repo's
+`.github/actionlint.yaml` ignores actionlint 1.7.12 rejecting it).
+
 ## Caller permissions
 
 `permissions: {}` at the top of the caller and, on the `release` job, `contents: write` and
