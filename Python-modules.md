@@ -15,6 +15,14 @@ A PyQt desktop app (not a library) uses [pyqt-app-ci](Workflow-pyqt-app-ci) inst
 The release workflows follow the [Delivery graph](Delivery-graph), and `release` writes as the
 [Kings Actions Bot](Kings-Actions-Bot).
 
+## Dev dependency guard
+
+[dev-dependency-check](Workflow-dev-dependency-check) keeps a pre-release pin (`==1.2.0-dev.3`,
+`>=2.0.0.dev1`) in `pyproject.toml` out of the branches that ship. Call it on every PR: it fails only
+when the PR base is `main` or `release/*` (`base-refs`), so a feature branch can still depend on a
+[dev build](Dev-releases). `patterns` replaces the default `-dev` / `.devN` regexes, `extra-patterns`
+adds to them. The action behind it is [dev-dependency-check](Action-dev-dependency-check).
+
 ## Version from git (hatch-vcs)
 
 The version comes from the tag, so the build needs the full history: the checkout has

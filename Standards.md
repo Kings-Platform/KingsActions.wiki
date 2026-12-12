@@ -75,7 +75,7 @@ rules:
 - A workflow's name says **what** it does, never **when**: the trigger belongs to the consumer.
 - `permissions: {}` at the top of every workflow, minimal `permissions` per job; they propagate only from the caller to the reusable workflow.
 - Workflows that deliver follow the [Delivery graph](Delivery-graph) (`ci` → `release` → `deploy`); every write is made as the [Kings Actions Bot](Kings-Actions-Bot) token, with the default token only as a fallback.
-- `release` and `deploy` serialize with a `concurrency` group and `cancel-in-progress: false`.
+- `release` and `deploy` serialize with a `concurrency` group, `cancel-in-progress: false` and `queue: max` (runs wait in order). actionlint 1.7.12 does not know `queue`, so `.github/actionlint.yaml` ignores that message.
 - **No script logic inline in the YAML.** A `run:` takes a single command line only (`pip install x`,
   `eval "$CMD"`, `python3 "$GITHUB_ACTION_PATH"/script.py`); anything with an `if`, a loop or a built
   string becomes a script in the action folder. That is why even the actionlint install is an
