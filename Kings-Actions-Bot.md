@@ -27,8 +27,9 @@ jobs:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
 
-The secret is optional on `app-distribution`, `app-snapshot`, `code-standardize`,
-`plugin-release`, `pr-release`, `publish-release` and `python-module-release`.
+The secret is optional on `app-distribution`, `app-dev-release` (and its alias `app-snapshot`),
+`code-standardize`, `plugin-release`, `pr-release`, `publish-release`, `python-module-release`,
+`python-module-dev-release`, `ui-snapshot` and `ui-snapshot-accept`.
 
 ## Fallback
 
@@ -36,6 +37,16 @@ Without the key, [git/bot-token](Action-git#bot-token) returns `github.token`: e
 working, but they hit the rulesets and their commits do not start checks. Consequences without the
 key: `pr-release` needs the repo setting **Allow GitHub Actions to create and approve pull requests**,
 and a commit by `code-standardize` never triggers workflows.
+
+## Who signs
+
+Commits and tags are **authored** by the bot too, not only pushed with its token:
+[git/commit-bot](Action-git#commit-bot), [git/tag-create](Action-git#tag-create),
+[git/major-tag-move](Action-git#major-tag-move) and
+[snapshot-commit](Actions-ui-snapshot#snapshot-commit) set `kings-actions-bot[bot]` as author or
+tagger, through the inputs `name` and `email` (the defaults are the bot's). The identity is the same
+with or without the private key: the key only decides whether the push passes the rulesets and
+starts other workflows.
 
 ## Scope of the token
 

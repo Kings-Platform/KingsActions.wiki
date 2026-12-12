@@ -76,6 +76,11 @@ rules:
 - `permissions: {}` at the top of every workflow, minimal `permissions` per job; they propagate only from the caller to the reusable workflow.
 - Workflows that deliver follow the [Delivery graph](Delivery-graph) (`ci` → `release` → `deploy`); every write is made as the [Kings Actions Bot](Kings-Actions-Bot) token, with the default token only as a fallback.
 - `release` and `deploy` serialize with a `concurrency` group and `cancel-in-progress: false`.
+- **No script logic inline in the YAML.** A `run:` takes a single command line only (`pip install x`,
+  `eval "$CMD"`, `python3 "$GITHUB_ACTION_PATH"/script.py`); anything with an `if`, a loop or a built
+  string becomes a script in the action folder. That is why even the actionlint install is an
+  [action](Action-actionlint), and why the `pending` failure of the UI snapshot flow is a mode of
+  [snapshot-report](Actions-ui-snapshot#snapshot-report).
 - Each `.yml` should be readable in 30 seconds; otherwise extract an action.
 - Inside a reusable workflow or composite action, reference this repo's actions by full path:
   `Kings-Platform/KingsActions/actions/...@v2`. A `./` path resolves in the **caller's** checkout.
@@ -86,7 +91,8 @@ rules:
 ## Adding a new action
 
 1. **Folder.** `actions/<name>/` (or `actions/git/<name>/` for git and GitHub operations) with
-   `action.yml` and its script next to it. Scripts never live inline in the YAML.
+   `action.yml` and its script next to it. No script logic lives in the YAML (see
+   [Workflow conventions](#workflow-conventions)).
 2. **Script.** Python 3.13, standard library only, by default; Bash only for very short scripts.
 3. **`action.yml`.** `using: composite`; every input has a `description`, `required` and a
    `default` when optional; inputs reach the script through `env:`, never interpolated into `run:`.

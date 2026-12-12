@@ -1,6 +1,6 @@
 # Python modules
 
-Two reusable workflows cover a Python package released to GitHub (and PyPI) by tag. Nothing in them
+Three reusable workflows cover a Python package released to GitHub (and PyPI) by tag. Nothing in them
 is specific to one project; Qt is optional (`qt: true`). Source of truth:
 [README](https://github.com/Kings-Platform/KingsActions#python-modules).
 
@@ -8,8 +8,11 @@ is specific to one project; Qt is optional (`qt: true`). Source of truth:
 |---|---|
 | [python-module-ci](Workflow-python-module-ci) | Matrix of Python versions and runners: `python-check`, optional ruff, `python-unit-test`, optional package-build smoke test |
 | [python-module-release](Workflow-python-module-release) | `ci` → `release`: tag, GitHub Release, package built from that tag, files attached and uploaded as the `python-dist` artifact |
+| [python-module-dev-release](Workflow-python-module-dev-release) | `ci` → `dev-release` on a manual run: tag `X.Y.Z-dev.N`, GitHub pre-release, package built from that tag. Never published to PyPI |
 
-Both follow the [Delivery graph](Delivery-graph), and `release` writes as the
+A PyQt desktop app (not a library) uses [pyqt-app-ci](Workflow-pyqt-app-ci) instead of `python-module-ci`.
+
+The release workflows follow the [Delivery graph](Delivery-graph), and `release` writes as the
 [Kings Actions Bot](Kings-Actions-Bot).
 
 ## Version from git (hatch-vcs)
@@ -21,8 +24,15 @@ release builds the package **from the new tag** and fails when the built files d
 release version.
 
 **First release.** A repo with no tag yet has no version to read. A check build (the `ci` smoke
-test) now finishes with a warning and the `0.1.dev` fallback instead of failing; the release build
+test) finishes with a warning and the `0.1.dev` fallback instead of failing; the release build
 tags first, so it never lands there. No manual `0.0.0` tag is needed.
+
+## Dev builds
+
+`python-module-dev-release` publishes a build of any branch as `X.Y.Z-dev.N` (PEP 440 `X.Y.Z.devN`)
+on a GitHub pre-release. A hatch-vcs module must make its version ignore pre-release tags, or every
+build after the first dev release fails: the `pyproject.toml` setting, the `bump` input and the
+install commands are in [Dev releases](Dev-releases). Dev releases are not published to PyPI.
 
 ## PyPI: the caller owns `deploy`
 

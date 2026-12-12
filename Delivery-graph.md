@@ -18,8 +18,11 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 | `release` | Its **first step** reads the release type from the PR title or label ([pr-title-check](Action-pr-title-check) with `required: 'false'`). Every later step is guarded by an `if:` on `major`, `minor` or `patch` | `contents: write` |
 | `deploy` | `needs: release` and `if: needs.release.outputs.released == 'true'`. Takes the release to where it is consumed: per-plugin GitHub Releases, the package on PyPI, the moved major tag | what the target needs |
 
-- A `[NONE]` title, the `no-version` label or no type at all: the `release` job ends **green** at its
-  first step with `released: 'false'`, no version is computed and `deploy` is skipped.
+- A `[NONE]` title or the `no-version` label: the `release` job ends **green** at its first step with
+  `released: 'false'`, no version is computed and `deploy` is skipped.
+- A merge from a PR with **no type and no label** is not silent: the first step fails the job (see
+  [Versioning](Versioning#a-merge-without-a-type-fails)). A direct push with no type still ends green
+  with a warning.
 - `release` outputs `released`, `version` and `tag`; `deploy` reads them.
 - A repo with nothing to deploy stops at `ci` → `release`. There is no separate `plan` job and no
   job mixes testing with version, tag, release or publish.
@@ -44,7 +47,8 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 | `main` (this repo) | `ci` (`validate`) → `release` → `deploy` (`major-tag-move`) |
 | [plugin-release](Workflow-plugin-release) | `ci` ([plugin-ci](Workflow-plugin-ci)) → `release` (one bot commit) → `deploy` (matrix: tag and Release of each plugin) |
 | [python-module-release](Workflow-python-module-release) | `ci` ([python-module-ci](Workflow-python-module-ci)) → `release`; the caller adds `deploy` (PyPI) |
-| [publish-release](Workflow-publish-release), [app-distribution](Workflow-app-distribution), [app-snapshot](Workflow-app-snapshot), [pr-release](Workflow-pr-release) | Not on the standard yet: the app flow (check, build and publish in one job, or a release branch) |
+| [python-module-dev-release](Workflow-python-module-dev-release) | `ci` → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
+| [publish-release](Workflow-publish-release), [app-distribution](Workflow-app-distribution), [app-dev-release](Workflow-app-dev-release), [pr-release](Workflow-pr-release) | Not on the standard yet: the app flow (check, build and publish in one job, or a release branch) |
 
 A nested `ci` call runs on the same commit and counts toward the caller's check names
 (`release / ci / ...`). GitHub allows up to ten levels of nested reusable workflows, and a nested

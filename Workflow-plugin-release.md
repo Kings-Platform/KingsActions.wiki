@@ -8,7 +8,7 @@ Delivery graph `ci` → `release` → `deploy` ([Delivery graph](Delivery-graph)
 | Job | What it does |
 |---|---|
 | `ci` | [plugin-ci](Workflow-plugin-ci); a failing check never releases |
-| `release` | Reads the type first ([pr-title-check](Action-pr-title-check), or `release-type` on a manual run); with `none` it ends green with `released: 'false'`. Otherwise [plugin-release-plan](Actions-plugins#plugin-release-plan) lists the plugins, [plugin-release-prepare](Actions-plugins#plugin-release-prepare) writes every `plugin.json` version and the `RELEASES.md` rows, and [commit-bot](Action-git#commit-bot) pushes **one** bot commit (`[skip ci]`) to the branch |
+| `release` | Reads the type first ([pr-title-check](Action-pr-title-check), or `release-type` on a manual run); with `none` it ends green with `released: 'false'`; a merge from a PR with no type and no label fails the job ([Versioning](Versioning#a-merge-without-a-type-fails)). Otherwise [plugin-release-plan](Actions-plugins#plugin-release-plan) lists the plugins, [plugin-release-prepare](Actions-plugins#plugin-release-prepare) writes every `plugin.json` version and the `RELEASES.md` rows, and [commit-bot](Action-git#commit-bot) pushes **one** bot commit (`[skip ci]`) to the branch |
 | `deploy` | Matrix, one entry per plugin: tag and GitHub Release on that commit ([release-publish](Action-git#release-publish) with `tag-suffix`). Never commits. Environment `<environment>` with the release URL |
 
 A re-run finds the bot commit on top of the merge and reuses its versions; `release-publish` reuses

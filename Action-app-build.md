@@ -5,7 +5,7 @@
 Builds the app `.exe` on a **Windows** runner: sets up Python, restores the Nuitka cache (clearing it
 first when asked), runs the repo's build script ([build](Action-build)) and Nuitka
 ([nuitka](Action-nuitka)). Shared by [app-distribution](Workflow-app-distribution) and
-[app-snapshot](Workflow-app-snapshot) so the build is always the same. The caller does the checkout.
+[app-dev-release](Workflow-app-dev-release) so the build is always the same. The caller does the checkout.
 
 ## Inputs
 

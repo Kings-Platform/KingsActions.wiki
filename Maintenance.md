@@ -24,7 +24,7 @@ the PR title and happen after the merge, with tags only: nothing is committed to
 |---|---|
 | PR | `pr-title-check` fails a PR with neither a valid type in the title nor the `no-version` label; `validate` runs lint, tests and the audit |
 | Merge | Squash merge: the commit subject is the PR title (`… (#13)`) |
-| Release | `main.yml` reads the type from the commit subject. `major`/`minor`/`patch` → new `vX.Y.Z` release and the major tag moves. `none`, the `no-version` label or no type → nothing is published, no deploy |
+| Release | `main.yml` reads the type from the commit subject. `major`/`minor`/`patch` → new `vX.Y.Z` release and the major tag moves. `none` or the `no-version` label → nothing is published, no deploy. A merge from a PR with no type and no label **fails the release job** (see below) |
 
 ## PR title
 
@@ -58,8 +58,15 @@ latest release. The workflow starts with `permissions: {}`.
 | `release` | `contents: write`, `pull-requests: read` | First step: [`pr-title-check`](Action-pr-title-check) on `github.event.head_commit.message` with `sha` and `required: 'false'`. The rest only runs for `major`, `minor` or `patch`: mint the [bot token](Kings-Actions-Bot) → [`version-bump`](Action-version-bump) (`tag-prefix: v`, `sha`) → [`release-publish`](Action-git#release-publish) (`target: github.sha`). Outputs `released` and `version` |
 | `deploy` | `contents: write` | `needs: release`, only when `released == 'true'`; environment `release` with the release page as url. Bot token, checkout, [`major-tag-move`](Action-git#major-tag-move) |
 
-With `none`, the `no-version` label or no type, `release` ends green at its first step with
+With `none` or the `no-version` label, `release` ends green at its first step with
 `released: 'false'` and `deploy` is skipped.
+
+**A merge without a type fails the release.** If the commit came from a PR whose squash subject has
+no type and which has no `no-version` label, the first step fails and names the PR: nothing would be
+released and nobody would notice. Fix it by adding the label to the PR and re-running the job, or by
+merging a follow-up PR with a type; editing the PR title after the merge changes nothing, because
+the merged subject is what counts. A direct push (no PR) only warns. Details:
+[Versioning](Versioning#a-merge-without-a-type-fails).
 
 - **Tags are the only version source.** `pyproject.toml` has no version; the next version is the
   latest published release (drafts and pre-releases excluded) plus the type. No release yet = base
@@ -71,6 +78,8 @@ With `none`, the `no-version` label or no type, `release` ends green at its firs
   The same PR must change every internal `Kings-Platform/KingsActions/...@vN` reference to the new
   major: a unit test (`tests/test_internal_refs.py`) fails while they disagree.
 - Release notes default to the body of the merged PR.
+- `main.yml` mints the bot token with `actions/create-github-app-token` (pinned by SHA) instead of
+  `git/bot-token`: the repo's own actions only exist after the checkout.
 - The tag, the release and the major tag are pushed as the **Kings Actions Bot** (the repo's own
   `KINGS_ACTIONS_BOT_PRIVATE_KEY` secret and `KINGS_ACTIONS_BOT_CLIENT_ID` variable).
 
@@ -97,7 +106,7 @@ Two tag rulesets protect them (no bypass actors):
 
 | Workflow | Trigger | Jobs |
 |---|---|---|
-| `validate.yml` | `pull_request`, and called by `main.yml` as its `ci` job | `actionlint` (installer pinned by commit SHA), `python` (`compileall` over `actions/` and `python -m unittest discover -s tests`), `zizmor` (the [zizmor](Action-zizmor) action at `min-severity: low`) |
+| `validate.yml` | `pull_request`, and called by `main.yml` as its `ci` job | `actionlint` (the [actionlint](Action-actionlint) action, installer pinned by commit SHA), `python` (`compileall` over `actions/` and `python -m unittest discover -s tests`), `zizmor` (the [zizmor](Action-zizmor) action at `min-severity: low`) |
 | `pr-title-check.yml` | `pull_request` to `main` | `pr-title` ([pr-title-check](Action-pr-title-check) with the PR number, so the `no-version` label counts) |
 
 Run them locally:

@@ -141,12 +141,15 @@ Used by [pr-release](Workflow-pr-release).
 
 ## commit-bot
 
-Sets the `github-actions[bot]` identity, commits everything that changed (`git add -A`, if
-anything) and pushes the current branch (`git push -u origin HEAD`).
+Sets the commit author (the Kings Actions Bot by default), commits everything that changed
+(`git add -A`, if anything) and pushes the current branch (`git push -u origin HEAD`). Does nothing
+when there is nothing to commit.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `message` | No | `'chore: automated changes [skip ci]'` | Commit message |
+| `name` | No | `kings-actions-bot[bot]` | Commit author name |
+| `email` | No | `368077650+kings-actions-bot[bot]@users.noreply.github.com` | Commit author email |
 
 Needs `contents: write` and a checkout on a branch (not a detached merge ref) with persisted
 credentials.
@@ -159,20 +162,22 @@ credentials.
 ```
 
 > [!NOTE]
-> The push uses the checkout's credentials. With a [bot-token](#bot-token) checkout it passes the
+> The **author** is the Kings Actions Bot whatever the token, so history reads the same everywhere.
+> The **push** uses the checkout's credentials: with a [bot-token](#bot-token) checkout it passes the
 > rulesets the bot may bypass and starts the required checks; with the default token it does neither.
-> The commit identity is `github-actions[bot]` either way.
 
 ## major-tag-move
 
 Moves the major tag (version `2.2.0` → `v2`) to the current commit with a single forced push
 (`git tag -fa v2` + `git push -f origin v2`), so the tag never stops existing on the remote. On a
 new major the tag is created and the previous one stays on its last release. The major tag is
-always `vN`, whatever prefix the exact tag has.
+always `vN`, whatever prefix the exact tag has. The tagger is the Kings Actions Bot by default.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `version` | Yes | | Version just published, without prefix (e.g. `2.2.0`) |
+| `name` | No | `kings-actions-bot[bot]` | Tagger name |
+| `email` | No | `368077650+kings-actions-bot[bot]@users.noreply.github.com` | Tagger email |
 
 Needs `contents: write` and a checkout that keeps the credentials.
 
@@ -239,13 +244,15 @@ environment.
 
 ## tag-create
 
-Creates a tag on the current commit. When it already exists it is moved with a single forced push,
-so the tag never stops existing.
+Creates an annotated tag on the current commit. When it already exists it is moved with a single
+forced push, so the tag never stops existing. The tagger is the Kings Actions Bot by default.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `tag` | Yes | | Name of the tag to create or move |
 | `message` | No | `''` | Annotated tag message (empty = `Tag <name>`) |
+| `name` | No | `kings-actions-bot[bot]` | Tagger name |
+| `email` | No | `368077650+kings-actions-bot[bot]@users.noreply.github.com` | Tagger email |
 
 Needs `contents: write` and a checkout that keeps the credentials.
 

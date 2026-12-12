@@ -25,6 +25,7 @@ Default format: `[KTK-1][MINOR] Some title`, the card bracket optional, the type
 | `sha` | No | `''` | Commit whose PR labels are read (post-merge, when there is no PR number) |
 | `github-token` | No | `${{ github.token }}` | Token that reads the labels |
 | `required` | No | `'true'` | `'false'` reports an empty type instead of failing when the title has none |
+| `require-type-on-push` | No | `'true'` | `'false'` lets a push with no type (and no label) report an empty type instead of failing. Only matters with `required: 'false'` |
 
 ## Outputs
 
@@ -53,6 +54,23 @@ Default format: `[KTK-1][MINOR] Some title`, the card bracket optional, the type
     sha: ${{ github.sha }}
     required: 'false'
 ```
+
+## The push guard
+
+With `required: 'false'` the action is the first step of a release job and an empty type means
+"nothing to release". On a **push** event that would also hide a merge whose author forgot the type,
+so the action then asks the API which pull request the commit came from:
+
+| Commit | Result |
+|---|---|
+| Subject has a type | That type |
+| No type, the PR has the `no-version` label | `none`, with a notice |
+| No type, no label, came from a PR | **Fails**, naming the PR and the ways out ([Versioning](Versioning#a-merge-without-a-type-fails)) |
+| No type, direct push (no PR) | Empty type and a warning |
+
+The guard only runs on `push` with `sha` set and no `pr-number`: a PR check or a manual run has a
+title to fix instead. The PR's *current* title is deliberately not accepted, since the merged commit
+is what the release would come from.
 
 ## Notes
 

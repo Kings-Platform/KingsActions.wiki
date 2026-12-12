@@ -6,14 +6,17 @@ Delivery graph `ci` → `release` ([Delivery graph](Delivery-graph)); the caller
 
 - `ci`: [python-module-ci](Workflow-python-module-ci), with the same inputs.
 - `release`: reads the type first ([pr-title-check](Action-pr-title-check), `required: 'false'`; a
-  manual run takes `release-type`). With `none` or no type it ends green with `released: 'false'`.
+  manual run takes `release-type`). With `none` or the `no-version` label it ends green with
+  `released: 'false'`; a merge from a PR with no type and no label fails the job
+  ([Versioning](Versioning#a-merge-without-a-type-fails)).
   Otherwise it computes the version ([version-bump](Action-version-bump)), tags the commit
   (`tag-prefix` empty gives `1.0.0`) and creates the GitHub Release with the PR body as notes, builds
   the package **from that tag**, fails when the built files do not carry the release version,
   attaches them to the release and uploads them as the artifact `python-dist`. A re-run reuses the
   tag and the release.
 
-It does **not** publish to PyPI: see [Python modules](Python-modules).
+It does **not** publish to PyPI: see [Python modules](Python-modules). For a build of a branch that
+is not a release, see [python-module-dev-release](Workflow-python-module-dev-release).
 
 ## Inputs
 

@@ -36,4 +36,7 @@ jobs:
     #   pattern: '^(?P<type>MAJOR|MINOR|PATCH|NO-VER): \S'
 ```
 
+The post-merge side of the same rule (a merge to `main` with no type fails the release) is in
+[Versioning](Versioning#a-merge-without-a-type-fails).
+
 Include `edited`, `labeled` and `unlabeled` so fixing the title or the label re-runs the check.

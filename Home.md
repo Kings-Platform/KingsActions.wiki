@@ -53,10 +53,12 @@ steps:
 | Guide | What it covers |
 |---|---|
 | [Delivery graph](Delivery-graph) | The `ci` → `release` → `deploy` standard, `[NONE]` and hardening |
-| [Versioning](Versioning) | Version by PR title, `no-version`, tags, suffix tags, `RELEASES.md` |
-| [Kings Actions Bot](Kings-Actions-Bot) | Why and how workflows write as the bot App, and the fallback |
+| [Versioning](Versioning) | Version by PR title, `no-version`, the failing merge without a type, tags, suffix tags, `RELEASES.md` |
+| [Dev releases](Dev-releases) | `X.Y.Z-dev.N` builds of a branch: format, next version and `bump`, no PyPI, hatch-vcs setup |
+| [UI snapshot tests](UI-snapshot-tests) | Compare rendered images to baselines in the PR: flow, report contract, when and how to accept |
+| [Kings Actions Bot](Kings-Actions-Bot) | Why and how workflows write as the bot App, who signs commits and tags, and the fallback |
 | [Script repositories](Script-repositories) | Shell, Python and Node script repos with `scripts-ci` |
-| [Python modules](Python-modules) | CI, release, hatch-vcs and PyPI trusted publishing |
+| [Python modules](Python-modules) | CI, release, dev builds, hatch-vcs and PyPI trusted publishing |
 | [Claude Code plugins](Claude-Code-plugins) | Plugin CI, per-plugin releases and evals |
 
 ## Reusable workflows
@@ -64,7 +66,8 @@ steps:
 | Workflow | What it does |
 |---|---|
 | [app-distribution](Workflow-app-distribution) | Checks branch and version, builds the Windows `.exe` with Nuitka, zips it and publishes the release |
-| [app-snapshot](Workflow-app-snapshot) | Builds the `.exe` and publishes it as a pre-release `x.y.z.<run>-SNAPSHOT` |
+| [app-dev-release](Workflow-app-dev-release) | Builds the `.exe` and publishes it as a pre-release `X.Y.Z-dev.<run>` |
+| [app-snapshot](Workflow-app-snapshot) | Old name of `app-dev-release` (alias until the next major) |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch` |
 | [plugin-ci](Workflow-plugin-ci) | Validates and lints Claude Code plugins, no credentials |
@@ -74,27 +77,38 @@ steps:
 | [pr-title](Workflow-pr-title) | Fails when the PR title has no release type and the PR has no `no-version` label |
 | [publish-release](Workflow-publish-release) | Checks branch and version and publishes the release `<tag-prefix><version>` |
 | [python-module-ci](Workflow-python-module-ci) | Checks a Python module on a matrix of versions and runners |
+| [pyqt-app-ci](Workflow-pyqt-app-ci) | Fast PR checks of a PyQt desktop app on one pinned runner: install, compile, import every module, smoke tests, ruff, unit tests |
+| [python-module-dev-release](Workflow-python-module-dev-release) | `ci` → `dev-release`: tags `X.Y.Z-dev.N`, creates a pre-release and builds the package; never published to PyPI |
 | [python-module-release](Workflow-python-module-release) | `ci` → `release` for a Python package; the caller adds the PyPI `deploy` |
 | [scripts-ci](Workflow-scripts-ci) | Checks a repo of shell, Python and Node scripts |
+| [ui-snapshot](Workflow-ui-snapshot) | Runs the UI snapshot tests of a PR: new images become baselines, changed ones wait for acceptance in a sticky comment |
+| [ui-snapshot-accept](Workflow-ui-snapshot-accept) | Accepts the listed changes (checkbox or label): regenerates, proves and commits the baselines as the bot |
 | [workflow-audit](Workflow-workflow-audit) | Audits workflows and actions with zizmor, failing at or above a severity |
 
 ## Composite actions
 
 | Action | What it does |
 |---|---|
+| [actionlint](Action-actionlint) | Installs a pinned actionlint and lints the workflows of the repo |
 | [app-build](Action-app-build) | Builds the app `.exe` on Windows: Python, Nuitka cache, build script and Nuitka |
+| [assets-check](Action-assets-check) | Checks the asset folders: safe SVGs, file names, size limit, no conflict markers |
 | [build](Action-build) | Runs the repo's `build.bat`/`build.sh` and exposes the Python of the venv it created |
 | [check-version](Action-check-version) | Compares the `pyproject.toml` version with the latest published release |
+| [dev-version](Action-dev-version) | Builds the dev release version `X.Y.Z-dev.<run>` plus its PEP 440 and numeric forms (alias `snapshot-version`) |
 | [evidence-check](Action-evidence-check) | The Notion evidence gate behind the workflow of the same name |
 | [graphify-update](Action-graphify-update) | Updates the knowledge graph with graphify, forcing the rebuild when refused |
+| [import-all](Actions-pyqt#import-all) | Imports every module of a package and fails when any import raises |
 | [isort-fix](Action-isort-fix) | Sorts Python imports with isort and reports how many files changed |
 | [nuitka](Action-nuitka) | Builds the `.exe` with Nuitka from the entry module metadata |
 | [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage` |
-| [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject |
+| [optional-pytest](Actions-pyqt#optional-pytest) | Runs pytest on a folder when it exists and has tests; otherwise skips with a notice |
+| [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject; fails a merge that carries none |
 | [Python actions](Actions-python) | `python-check`, `python-unit-test`, `python-package-build` |
 | [releases-file](Action-releases-file) | Keeps a `RELEASES.md` table with the current release of each component |
 | [Script checks](Actions-scripts) | `shell-lint`, `text-guard`, `shell-unit-test` (alias `bats-run`), `node-unit-test` (alias `node-test`) |
-| [snapshot-version](Action-snapshot-version) | Builds the snapshot tag `x.y.z.<run>-SNAPSHOT` |
+| [snapshot-commit](Actions-ui-snapshot#snapshot-commit) | Commits only the baselines folder as the bot |
+| [snapshot-report](Actions-ui-snapshot#snapshot-report) | Classifies the UI snapshot report, publishes the comment, guards and closes the accept flow |
+| [snapshot-version](Action-snapshot-version) | Old name of `dev-version` (alias until the next major) |
 | [to-zip](Action-to-zip) | Compresses a file into a `.zip` next to it |
 | [version-bump](Action-version-bump) | Computes the next version from the latest release tag (optionally per suffix) plus a bump type |
 | [zizmor](Action-zizmor) | Installs a pinned zizmor and audits workflows and actions offline |
@@ -104,11 +118,11 @@ steps:
 | [git/bot-token](Action-git#bot-token) | Mints a Kings Actions Bot token, falling back to the default token |
 | [git/branch-check](Action-git#branch-check) | Fails the run when not on the expected branch |
 | [git/branch-release](Action-git#branch-release) | Computes the bump, creates `release/<version>` and bumps `pyproject.toml` |
-| [git/commit-bot](Action-git#commit-bot) | Sets the bot identity, commits what changed and pushes |
-| [git/major-tag-move](Action-git#major-tag-move) | Moves the major tag (`v2`) with a single forced push |
+| [git/commit-bot](Action-git#commit-bot) | Commits what changed as the Kings Actions Bot and pushes |
+| [git/major-tag-move](Action-git#major-tag-move) | Moves the major tag (`v2`) with a single forced push, as the bot |
 | [git/pr-ensure](Action-git#pr-ensure) | Creates the PR of a branch, or reuses/reopens the existing one |
 | [git/release-publish](Action-git#release-publish) | Creates or reuses a release, fills its notes, uploads an optional asset |
-| [git/tag-create](Action-git#tag-create) | Creates a tag on the current commit, moving it if it exists |
+| [git/tag-create](Action-git#tag-create) | Creates a tag on the current commit as the bot, moving it if it exists |
 | [git/tag-delete](Action-git#tag-delete) | Deletes the test tag of a published version |
 
 ## More
