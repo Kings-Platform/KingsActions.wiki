@@ -72,7 +72,7 @@ steps:
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
 | [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |
-| [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch` |
+| [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch`, re-running only the evidence job with `rerun-job` |
 | [plugin-pipeline](Workflow-plugin-pipeline) | One graph per PR for plugin repos: `Verify` -> `Eval` -> `Result` (the one required check) |
 | [plugin-ci](Workflow-plugin-ci) | Superseded: validates and lints Claude Code plugins, no credentials |
 | [plugin-eval](Workflow-plugin-eval) | Runs `claude plugin eval` with a cost ceiling |
@@ -80,7 +80,7 @@ steps:
 | [pr-release](Workflow-pr-release) | Creates `release/<version>` with the bumped version and badge, and opens its PR |
 | [pr-title](Workflow-pr-title) | Fails when the PR title has no release type and the PR has no `no-version` label |
 | [scripts-pipeline](Workflow-scripts-pipeline) | One graph per PR for script repos: `Verify` -> `Tests` -> `Result` (the one required check) |
-| [pr-title-recheck](Workflow-pr-title-recheck) | Re-runs the pipeline's `Verify` after a PR title edit changed its validity |
+| [pr-title-recheck](Workflow-pr-title-recheck) | Re-runs the pipeline's `Verify` after a PR title edit changed its validity, and with `data-source-id` only the evidence job after an edit changed its verdict |
 | [publish-release](Workflow-publish-release) | Checks branch and version and publishes the release `<tag-prefix><version>` |
 | [python-module-ci](Workflow-python-module-ci) | Checks a Python module on a matrix of versions and runners |
 | [pyqt-app-ci](Workflow-pyqt-app-ci) | Fast PR checks of a PyQt desktop app on one pinned runner: install, compile, import every module, smoke tests, ruff, unit tests |

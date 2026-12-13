@@ -32,7 +32,10 @@ use the action directly to pass a custom `github-token`.
 | `require-evidence` | No | `'false'` | `'true'` fails a PR with no evidence link in the section |
 | `base` | No | `''` | Sweep only open PRs targeting this branch (empty = all) |
 | `skip-drafts` | No | `'true'` | Do not evaluate draft PRs (passes with a notice). `'false'` evaluates them |
-| `rerun-workflow` | No | `''` | File name of the caller workflow the sweep re-runs (e.g. `pre-merge.yml`). Empty = the running workflow, from `GITHUB_WORKFLOW_REF` |
+| `rerun-workflow` | No | `''` | File name of the caller workflow the sweep re-runs (e.g. `pr.yml`), or a comma or newline separated list when branches use different layouts (`pr.yml, pre-merge.yml`); a file that does not exist is skipped when there is more than one. Empty = the running workflow, from `GITHUB_WORKFLOW_REF` |
+| `rerun-job` | No | `''` | Name of the evidence job in the caller workflow (e.g. `Evidence`). Set: the sweep judges that job's conclusion, not the run's, and re-runs only that job and its dependents. Matched by ` / ` segments, ignoring case, so `Evidence` finds `Evidence`, `Evidence / evidence`, `pipeline / Evidence / evidence`. Empty = judge and re-run the whole run |
+| `pr-number` | No | `''` | Sweep only this PR on any event (used by the edited helper after a description edit) |
+| `wait-seconds` | No | `'0'` | How long the sweep waits for an unfinished run of the PR before skipping it |
 | `notion-sync` | No | `'false'` | `'true'` adds the second step that writes the PR on each evidence page |
 | `notion-sync-token` | No | `''` | Notion token with **write** access to the evidence database; required when `notion-sync` is `'true'` |
 | `pr-url-property` | No | `PR` | URL property that receives the PR link |
@@ -49,7 +52,7 @@ re-run runs; without it the token is refused and the sweep fails with
 | Event | What it does |
 |---|---|
 | `pull_request` | Reads the PR fresh from the API (not the event snapshot, so a re-run sees the current description and labels), evaluates it, writes a job summary. Fails when the evidence is missing or not approved |
-| `schedule`, `workflow_dispatch` | **Sweep.** Lists the open PRs (filtered by `base`), and for each one finds the newest `pull_request` run of the caller workflow for the head commit and re-runs it when its conclusion differs from the fresh evaluation |
+| `schedule`, `workflow_dispatch`, or any event with `pr-number` | **Sweep.** Lists the open PRs (filtered by `base`, or just `pr-number`), and for each one finds the `pull_request` runs of the caller workflow (every file of `rerun-workflow`) for the head commit and re-runs a run when its conclusion differs from the fresh evaluation; with `rerun-job`, only the evidence job of the run, judged by its own conclusion |
 | Anything else | Fails with `unsupported event` |
 
 Sweep details, per PR:
@@ -62,6 +65,10 @@ Sweep details, per PR:
 | Run not completed | `skipped (run in progress)` |
 | Run conclusion matches the evaluation | `up to date` |
 | Run differs | `re-run` (`POST /actions/runs/{id}/rerun`) |
+| `rerun-job` set, job conclusion matches | `up to date` |
+| `rerun-job` set, job differs | `re-run` of that job only (`POST /actions/jobs/{id}/rerun`, which also re-runs its dependents, such as `Result`) |
+| `rerun-job` set, job skipped (an earlier job failed) | `skipped (job skipped)` |
+| `rerun-job` set, no job of that name in the run | `skipped (no such job)`, with a warning |
 | Run too old to re-run (403/422) | `skipped (cannot be re-run)`, with a warning |
 
 The sweep never fails because a PR is not approved; only on errors (one PR's error does not hide
