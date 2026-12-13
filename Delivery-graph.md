@@ -16,7 +16,7 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 |---|---|---|
 | `ci` | Lint, tests and build check of that commit. `release` has `needs: ci`, so a failing check never releases | `contents: read` |
 | `release` | Its **first step** reads the release type from the PR title or label ([pr-title-check](Action-pr-title-check) with `required: 'false'`). Every later step is guarded by an `if:` on `major`, `minor` or `patch` | `contents: write` |
-| `deploy` | `needs: release` and `if: needs.release.outputs.released == 'true'`. Takes the release to where it is consumed: per-plugin GitHub Releases, the package on PyPI, the moved major tag | what the target needs |
+| `deploy` | `needs: release` and `if: needs.release.outputs.released == 'true'`. Takes the release to where it is consumed: per-plugin GitHub Releases, the package on PyPI, the static site on GitHub Pages, the moved major tag | what the target needs |
 
 - A `[NONE]` title or the `no-version` label: the `release` job ends **green** at its first step with
   `released: 'false'`, no version is computed and `deploy` is skipped.
@@ -49,6 +49,7 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 | [plugin-release](Workflow-plugin-release) | `ci` ([plugin-ci](Workflow-plugin-ci)) → `release` (one bot commit) → `deploy` (matrix: tag and Release of each plugin) |
 | [python-module-release](Workflow-python-module-release) | `ci` ([python-module-ci](Workflow-python-module-ci)) → `release`; the caller adds `deploy` (PyPI) |
 | [python-module-dev-release](Workflow-python-module-dev-release) | `ci` (skippable with `skip-ci`) → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
+| [site-publish](Workflow-site-publish) | The `deploy` box of a caller, after its `release`: `check` (Pages is on) → `build` ([site-build](Workflow-site-build) on the release tag) → `deploy` (GitHub Pages). Skipped unless `released` is `'true'` |
 | [app-distribution](Workflow-app-distribution) | `validation` → `ci` ([pyqt-app-ci](Workflow-pyqt-app-ci), opt-in, unskippable, only when the version changed) → build → `release-publish`. Partly on the standard: build and release are still separate jobs without the `released` output |
 | [app-dev-release](Workflow-app-dev-release), [app-snapshot](Workflow-app-snapshot) | `dev-version` → `ci` (opt-in, skippable with `skip-ci`) → build → `release-publish`. Same caveat |
 | [publish-release](Workflow-publish-release), [pr-release](Workflow-pr-release) | Not on the standard yet: check and publish in one job, or a release branch |

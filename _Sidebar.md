@@ -59,6 +59,10 @@
 ### Wiki
 - [wiki-sync](Workflow-wiki-sync)
 
+### Static sites
+- [site-build](Workflow-site-build)
+- [site-publish](Workflow-site-publish)
+
 ## Actions
 
 ### Unit tests
@@ -115,6 +119,12 @@
 
 ### Wiki
 - [wiki-merge](Action-wiki-merge)
+- [wiki-checkout](Action-wiki-checkout)
+- [wiki-wait](Action-wiki-wait)
+
+### Static sites
+- [site-build](Action-site-build)
+- [pages-check](Action-pages-check)
 
 ### Claude Code plugins
 - [Plugin actions](Actions-plugins)
