@@ -2,6 +2,8 @@
 
 `Kings-Platform/KingsActions/.github/workflows/plugin-ci.yml@v2`
 
+**Superseded by [plugin-pipeline](Workflow-plugin-pipeline)**, kept working for current consumers.
+
 Checks Claude Code plugins without credentials: [plugin-validate](Actions-plugins#plugin-validate)
 (`claude plugin validate` on the marketplace and each plugin, strict by default),
 [plugin-lint](Actions-plugins#plugin-lint) (optionally with private names from a secret) and the

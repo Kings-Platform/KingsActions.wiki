@@ -73,7 +73,8 @@ steps:
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
 | [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |
 | [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch` |
-| [plugin-ci](Workflow-plugin-ci) | Validates and lints Claude Code plugins, no credentials |
+| [plugin-pipeline](Workflow-plugin-pipeline) | One graph per PR for plugin repos: `Verify` -> `Eval` -> `Result` (the one required check) |
+| [plugin-ci](Workflow-plugin-ci) | Superseded: validates and lints Claude Code plugins, no credentials |
 | [plugin-eval](Workflow-plugin-eval) | Runs `claude plugin eval` with a cost ceiling |
 | [plugin-release](Workflow-plugin-release) | `ci` → `release` → `deploy` for plugins, one tag sequence per plugin |
 | [pr-release](Workflow-pr-release) | Creates `release/<version>` with the bumped version and badge, and opens its PR |
@@ -109,7 +110,7 @@ steps:
 | [inno-setup](Action-inno-setup) | Packages a Nuitka standalone folder into a per-user Windows installer with Inno Setup |
 | [nuitka](Action-nuitka) | Builds the `.exe` with Nuitka from the entry module metadata |
 | [release-manifest](Action-release-manifest) | Writes the signed `latest.json` an app reads to find its newest version |
-| [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage` |
+| [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage`, `eval-scope` |
 | [optional-pytest](Actions-pyqt#optional-pytest) | Runs pytest on a folder when it exists and has tests; otherwise skips with a notice |
 | [jobs-result](Action-jobs-result) | Final gate of a job graph: green only if every needed job succeeded |
 | [pr-title-recheck](Action-pr-title-recheck) | Workflow-side logic of the title recheck |

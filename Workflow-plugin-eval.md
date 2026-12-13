@@ -5,7 +5,7 @@
 Runs `claude plugin eval` on one plugin with a hard cost ceiling and uploads the report as an
 artifact. Every run, even one stopped by the ceiling or a failing score, ends with a usage report
 ([plugin-eval-usage](Actions-plugins#plugin-eval-usage)). It **spends API credit**: needs the secret
-`anthropic-api-key` or `claude-code-oauth-token`, and the caller decides when it runs.
+`anthropic-api-key` or `claude-code-oauth-token`, and the caller decides when it runs. [plugin-pipeline](Workflow-plugin-pipeline) calls it once per plugin for PRs; call it directly for a manual-only eval.
 
 ## Inputs
 
