@@ -67,6 +67,15 @@ already sort as `2.0.0-dev.N`. The input exists on [dev-version](Action-dev-vers
 The word *snapshot* now only means the [UI snapshot tests](UI-snapshot-tests). The old names keep
 working as aliases until the next major.
 
+## Skipping CI
+
+A dev release can be made without running the CI first, for a build that has to reach QA before its
+tests are ready: `skip-ci: true` on [python-module-dev-release](Workflow-python-module-dev-release)
+and on [app-dev-release](Workflow-app-dev-release) (where the CI itself is opt-in with `ci: true`).
+The pre-release notes then **start with a warning** that CI was skipped and who started the run, so
+whoever installs it knows. Without `skip-ci`, a failed or cancelled CI never builds. Official versions
+have no such option.
+
 ## Dev releases never reach PyPI
 
 The PyPI index stays with real releases. A consumer installs a dev release from the GitHub

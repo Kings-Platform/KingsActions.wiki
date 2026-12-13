@@ -48,8 +48,13 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 | `main` (this repo) | `ci` (`validate`) → `release` → `deploy` (`major-tag-move`) |
 | [plugin-release](Workflow-plugin-release) | `ci` ([plugin-ci](Workflow-plugin-ci)) → `release` (one bot commit) → `deploy` (matrix: tag and Release of each plugin) |
 | [python-module-release](Workflow-python-module-release) | `ci` ([python-module-ci](Workflow-python-module-ci)) → `release`; the caller adds `deploy` (PyPI) |
-| [python-module-dev-release](Workflow-python-module-dev-release) | `ci` → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
-| [publish-release](Workflow-publish-release), [app-distribution](Workflow-app-distribution), [app-dev-release](Workflow-app-dev-release), [pr-release](Workflow-pr-release) | Not on the standard yet: the app flow (check, build and publish in one job, or a release branch) |
+| [python-module-dev-release](Workflow-python-module-dev-release) | `ci` (skippable with `skip-ci`) → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
+| [app-distribution](Workflow-app-distribution) | `validation` → `ci` ([pyqt-app-ci](Workflow-pyqt-app-ci), opt-in, unskippable, only when the version changed) → build → `release-publish`. Partly on the standard: build and release are still separate jobs without the `released` output |
+| [app-dev-release](Workflow-app-dev-release), [app-snapshot](Workflow-app-snapshot) | `dev-version` → `ci` (opt-in, skippable with `skip-ci`) → build → `release-publish`. Same caveat |
+| [publish-release](Workflow-publish-release), [pr-release](Workflow-pr-release) | Not on the standard yet: check and publish in one job, or a release branch |
+
+A job after a skipped `ci` is skipped too unless its `if` has a status function, so every job after a
+skippable or opt-in `ci` tests its ancestors with `!cancelled()` (as `plugin-release`'s `deploy` does).
 
 A nested `ci` call runs on the same commit and counts toward the caller's check names
 (`release / ci / ...`). GitHub allows up to ten levels of nested reusable workflows, and a nested

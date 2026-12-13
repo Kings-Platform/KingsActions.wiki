@@ -5,7 +5,7 @@
 Delivers a [dev build](Dev-releases) of any branch of a Python package: `ci` → `dev-release`
 ([Delivery graph](Delivery-graph)). The caller triggers it with `workflow_dispatch`.
 
-- `ci`: [python-module-ci](Workflow-python-module-ci), on the dispatched commit, with the same inputs.
+- `ci`: [python-module-ci](Workflow-python-module-ci), on the dispatched commit, with the same inputs. Skipped with `skip-ci`.
 - `dev-release`: [dev-version](Action-dev-version) (`source: tags`) reads the highest release tag and
   adds the bump and the run number (`1.2.3` released gives `1.2.4-dev.17`); then
   [release-publish](Action-git#release-publish) creates that tag on the dispatched commit and a
@@ -35,10 +35,18 @@ The [python-module-ci](Workflow-python-module-ci) inputs (`python-versions`, `os
 | `tag-prefix` | `''` | Prefix of the release tags and of the pre-release tag (`v` gives `v1.2.4-dev.17`) |
 | `python-version` | `3.13` | Python of the build |
 | `working-directory` | `.` | Folder of the Python project |
+| `skip-ci` | `false` | Skips the `ci` job and makes the pre-release anyway. The notes then open with a warning that CI was skipped and who started the run. Without it, a failed or cancelled `ci` never builds |
 
 It has no `release-type`: there is no type to read.
 
 Optional secret `actions-bot-private-key` ([Kings Actions Bot](Kings-Actions-Bot)).
+
+## Skipping CI
+
+`skip-ci` is for a build that has to reach QA before its tests are ready. The `dev-release` job has
+`if: !cancelled() && (inputs.skip-ci || needs.ci.result == 'success')`: a skipped `ci` would otherwise
+skip it too, and a failed or cancelled one must still stop it. The notes are written by
+[dev-release-notes](Action-dev-release-notes).
 
 ## Outputs
 
@@ -57,6 +65,11 @@ Optional secret `actions-bot-private-key` ([Kings Actions Bot](Kings-Actions-Bot
 # <consumer>/.github/workflows/dev-release.yml
 on:
   workflow_dispatch:
+    inputs:
+      skip-ci:
+        description: Make the dev release without running the CI first
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -65,7 +78,9 @@ jobs:
     uses: Kings-Platform/KingsActions/.github/workflows/python-module-dev-release.yml@v2
     permissions:
       contents: write
-    # with: bump, tag-prefix, working-directory, ruff, qt, ... (same as python-module-release)
+    with:
+      skip-ci: ${{ inputs.skip-ci }}
+      # also: bump, tag-prefix, working-directory, ruff, qt, ... (same as python-module-release)
     secrets:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```
