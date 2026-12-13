@@ -19,7 +19,7 @@ The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__c
 | `console-mode` | No | `'disable'` | `--windows-console-mode`: `disable`, `attach`, `force` or `hide` |
 | `include-data-dir` | No | `''` | Space-separated `<source>=<target>` dirs; `{entry}` = entry module name |
 | `include-package-data` | No | `''` | Space-separated packages whose data files to embed |
-| `extra-args` | No | `''` | Extra Nuitka arguments, appended before the entry module |
+| `extra-args` | No | `''` | Extra Nuitka arguments, appended before the entry module. Must not contain `--onefile` or `--standalone` (`mode` sets it) |
 
 ## Outputs
 
@@ -32,7 +32,7 @@ The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__c
 ## Modes
 
 - `onefile` (default): `--onefile`, one `dist/<app-name>.exe`.
-- `standalone`: `--standalone`; Nuitka's `dist/<entry>.dist` folder is renamed to `dist/<app-name>` (an existing folder of that name is replaced). Zip it with [to-zip](Action-to-zip), which accepts a folder.
+- `standalone`: `--standalone`; Nuitka's `dist/<entry>.dist` folder is renamed to `dist/<app-name>` (an existing folder of that name is replaced). Zip it with [to-zip](Action-to-zip), which accepts a folder, or package it with [inno-setup](Action-inno-setup). If the `<entry>.dist` folder is missing the action fails with an error naming it.
 
 ## Usage
 

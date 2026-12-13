@@ -90,6 +90,7 @@
 ### Build
 - [python-package-build](Actions-python#python-package-build)
 - [app-build](Action-app-build)
+- [inno-setup](Action-inno-setup)
 - [nuitka](Action-nuitka)
 - [build](Action-build)
 - [to-zip](Action-to-zip)
