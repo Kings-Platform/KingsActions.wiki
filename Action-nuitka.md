@@ -2,7 +2,7 @@
 
 `Kings-Platform/KingsActions/actions/nuitka@v2`
 
-Builds the Windows `.exe` with Nuitka from the repo's entry module, found from the `pyproject.toml`
+Builds the Windows `.exe` (single file or standalone folder) with Nuitka from the repo's entry module, found from the `pyproject.toml`
 project name. Needs a Windows runner and the dependencies already installed (see [build](Action-build)).
 
 The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__company__`,
@@ -12,6 +12,7 @@ The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__c
 
 | Name | Required | Default | Description |
 |---|---|---|---|
+| `mode` | No | `'onefile'` | `onefile` builds a single `.exe`; `standalone` builds the folder `dist/<app-name>` with `<app-name>.exe` and its dependencies inside |
 | `path` | No | `'.'` | Repo root (where `pyproject.toml` lives) |
 | `python` | No | `'python'` | Interpreter to use (the `python` output of [build](Action-build)) |
 | `plugins` | No | `''` | Space-separated Nuitka plugins (e.g. `pyqt6`) |
@@ -25,7 +26,13 @@ The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__c
 | Name | Description |
 |---|---|
 | `app-name` | App name (`__app_name__`) |
-| `exe-path` | Path of the generated `.exe` |
+| `exe-path` | Path of the generated `.exe` (inside the folder in `standalone` mode) |
+| `dist-path` | `standalone`: the folder `dist/<app-name>`. `onefile`: the folder that holds the `.exe` |
+
+## Modes
+
+- `onefile` (default): `--onefile`, one `dist/<app-name>.exe`.
+- `standalone`: `--standalone`; Nuitka's `dist/<entry>.dist` folder is renamed to `dist/<app-name>` (an existing folder of that name is replaced). Zip it with [to-zip](Action-to-zip), which accepts a folder.
 
 ## Usage
 
