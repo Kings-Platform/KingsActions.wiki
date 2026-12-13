@@ -3,7 +3,7 @@
 `Kings-Platform/KingsActions/.github/workflows/docs-eval.yml@v2`
 
 Checks whether an AI finds and applies the rules of a docs repository by reading only its files. For
-each YAML case, Claude answers the question with `Read`, `Grep` and `Glob` over the repo, and a judge
+each YAML case, Claude answers the question with `Read`, `Grep` and `Glob` over a copy of the repo without the cases, and a judge
 model checks the answer against the expected points. Spends API credit (or the plan's limit, with an
 OAuth token). The work is done by the [docs-eval](Action-docs-eval) action. Overview:
 [Docs repositories](Docs-repositories#docs-eval).
