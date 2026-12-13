@@ -11,6 +11,7 @@ first when asked), runs the repo's build script ([build](Action-build)) and Nuit
 
 | Name | Required | Default | Description |
 |---|---|---|---|
+| `mode` | No | `'onefile'` | `onefile` builds a single `.exe`; `standalone` builds the folder `dist/<app-name>` with `<app-name>.exe` and its dependencies inside |
 | `clear-cache` | No | `'false'` | `'true'` clears the Nuitka cache before running (clean rebuild) |
 | `python-version` | No | `'3.13'` | Python version used in the build |
 | `build-args` | No | `''` | Argument passed to the repo's build script (e.g. a `pyproject.toml` extras group) |
@@ -24,7 +25,8 @@ first when asked), runs the repo's build script ([build](Action-build)) and Nuit
 
 | Name | Description |
 |---|---|
-| `exe-path` | Path of the generated `.exe` |
+| `exe-path` | Path of the generated `.exe` (inside the folder in `standalone` mode) |
+| `dist-path` | `standalone`: the folder `dist/<app-name>`. `onefile`: the folder that holds the `.exe` |
 | `app-name` | App name (`__app_name__` of the entry module) |
 
 ## Permissions
