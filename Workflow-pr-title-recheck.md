@@ -2,7 +2,7 @@
 
 `Kings-Platform/KingsActions/.github/workflows/pr-title-recheck.yml@v2`
 
-Helper for [scripts-pipeline](Workflow-scripts-pipeline). Editing a PR title does not start the PR
+Helper for [scripts-pipeline](Workflow-scripts-pipeline) and [plugin-pipeline](Workflow-plugin-pipeline). Editing a PR title does not start the PR
 workflow, and a re-run reuses the old event payload. This workflow runs the
 [pr-title-recheck](Action-pr-title-recheck) action: when the title's validity changed it re-runs the
 pipeline's `Verify` job and its dependents. **Never make it a required check.**

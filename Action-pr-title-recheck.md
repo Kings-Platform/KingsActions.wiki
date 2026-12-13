@@ -13,7 +13,7 @@ Run on `pull_request: [edited]`, through the workflow [pr-title-recheck](Workflo
    /actions/jobs/{job_id}/rerun`, which re-runs `Verify` and the jobs that need it.
 
 A step with no verdict (skipped, cancelled, missing) is left alone. The job and step names are
-constants in the script, checked against `scripts-pipeline.yml` by a unit test.
+constants in the script, checked against `scripts-pipeline.yml` and `plugin-pipeline.yml` by a unit test. Re-running the `Verify` job of a called workflow through the API works and re-runs its dependents.
 
 ## Inputs
 
