@@ -88,6 +88,8 @@
 - [version-bump](Action-version-bump)
 - [check-version](Action-check-version)
 - [dev-version](Action-dev-version)
+- [dev-release-notes](Action-dev-release-notes)
+- [app-ci-inputs](Action-app-ci-inputs)
 - [snapshot-version](Action-snapshot-version) (alias)
 - [releases-file](Action-releases-file)
 

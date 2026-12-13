@@ -101,6 +101,8 @@ steps:
 | [build](Action-build) | Runs the repo's `build.bat`/`build.sh` and exposes the Python of the venv it created |
 | [check-version](Action-check-version) | Compares the `pyproject.toml` version with the latest published release |
 | [dev-dependency-check](Action-dev-dependency-check) | Fails when a `pyproject.toml` dependency pins a pre-release version; skips PR bases that are not guarded |
+| [app-ci-inputs](Action-app-ci-inputs) | Fails early when the app's CI is on but `runs-on` or `package` is empty |
+| [dev-release-notes](Action-dev-release-notes) | Writes the notes of a dev build; opens with a warning when CI was skipped and who started the run |
 | [dev-version](Action-dev-version) | Builds the dev release version `X.Y.Z-dev.<run>` plus its PEP 440 and numeric forms (alias `snapshot-version`) |
 | [docs-ci-config](Action-docs-ci-config) | Resolves the lychee arguments, markdownlint globs and config of the docs checks |
 | [evidence-check](Action-evidence-check) | The Notion evidence gate behind the workflow of the same name |
