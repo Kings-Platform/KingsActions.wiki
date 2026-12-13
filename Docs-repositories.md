@@ -15,7 +15,7 @@ Both jobs get their settings from [docs-ci-config](Action-docs-ci-config).
 
 When the repo has its own config (`.markdownlint-cli2.*` or `.markdownlint.*`) it is the only one
 used. Otherwise a light default applies: every rule on except `MD013` (line length), `MD033` (inline
-HTML) and `MD041` (first line a heading), with `MD024` (duplicate headings) only for sibling headings.
+HTML), `MD041` (first line a heading) and `MD060` (table column alignment), with `MD024` (duplicate headings) only for sibling headings.
 
 ## Caller
 
