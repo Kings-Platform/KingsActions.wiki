@@ -2,6 +2,8 @@
 
 `Kings-Platform/KingsActions/.github/workflows/scripts-ci.yml@v2`
 
+**Superseded by [scripts-pipeline](Workflow-scripts-pipeline)**, kept working for current consumers.
+
 Checks a repo of scripts, one job per runner of `os` (default `["ubuntu-latest", "macos-latest"]`).
 Every part has defaults and skips itself when there is nothing to check, so a repo passes only what
 it needs. Overview: [Script repositories](Script-repositories).

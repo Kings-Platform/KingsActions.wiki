@@ -78,6 +78,8 @@ steps:
 | [plugin-release](Workflow-plugin-release) | `ci` → `release` → `deploy` for plugins, one tag sequence per plugin |
 | [pr-release](Workflow-pr-release) | Creates `release/<version>` with the bumped version and badge, and opens its PR |
 | [pr-title](Workflow-pr-title) | Fails when the PR title has no release type and the PR has no `no-version` label |
+| [scripts-pipeline](Workflow-scripts-pipeline) | One graph per PR for script repos: `Verify` -> `Tests` -> `Result` (the one required check) |
+| [pr-title-recheck](Workflow-pr-title-recheck) | Re-runs the pipeline's `Verify` after a PR title edit changed its validity |
 | [publish-release](Workflow-publish-release) | Checks branch and version and publishes the release `<tag-prefix><version>` |
 | [python-module-ci](Workflow-python-module-ci) | Checks a Python module on a matrix of versions and runners |
 | [pyqt-app-ci](Workflow-pyqt-app-ci) | Fast PR checks of a PyQt desktop app on one pinned runner: install, compile, import every module, smoke tests, ruff, unit tests |
@@ -109,6 +111,8 @@ steps:
 | [release-manifest](Action-release-manifest) | Writes the signed `latest.json` an app reads to find its newest version |
 | [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage` |
 | [optional-pytest](Actions-pyqt#optional-pytest) | Runs pytest on a folder when it exists and has tests; otherwise skips with a notice |
+| [jobs-result](Action-jobs-result) | Final gate of a job graph: green only if every needed job succeeded |
+| [pr-title-recheck](Action-pr-title-recheck) | Workflow-side logic of the title recheck |
 | [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject; fails a merge that carries none |
 | [Python actions](Actions-python) | `python-check`, `python-unit-test`, `python-package-build` |
 | [releases-file](Action-releases-file) | Keeps a `RELEASES.md` table with the current release of each component |

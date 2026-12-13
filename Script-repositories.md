@@ -1,8 +1,9 @@
 # Script repositories
 
 Repos of shell, Python and Node scripts are checked by one reusable workflow,
-[scripts-ci](Workflow-scripts-ci), built from independent actions that can also be used alone.
-Source of truth: [README](https://github.com/Kings-Platform/KingsActions#script-repositories).
+[scripts-pipeline](Workflow-scripts-pipeline) (one graph per PR: `Verify`, `Tests`, `Result`; it supersedes
+[scripts-ci](Workflow-scripts-ci)), plus [pr-title-recheck](Workflow-pr-title-recheck) for title edits. Its parts are independent actions that can also be used alone.
+Source of truth: [README](https://github.com/Kings-Platform/KingsActions#one-workflow-per-pr).
 
 | Part | Action | Skips itself when |
 |---|---|---|

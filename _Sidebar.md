@@ -20,7 +20,8 @@
 ## Reusable workflows
 
 ### CI
-- [scripts-ci](Workflow-scripts-ci)
+- [scripts-pipeline](Workflow-scripts-pipeline)
+- [scripts-ci](Workflow-scripts-ci) (superseded)
 - [python-module-ci](Workflow-python-module-ci)
 - [pyqt-app-ci](Workflow-pyqt-app-ci)
 - [plugin-ci](Workflow-plugin-ci)
@@ -50,6 +51,7 @@
 
 ### Pull requests
 - [pr-title](Workflow-pr-title)
+- [pr-title-recheck](Workflow-pr-title-recheck)
 - [evidence-check](Workflow-evidence-check)
 - [code-standardize](Workflow-code-standardize)
 
@@ -81,6 +83,7 @@
 
 ### Versioning and release
 - [pr-title-check](Action-pr-title-check)
+- [pr-title-recheck](Action-pr-title-recheck)
 - [version-bump](Action-version-bump)
 - [check-version](Action-check-version)
 - [dev-version](Action-dev-version)
@@ -105,6 +108,7 @@
 
 ### Pull requests
 - [evidence-check](Action-evidence-check)
+- [jobs-result](Action-jobs-result)
 
 ### Wiki
 - [wiki-merge](Action-wiki-merge)

@@ -22,6 +22,7 @@ Default format: `[KTK-1][MINOR] Some title`, the card bracket optional, the type
 | `none-keyword` | No | `NONE` | Word of the type bracket that means "no release" |
 | `no-version-label` | No | `no-version` | PR label that means "no release" when the title has no type. Empty = ignore labels |
 | `pr-number` | No | `''` | PR whose labels are read (`pull_request` events) |
+| `live-title` | No | `'false'` | `'true'` reads the current title through the API from `pr-number` (a re-run reuses the stale event payload); `title` stays the fallback without a PR number. Labels are always read live |
 | `sha` | No | `''` | Commit whose PR labels are read (post-merge, when there is no PR number) |
 | `github-token` | No | `${{ github.token }}` | Token that reads the labels |
 | `required` | No | `'true'` | `'false'` reports an empty type instead of failing when the title has none |
