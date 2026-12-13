@@ -14,6 +14,7 @@ reuses it for the release build. The steps are in [site-build (action)](Action-s
 | `command` | Yes | | Shell command that builds the site, e.g. `python -m docs_site` |
 | `site-dir` | Yes | | Folder the command writes, relative to `working-directory` |
 | `ref` | No | the run's ref | Branch, tag or SHA to build |
+| `runs-on` | No | `ubuntu-latest` | Runner of the build; pick the one whose fonts the generated images must match |
 | `python-version` | No | `3.13` | |
 | `working-directory` | No | `.` | Folder with `pyproject.toml` |
 | `install` | No | `.` | `pip install` arguments, e.g. `-e ".[docs]"`. Empty = skip |

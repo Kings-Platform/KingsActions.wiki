@@ -23,7 +23,7 @@ flowchart LR
 | `released` | Yes | | The release job's `released` output; anything but `'true'` skips every job |
 | `tag` | Yes | | The release job's `tag` output |
 | `command`, `site-dir` | Yes | | As in [site-build](Workflow-site-build) |
-| `python-version`, `working-directory`, `install`, `qt`, `env`, `wiki`, `wiki-env` | No | as site-build | |
+| `runs-on`, `python-version`, `working-directory`, `install`, `qt`, `env`, `wiki`, `wiki-env` | No | as site-build | |
 | `wiki-wait` | No | `true` | With `wiki: true`, wait for the merged PR's wiki texts to be published |
 | `wiki-wait-timeout` | No | `600` | Seconds |
 
