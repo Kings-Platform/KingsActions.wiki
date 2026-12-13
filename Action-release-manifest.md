@@ -89,3 +89,7 @@ jobs:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
       release-signing-key: ${{ secrets.RELEASE_SIGNING_KEY }}
 ```
+
+The early check is the small action `installer-inputs`: it reads `app-id` and the signing key from
+the environment and fails with `::error title=installer::` naming what is missing, without printing
+the key.
