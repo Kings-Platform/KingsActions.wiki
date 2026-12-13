@@ -26,4 +26,6 @@ Same as the [workflow](Workflow-docs-eval#inputs), plus:
 - Each call runs `claude -p --output-format json --setting-sources "" --strict-mcp-config`, so no
   user settings, hooks or MCP servers leak in; the answer gets only `Read`, `Grep` and `Glob`, the
   judge no tools.
+- The answer runs in a temporary copy of the repo without the cases folder and `.git`, so the model
+  can't read the expected points.
 - A failing or timed-out call counts as one failed run, not as a crash.
