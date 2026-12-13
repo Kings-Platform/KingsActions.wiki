@@ -14,8 +14,9 @@ Both jobs get their settings from [docs-ci-config](Action-docs-ci-config).
 ## Markdownlint config
 
 When the repo has its own config (`.markdownlint-cli2.*` or `.markdownlint.*`) it is the only one
-used. Otherwise a light default applies: every rule on except `MD013` (line length), `MD033` (inline
-HTML) and `MD041` (first line a heading), with `MD024` (duplicate headings) only for sibling headings.
+used. Otherwise the default applies: the stock rules, with prose wrapped at 120 columns (`MD013`,
+tables and code excluded), compact table separators `| --- |` (`MD060`), inline HTML allowed (`MD033`)
+and `MD024` (duplicate headings) only for sibling headings.
 
 ## Caller
 
