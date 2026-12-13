@@ -20,18 +20,24 @@ Version format and the `bump` rule: [Dev releases](Dev-releases).
 | `include-package-data` | No | `''` | Space-separated packages whose data files to embed (e.g. `tzdata`) |
 | `extra-args` | No | `''` | Extra Nuitka arguments, POSIX shell-quoted on every OS (quote values with spaces, forward slashes in paths) |
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
+| `installer` | No | `false` (boolean) | `true` ships an installer instead of the bare `.exe`: see [Installer and signed manifest](Action-release-manifest#installer-in-the-app-workflows). Needs `app-id` and the secret `release-signing-key` |
+| `app-id` | No | `''` | Stable GUID of the app for the installer (same in every release). Required when `installer` is `true` |
 
 ## Secrets
 
 Optional `actions-bot-private-key`: the pre-release is created as the bot (see [Kings Actions Bot](Kings-Actions-Bot)).
 
+Optional `release-signing-key`: Ed25519 private key that signs `latest.json`. Required when `installer` is `true` (the first job fails early otherwise).
+
 ## Jobs
 
 | Job | Runner | Permissions | Steps |
 |---|---|---|---|
-| `dev-version` | ubuntu | `contents: read` | [dev-version](Action-dev-version) (`source: auto`, `bump`) |
-| `app-build` | windows | `contents: read`, `actions: write` | [app-build](Action-app-build), upload artifact `exe` |
-| `release-publish` | ubuntu | `contents: write` | [to-zip](Action-to-zip), [release-publish](Action-git#release-publish) (`prerelease: 'true'`, `target: github.sha`), [actions-notice](Action-git#actions-notice) |
+| `dev-version` | ubuntu | `contents: read` | installer inputs check (only with `installer`), [dev-version](Action-dev-version) (`source: auto`, `bump`) |
+| `app-build` | windows | `contents: read`, `actions: write` | [app-build](Action-app-build) (`mode: standalone` with `installer`), [inno-setup](Action-inno-setup) (with `installer`), upload artifact `exe` |
+| `release-publish` | ubuntu | `contents: write` | (with `installer`: rename the installer), [to-zip](Action-to-zip), [release-manifest](Action-release-manifest) (with `installer`, channel `dev`), [release-publish](Action-git#release-publish) (`prerelease: 'true'`, `target: github.sha`), [actions-notice](Action-git#actions-notice) |
+
+With `installer: true` the pre-release also carries a `dev` channel `latest.json`. It is an asset of the pre-release only: GitHub's `latest` release ignores pre-releases, so the stable manifest URL is unaffected.
 
 ## Caller permissions
 

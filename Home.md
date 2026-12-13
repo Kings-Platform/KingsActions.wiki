@@ -106,6 +106,7 @@ steps:
 | [isort-fix](Action-isort-fix) | Sorts Python imports with isort and reports how many files changed |
 | [inno-setup](Action-inno-setup) | Packages a Nuitka standalone folder into a per-user Windows installer with Inno Setup |
 | [nuitka](Action-nuitka) | Builds the `.exe` with Nuitka from the entry module metadata |
+| [release-manifest](Action-release-manifest) | Writes the signed `latest.json` an app reads to find its newest version |
 | [Plugin actions](Actions-plugins) | `plugin-validate`, `plugin-lint`, `plugin-version-set`, `plugin-release-plan`, `plugin-release-prepare`, `plugin-eval`, `plugin-eval-usage` |
 | [optional-pytest](Actions-pyqt#optional-pytest) | Runs pytest on a folder when it exists and has tests; otherwise skips with a notice |
 | [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject; fails a merge that carries none |

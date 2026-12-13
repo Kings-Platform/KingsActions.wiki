@@ -92,6 +92,7 @@
 - [app-build](Action-app-build)
 - [inno-setup](Action-inno-setup)
 - [nuitka](Action-nuitka)
+- [release-manifest](Action-release-manifest)
 - [build](Action-build)
 - [to-zip](Action-to-zip)
 
