@@ -26,6 +26,7 @@ The entry module must expose `__app_name__`, `__version__`, `__icon_win__`, `__c
 | Name | Description |
 |---|---|
 | `app-name` | App name (`__app_name__`) |
+| `company` | Company name (`__company__`), the publisher for [inno-setup](Action-inno-setup) |
 | `exe-path` | Path of the generated `.exe` (inside the folder in `standalone` mode) |
 | `dist-path` | `standalone`: the folder `dist/<app-name>`. `onefile`: the folder that holds the `.exe` |
 

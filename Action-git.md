@@ -211,15 +211,15 @@ setting **Allow GitHub Actions to create and approve pull requests** must be on.
 
 ## release-publish
 
-Creates (or reuses) the release `<tag-prefix><version><tag-suffix>`, fills its notes and uploads an optional
-asset.
+Creates (or reuses) the release `<tag-prefix><version><tag-suffix>`, fills its notes and uploads optional
+assets.
 
 | Input | Required | Default | Description |
 |---|---|---|---|
 | `version` | Yes | | Release version, without prefix (`x.y.z`) |
 | `tag-prefix` | No | `''` | Prefix of the tag and release name (`v` gives `v1.2.0`) |
 | `tag-suffix` | No | `''` | Suffix of the tag and release name (`-ab` gives `1.2.0-ab`) |
-| `asset-path` | No | `''` | File to upload as a release asset |
+| `asset-path` | No | `''` | File to upload as a release asset. Several files: one path per line (one upload, `--clobber`) |
 | `draft` | No | `'false'` | `'true'` creates the release as a draft |
 | `prerelease` | No | `'false'` | `'true'` marks it as a pre-release |
 | `target` | No | `''` | Commit or branch the tag is created on when it does not exist yet (empty = default branch) |

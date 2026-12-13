@@ -21,19 +21,23 @@ The entry module (the `pyproject.toml` project name) must expose `__app_name__`,
 | `include-package-data` | No | `''` | Space-separated packages whose data files to embed (e.g. `tzdata`) |
 | `extra-args` | No | `''` | Extra Nuitka arguments, POSIX shell-quoted on every OS (quote values with spaces, forward slashes in paths) |
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
+| `installer` | No | `false` (boolean) | `true` ships an installer instead of the bare `.exe`: see [Installer and signed manifest](Action-release-manifest#installer-in-the-app-workflows). Needs `app-id` and the secret `release-signing-key` |
+| `app-id` | No | `''` | Stable GUID of the app for the installer (same in every release). Required when `installer` is `true` |
 | `test-tag-pattern` | No | `{major}.{minor}-Test` | Test tag deleted after publishing; empty = none |
 
 ## Secrets
 
 Optional `actions-bot-private-key`: the release is published as the bot (see [Kings Actions Bot](Kings-Actions-Bot)).
 
+Optional `release-signing-key`: Ed25519 private key that signs `latest.json`. Required when `installer` is `true` (the first job fails early otherwise).
+
 ## Jobs
 
 | Job | Runner | Permissions | Steps |
 |---|---|---|---|
-| `validation` | ubuntu | `contents: read` | [branch-check](Action-git#branch-check) (`main`), [check-version](Action-check-version) |
-| `app-distribution` (if changed) | windows | `contents: read`, `actions: write` | [app-build](Action-app-build), upload artifact `exe` |
-| `release-publish` (if changed) | ubuntu | `contents: write`, `pull-requests: read` | [to-zip](Action-to-zip), [release-publish](Action-git#release-publish) (`target: github.sha`), [tag-delete](Action-git#tag-delete) |
+| `validation` | ubuntu | `contents: read` | installer inputs check (only with `installer`), [branch-check](Action-git#branch-check) (`main`), [check-version](Action-check-version) |
+| `app-distribution` (if changed) | windows | `contents: read`, `actions: write` | [app-build](Action-app-build) (`mode: standalone` with `installer`), [inno-setup](Action-inno-setup) (with `installer`), upload artifact `exe` (the installer with `installer`) |
+| `release-publish` (if changed) | ubuntu | `contents: write`, `pull-requests: read` | (with `installer`: rename the installer to `<app-name> <version>.exe`), [to-zip](Action-to-zip), [release-manifest](Action-release-manifest) (with `installer`, channel `stable`), [release-publish](Action-git#release-publish) (`target: github.sha`), [tag-delete](Action-git#tag-delete) |
 
 ## Caller permissions
 
@@ -64,6 +68,8 @@ jobs:
 ```
 
 ## Notes
+
+- With `installer: true` the release holds `<app-name>.<version>.zip` (the installer zipped) and `latest.json`; `releases/latest/download/latest.json` is the stable manifest URL. See [release-manifest](Action-release-manifest).
 
 - Runs only from `main`: `branch-check` is called with its default.
 - The version comes from `pyproject.toml` here (unlike the [PR-title flow](Versioning), which uses tags). Not yet on the [Delivery graph](Delivery-graph) standard.

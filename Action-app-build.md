@@ -25,6 +25,7 @@ first when asked), runs the repo's build script ([build](Action-build)) and Nuit
 
 | Name | Description |
 |---|---|
+| `company` | Company name (`__company__` of the entry module) |
 | `exe-path` | Path of the generated `.exe` (inside the folder in `standalone` mode) |
 | `dist-path` | `standalone`: the folder `dist/<app-name>`. `onefile`: the folder that holds the `.exe` |
 | `app-name` | App name (`__app_name__` of the entry module) |
