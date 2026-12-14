@@ -50,8 +50,8 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 | [python-module-release](Workflow-python-module-release) | `ci` ([python-module-ci](Workflow-python-module-ci)) → `release`; the caller adds `deploy` (PyPI) |
 | [python-module-dev-release](Workflow-python-module-dev-release) | `ci` (skippable with `skip-ci`) → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
 | [site-publish](Workflow-site-publish) | The `deploy` box of a caller, after its `release`: `check` (Pages is on) → `build` ([site-build](Workflow-site-build) on the release tag) → `deploy` (GitHub Pages). Skipped unless `released` is `'true'` |
-| [app-distribution](Workflow-app-distribution) | `validation` → `ci` ([pyqt-app-ci](Workflow-pyqt-app-ci), opt-in, unskippable, only when the version changed) → build → `release-publish`. Partly on the standard: build and release are still separate jobs without the `released` output |
-| [app-dev-release](Workflow-app-dev-release), [app-snapshot](Workflow-app-snapshot) | `dev-version` → `ci` (opt-in, skippable with `skip-ci`) → build → `release-publish`. Same caveat |
+| [app-distribution](Workflow-app-distribution) | `validation` → `ci` ([pyqt-app-ci](Workflow-pyqt-app-ci), opt-in, unskippable, only when the version changed) → build → `installer-test` (with `installer`, unskippable) → `release-publish`. Partly on the standard: build and release are still separate jobs without the `released` output |
+| [app-dev-release](Workflow-app-dev-release), [app-snapshot](Workflow-app-snapshot) | `dev-version` → `ci` (opt-in, skippable with `skip-ci`) → build → `installer-test` (with `installer`, skippable with `skip-installer-test`) → `release-publish`. Same caveat |
 | [publish-release](Workflow-publish-release), [pr-release](Workflow-pr-release) | Not on the standard yet: check and publish in one job, or a release branch |
 
 A job after a skipped `ci` is skipped too unless its `if` has a status function, so every job after a

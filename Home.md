@@ -68,6 +68,7 @@ steps:
 |---|---|
 | [app-distribution](Workflow-app-distribution) | Checks branch and version, builds the Windows `.exe` with Nuitka, zips it and publishes the release |
 | [app-dev-release](Workflow-app-dev-release) | Builds the `.exe` and publishes it as a pre-release `X.Y.Z-dev.<run>` |
+| [installer-check](Workflow-installer-check) | Builds the installer and runs the installer test without publishing, for the release pull request |
 | [app-snapshot](Workflow-app-snapshot) | Old name of `app-dev-release` (alias until the next major) |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
@@ -109,6 +110,8 @@ steps:
 | [graphify-update](Action-graphify-update) | Updates the knowledge graph with graphify, forcing the rebuild when refused |
 | [import-all](Actions-pyqt#import-all) | Imports every module of a package and fails when any import raises |
 | [isort-fix](Action-isort-fix) | Sorts Python imports with isort and reports how many files changed |
+| [installer-test](Action-installer-test) | Installs, starts, updates and uninstalls the real Windows installer and fails with the step that broke |
+| [installer-previous](Action-installer-previous) | Downloads the installer of the latest release that ships one, for the update test |
 | [inno-setup](Action-inno-setup) | Packages a Nuitka standalone folder into a per-user Windows installer with Inno Setup |
 | [nuitka](Action-nuitka) | Builds the `.exe` with Nuitka from the entry module metadata |
 | [release-manifest](Action-release-manifest) | Writes the signed `latest.json` an app reads to find its newest version |

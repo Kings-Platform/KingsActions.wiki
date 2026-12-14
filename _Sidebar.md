@@ -49,6 +49,7 @@
 
 ### Build and distribution
 - [app-distribution](Workflow-app-distribution)
+- [installer-check](Workflow-installer-check)
 
 ### Pull requests
 - [pr-title](Workflow-pr-title)
@@ -101,6 +102,8 @@
 - [python-package-build](Actions-python#python-package-build)
 - [app-build](Action-app-build)
 - [inno-setup](Action-inno-setup)
+- [installer-test](Action-installer-test)
+- [installer-previous](Action-installer-previous)
 - [nuitka](Action-nuitka)
 - [release-manifest](Action-release-manifest)
 - [build](Action-build)

@@ -23,6 +23,13 @@ The entry module (the `pyproject.toml` project name) must expose `__app_name__`,
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
 | `installer` | No | `false` (boolean) | `true` ships an installer instead of the bare `.exe`: see [Installer and signed manifest](Action-release-manifest#installer-in-the-app-workflows). Needs `app-id` and the secret `release-signing-key` |
 | `app-id` | No | `''` | Stable GUID of the app for the installer (same in every release). Required when `installer` is `true` |
+| `installer-test-update` | No | `true` (boolean) | Tests an update over the latest published release that ships an installer; skipped with a notice when there is none |
+| `installer-test-seconds` | No | `15` | Seconds the installed app must stay alive with its window |
+| `installer-test-window-title` | No | `''` | Regular expression the main window title must match |
+| `installer-test-allow-dialog` | No | `''` | Regular expression of dialog titles expected at startup |
+| `installer-test-error-title` | No | `''` | Regular expression of titles and dialog texts that mean an error (empty = built-in list) |
+| `installer-test-user-data-dir` | No | `''` | The app's user data folder outside the install folder, `%VAR%` allowed (empty = `%APPDATA%\<app-name>`) |
+| `installer-test-app-log` | No | `''` | Path of a log file the app writes, copied into the test report |
 | `test-tag-pattern` | No | `{major}.{minor}-Test` | Test tag deleted after publishing; empty = none |
 | `ci` | No | `false` (boolean) | Runs [pyqt-app-ci](Workflow-pyqt-app-ci) before the build, when the version changed. Off by default, so callers that do not opt in behave as before. **There is no way to skip it once on** |
 | `runs-on` | When `ci` is `true` | `''` | CI: runner label, pinned by the caller (e.g. `windows-2025`) |
@@ -50,11 +57,12 @@ Optional `release-signing-key`: Ed25519 private key that signs `latest.json`. Re
 | `validation` | ubuntu | `contents: read` | installer inputs check (only with `installer`), [app-ci-inputs](Action-app-ci-inputs) (only matters with `ci`), [branch-check](Action-git#branch-check) (`main`), [check-version](Action-check-version) |
 | `ci` (with `ci`, if changed) | the `runs-on` input | `contents: read` | [pyqt-app-ci](Workflow-pyqt-app-ci) |
 | `app-distribution` (if changed) | windows | `contents: read`, `actions: write` | [app-build](Action-app-build) (`mode: standalone` with `installer`), [inno-setup](Action-inno-setup) (with `installer`), upload artifact `exe` (the installer with `installer`) |
+| `installer-test` (if changed, with `installer`) | windows | `contents: read` | download artifact `exe`, [installer-previous](Action-installer-previous) (with `installer-test-update`), [installer-test](Action-installer-test) on the very artifact `release-publish` publishes. A failure publishes nothing; there is no way to skip it |
 | `release-publish` (if changed) | ubuntu | `contents: write`, `pull-requests: read` | (with `installer`: rename the installer to `<app-name> <version>.exe`), [to-zip](Action-to-zip), [release-manifest](Action-release-manifest) (with `installer`, channel `stable`), [release-publish](Action-git#release-publish) (`target: github.sha`), [tag-delete](Action-git#tag-delete) |
 
 ## CI before the build
 
-With `ci: true` the graph is `validation` → `ci` → `app-distribution` → `release-publish`. The `ci` job
+With `ci: true` the graph is `validation` → `ci` → `app-distribution` → `installer-test` → `release-publish` (the test job only with `installer`). The `ci` job
 runs only when `validation` says the version changed, so an unchanged `main` spends no CI. A failed or
 cancelled CI never builds or publishes. `app-distribution` and `release-publish` have an `if` with
 `!cancelled()` and the results of their ancestors: without a status function, GitHub skips a job whose

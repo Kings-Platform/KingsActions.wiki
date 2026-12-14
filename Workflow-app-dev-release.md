@@ -22,6 +22,14 @@ Version format and the `bump` rule: [Dev releases](Dev-releases).
 | `clear-cache` | No | `false` (boolean) | Clears the Nuitka cache before building |
 | `installer` | No | `false` (boolean) | `true` ships an installer instead of the bare `.exe`: see [Installer and signed manifest](Action-release-manifest#installer-in-the-app-workflows). Needs `app-id` and the secret `release-signing-key` |
 | `app-id` | No | `''` | Stable GUID of the app for the installer (same in every release). Required when `installer` is `true` |
+| `installer-test-update` | No | `true` (boolean) | Tests an update over the latest published release that ships an installer; skipped with a notice when there is none |
+| `installer-test-seconds` | No | `15` | Seconds the installed app must stay alive with its window |
+| `installer-test-window-title` | No | `''` | Regular expression the main window title must match |
+| `installer-test-allow-dialog` | No | `''` | Regular expression of dialog titles expected at startup |
+| `installer-test-error-title` | No | `''` | Regular expression of titles and dialog texts that mean an error (empty = built-in list) |
+| `installer-test-user-data-dir` | No | `''` | The app's user data folder outside the install folder, `%VAR%` allowed (empty = `%APPDATA%\<app-name>`) |
+| `installer-test-app-log` | No | `''` | Path of a log file the app writes, copied into the test report |
+| `skip-installer-test` | No | `false` (boolean) | With `installer`: skips the installer test and publishes anyway. The notes then open with a warning that the installer was not tested and who started the run. `skip-ci` does not skip it |
 | `ci` | No | `false` (boolean) | Runs [pyqt-app-ci](Workflow-pyqt-app-ci) before the build. Off by default, so callers that do not opt in behave as before. See [CI before the build](#ci-before-the-build) |
 | `skip-ci` | No | `false` (boolean) | With `ci`: skips it and builds anyway. The notes then open with a warning that CI was skipped and who started the run |
 | `runs-on` | When `ci` is `true` | `''` | CI: runner label, pinned by the caller (e.g. `windows-2025`) |
@@ -49,18 +57,19 @@ Optional `release-signing-key`: Ed25519 private key that signs `latest.json`. Re
 | `dev-version` | ubuntu | `contents: read` | installer inputs check (only with `installer`), [app-ci-inputs](Action-app-ci-inputs) (only matters with `ci`), [dev-version](Action-dev-version) (`source: auto`, `bump`) |
 | `ci` (with `ci` and no `skip-ci`) | the `runs-on` input | `contents: read` | [pyqt-app-ci](Workflow-pyqt-app-ci) |
 | `app-build` | windows | `contents: read`, `actions: write` | [app-build](Action-app-build) (`mode: standalone` with `installer`), [inno-setup](Action-inno-setup) (with `installer`), upload artifact `exe` |
+| `installer-test` (with `installer`, unless `skip-installer-test`) | windows | `contents: read` | download artifact `exe`, [installer-previous](Action-installer-previous) (pre-releases included), [installer-test](Action-installer-test) |
 | `release-publish` | ubuntu | `contents: write` | (with `installer`: rename the installer), [to-zip](Action-to-zip), [release-manifest](Action-release-manifest) (with `installer`, channel `dev`), [dev-release-notes](Action-dev-release-notes), [release-publish](Action-git#release-publish) (`prerelease: 'true'`, `target: github.sha`), [actions-notice](Action-git#actions-notice) |
 
 With `installer: true` the pre-release also carries a `dev` channel `latest.json`. It is an asset of the pre-release only: GitHub's `latest` release ignores pre-releases, so the stable manifest URL is unaffected.
 
 ## CI before the build
 
-With `ci: true` the graph is `dev-version` → `ci` → `app-build` → `release-publish`. A failed or
+With `ci: true` the graph is `dev-version` → `ci` → `app-build` → `installer-test` → `release-publish`. A failed or
 cancelled CI never builds. `skip-ci: true` skips the CI job and builds anyway; the pre-release notes
 then start with a warning that CI was skipped and who started the run (`github.actor`). `skip-ci` does
 nothing while `ci` is off: there was no CI to skip, so there is no warning either.
 
-`app-build` and `release-publish` have an `if` with `!cancelled()` and the results of their
+`app-build`, `installer-test` and `release-publish` have an `if` with `!cancelled()` and the results of their
 ancestors: without a status function, GitHub skips a job whose ancestor was skipped.
 
 ## Caller permissions
