@@ -95,11 +95,13 @@ With `notion-sync: 'true'` a second step runs after the verification, even when 
 (`!cancelled()`), and writes the PR link on every evidence page in the section.
 
 - Runs only on `pull_request` events; in the sweep it emits a notice and does nothing.
+- Fills the PR property only when it is **empty**: the first PR keeps the evidence when a later one (an
+  epic merged to its base) cites it too. To move an evidence to another PR, clear the property.
 - **Never fails the job**: every error becomes a `::warning` and a summary line.
 - Empty `notion-sync-token` → warning, nothing written.
 - `pr-relation-property`: the target table comes from the evidence database schema; the page is
   searched by `PR Number` (when several repos share the table, the page whose title equals the PR
-  title wins). Not found → warning, only the URL is set. Existing relations are kept.
+  title wins). Not found → warning, no relation is set. Existing relations are kept.
 
 ## Usage
 
