@@ -14,6 +14,7 @@ actor is written in backticks: a bare `@name` would notify that account. Pass th
 |---|---|---|---|
 | `title` | Yes | | First line of the notes, e.g. `Dev build, not a release.` |
 | `ci-skipped` | No | `false` | `true` when the CI that should have run was skipped on purpose |
+| `installer-test-skipped` | No | `false` | `true` when the installer test that should have run was skipped on purpose: a second warning opens the notes |
 | `actor` | No | `github.actor` | Who started the run |
 | `branch` | No | `github.ref_name` | Branch the build came from |
 | `commit` | No | `github.sha` | Commit the build came from |
