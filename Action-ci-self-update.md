@@ -1,10 +1,10 @@
-# Action: ci-batch
+# Action: ci-self-update
 
-`Kings-Platform/KingsActions/actions/ci-batch@v2`
+`Kings-Platform/KingsActions/actions/ci-self-update@v2`
 
 Merges a CI-only PR directly: author in `allowed-authors`, every changed path under `allowed-paths`,
 title without a release type, not a draft and `required-check` green on the head. Anything else is left
-alone, silently; with the check not green yet it does nothing. See [ci-batch](Workflow-ci-batch) for the
+alone, silently; with the check not green yet it does nothing. See [ci-self-update](Workflow-ci-self-update) for the
 rules. Needs a token that writes pull requests and merges past the ruleset (a GitHub App token).
 
 ## Inputs

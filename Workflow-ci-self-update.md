@@ -1,6 +1,6 @@
-# Workflow: ci-batch
+# Workflow: ci-self-update
 
-`Kings-Platform/KingsActions/.github/workflows/ci-batch.yml@v2`
+`Kings-Platform/KingsActions/.github/workflows/ci-self-update.yml@v2`
 
 Lets a CI-only pull request merge itself, with no label. The workflow merges the PR directly as a
 GitHub App (a direct merge uses the App's ruleset bypass; GitHub auto-merge does not) if **all** hold:
@@ -9,7 +9,7 @@ paths) starts with one of `allowed-paths`, the title has no `[MAJOR]`, `[MINOR]`
 `required-check` is completed and successful on the PR head. A PR that does not qualify is left alone,
 silently (no comment, no label). While the check is not green the run exits without acting, so the
 caller also triggers on the finished pipeline workflow (below). The merge is pinned to the head commit
-it checked. Runs the [ci-batch](Action-ci-batch) action.
+it checked. Runs the [ci-self-update](Action-ci-self-update) action.
 
 The workflow names no organization or bot: the App comes from the secrets, the authors from the input.
 
@@ -51,8 +51,8 @@ on:
 permissions: {}
 
 jobs:
-  ci-batch:
-    uses: Kings-Platform/KingsActions/.github/workflows/ci-batch.yml@v2
+  ci-self-update:
+    uses: Kings-Platform/KingsActions/.github/workflows/ci-self-update.yml@v2
     permissions:
       pull-requests: read
     with:
