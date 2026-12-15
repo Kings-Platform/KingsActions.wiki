@@ -6,6 +6,7 @@ The actions behind [pyqt-app-ci](Workflow-pyqt-app-ci), each usable on its own.
 
 - [import-all](#import-all)
 - [optional-pytest](#optional-pytest)
+- [pyqt-app-ci](#pyqt-app-ci)
 
 ## import-all
 
@@ -65,3 +66,24 @@ inherited `offscreen` would hide its bugs.
     path: tests/smoke
     timeout: '300'
 ```
+
+## pyqt-app-ci
+
+`Kings-Platform/KingsActions/actions/pyqt-app-ci@v2`
+
+The checks of [pyqt-app-ci](Workflow-pyqt-app-ci) as steps: Python setup, install, compile, import every
+module, smoke tests, ruff and unit tests, in that order. The caller does the checkout (with the full
+history when the version comes from git tags). Used by the `pyqt-app-ci` workflow and by
+[app-distribution](Workflow-app-distribution), so both run the very same checks.
+
+| Input | Required | Default | Description |
+|---|---|---|---|
+| `package` | Yes | | Importable name of the app package |
+| `python-version` | No | `''` | Empty = the one in `.python-version`, else 3.13 |
+| `install` | No | `.` | `pip install -e` target |
+| `import-exclude` | No | `''` | Module globs the import check skips, one per line |
+| `smoke-tests` | No | `tests/smoke` | Smoke test folder, skipped when it does not exist |
+| `smoke-timeout` | No | `300` | Seconds before the smoke tests are killed |
+| `tests` | No | `tests` | Unit test folder, skipped when it does not exist |
+| `ruff` | No | `true` | `'true'` runs `ruff check` on the package |
+| `ruff-version` | No | `0.17.7` | Pinned ruff version |

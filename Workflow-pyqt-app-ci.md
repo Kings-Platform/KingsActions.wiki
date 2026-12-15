@@ -20,8 +20,10 @@ release part.
 not exist (or holds no test), so the workflow can be wired before the tests are written. A folder
 that exists is never bypassed: a failing test fails the job.
 
-[app-dev-release](Workflow-app-dev-release) and [app-distribution](Workflow-app-distribution) can call it
-before their build (`ci: true`), forwarding these inputs by the same names.
+[app-dev-release](Workflow-app-dev-release) and [app-distribution](Workflow-app-distribution) can run these checks
+before their build (`ci: true`), forwarding these inputs by the same names. The workflow is a thin wrapper of the
+[pyqt-app-ci action](Actions-pyqt#pyqt-app-ci); [app-distribution](Workflow-app-distribution) calls the action
+directly, as steps of its build job.
 
 ## Inputs
 

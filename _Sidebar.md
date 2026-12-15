@@ -76,6 +76,7 @@
 - [Shell lint and text guard](Actions-scripts)
 - [python-check](Actions-python#python-check)
 - [import-all](Actions-pyqt#import-all)
+- [pyqt-app-ci](Actions-pyqt#pyqt-app-ci)
 - [assets-check](Action-assets-check)
 - [actionlint](Action-actionlint)
 - [zizmor](Action-zizmor)
