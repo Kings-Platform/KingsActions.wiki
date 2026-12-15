@@ -2,10 +2,10 @@
 
 `Kings-Platform/KingsActions/actions/ci-batch@v2`
 
-Merges a PR with the opt-in label directly when it is CI-only and the `required-check` is green;
-otherwise disables any auto-merge, removes the label and comments why. With the check not green yet it
-does nothing. See [ci-batch](Workflow-ci-batch) for the rules. Needs a token that
-writes pull requests (a GitHub App token).
+Merges a CI-only PR directly: author in `allowed-authors`, every changed path under `allowed-paths`,
+title without a release type, not a draft and `required-check` green on the head. Anything else is left
+alone, silently; with the check not green yet it does nothing. See [ci-batch](Workflow-ci-batch) for the
+rules. Needs a token that writes pull requests and merges past the ruleset (a GitHub App token).
 
 ## Inputs
 
@@ -16,7 +16,6 @@ writes pull requests (a GitHub App token).
 | `required-check` | No | `pipeline / Result` | Check run that must be successful before the merge |
 | `github-token` | Yes | | Token that reads the PR, edits labels and merges |
 | `allowed-authors` | Yes | | Comma-separated logins that may use the label |
-| `label` | No | `ci-batch` | Opt-in label |
 | `allowed-paths` | No | `.github/` | Comma-separated path prefixes |
 | `merge-method` | No | `squash` | `squash`, `merge` or `rebase` |
 | `repository` | No | current repo | Repository of the PR |
