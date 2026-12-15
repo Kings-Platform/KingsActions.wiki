@@ -24,7 +24,7 @@ The workflow names no organization or bot: the App comes from the secrets, the a
 
 | Name | Required | Description |
 |---|---|---|
-| `app-id` | Yes | ID of the GitHub App that enables auto-merge (Pull requests and Contents write) |
+| `app-id` | Yes | App ID or client ID of the GitHub App that enables auto-merge (Pull requests and Contents write) |
 | `app-private-key` | Yes | Private key of that App |
 
 ## Caller permissions
