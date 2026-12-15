@@ -2,8 +2,8 @@
 
 `Kings-Platform/KingsActions/actions/ci-self-update@v2`
 
-Merges a CI-only PR directly, with no label, if **all** hold: the author is in `allowed-authors`, the PR
-is not a draft, every changed path (a rename counts both paths) starts with one of `allowed-paths` and the
+Merges a CI-only PR directly, with no label, if **all** hold: the PR targets the repository's default branch (read from the PR itself, nothing is hardcoded; a sync PR into another branch is left alone), the author is in `allowed-authors`, the PR
+is not a draft, it changes at least one file (an empty file list never qualifies), every changed path (a rename counts both paths) starts with one of `allowed-paths` and the
 title has no `[MAJOR]`, `[MINOR]` or `[PATCH]`. Anything else is left alone, silently (no comment, no
 label). The merge is direct, with `--admin` (`gh` applies the GitHub App's ruleset bypass only with it; GitHub
 auto-merge does not) and pinned to the head commit it read.
@@ -16,7 +16,9 @@ already on the default branch, and zizmor rejects it. The job is not a required 
 
 The action names no organization or bot: the App comes from the token, the authors from the input. The App
 needs `Pull requests` and `Contents` write on the repository and must be a bypass actor of the branch
-ruleset (`pull_request` mode).
+ruleset (`pull_request` mode). If the base branch or the default branch cannot be read from the PR, the action fails and merges nothing.
+
+The base and the default branch come from the same call that reads the PR, so the permissions are unchanged: the App token needs contents write, pull requests write and metadata read; the job token only `pull-requests: read`.
 
 ## Inputs
 
