@@ -70,6 +70,7 @@ steps:
 | [app-dev-release](Workflow-app-dev-release) | Builds the `.exe` and publishes it as a pre-release `X.Y.Z-dev.<run>` |
 | [installer-check](Workflow-installer-check) | Builds the installer and runs the installer test without publishing, for the release pull request |
 | [app-snapshot](Workflow-app-snapshot) | Old name of `app-dev-release` (alias until the next major) |
+| [ci-batch](Workflow-ci-batch) | Enables auto-merge on a labeled CI-only PR |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
 | [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |

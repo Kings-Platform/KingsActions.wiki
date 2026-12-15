@@ -55,6 +55,7 @@
 - [pr-title](Workflow-pr-title)
 - [pr-title-recheck](Workflow-pr-title-recheck)
 - [evidence-check](Workflow-evidence-check)
+- [ci-batch](Workflow-ci-batch)
 - [code-standardize](Workflow-code-standardize)
 
 ### Wiki
