@@ -55,7 +55,6 @@
 - [pr-title](Workflow-pr-title)
 - [pr-title-recheck](Workflow-pr-title-recheck)
 - [evidence-check](Workflow-evidence-check)
-- [ci-self-update](Workflow-ci-self-update)
 - [code-standardize](Workflow-code-standardize)
 
 ### Wiki
@@ -83,6 +82,7 @@
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
 - [docs-eval](Action-docs-eval)
+- [ci-self-update](Action-ci-self-update)
 
 ### UI snapshots
 - [snapshot-report](Actions-ui-snapshot#snapshot-report)

@@ -70,7 +70,6 @@ steps:
 | [app-dev-release](Workflow-app-dev-release) | Builds the `.exe` and publishes it as a pre-release `X.Y.Z-dev.<run>` |
 | [installer-check](Workflow-installer-check) | Builds the installer and runs the installer test without publishing, for the release pull request |
 | [app-snapshot](Workflow-app-snapshot) | Old name of `app-dev-release` (alias until the next major) |
-| [ci-self-update](Workflow-ci-self-update) | Merges a CI-only PR once the required check is green |
 | [code-standardize](Workflow-code-standardize) | Sorts imports with isort, updates the graphify graph and commits the result |
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
 | [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |
@@ -103,6 +102,7 @@ steps:
 | [build](Action-build) | Runs the repo's `build.bat`/`build.sh` and exposes the Python of the venv it created |
 | [check-version](Action-check-version) | Compares the `pyproject.toml` version with the latest published release |
 | [dev-dependency-check](Action-dev-dependency-check) | Fails when a `pyproject.toml` dependency pins a pre-release version; skips PR bases that are not guarded |
+| [ci-self-update](Action-ci-self-update) | Merges a CI-only PR directly, as the last job of the PR pipeline |
 | [app-ci-inputs](Action-app-ci-inputs) | Fails early when the app's CI is on but `runs-on` or `package` is empty |
 | [dev-release-notes](Action-dev-release-notes) | Writes the notes of a dev build; opens with a warning when CI was skipped and who started the run |
 | [dev-version](Action-dev-version) | Builds the dev release version `X.Y.Z-dev.<run>` plus its PEP 440 and numeric forms (alias `snapshot-version`) |
