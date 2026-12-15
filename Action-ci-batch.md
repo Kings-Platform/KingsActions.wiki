@@ -2,16 +2,19 @@
 
 `Kings-Platform/KingsActions/actions/ci-batch@v2`
 
-Enables auto-merge on a PR with the opt-in label when it is CI-only; otherwise disables auto-merge,
-removes the label and comments why. See [ci-batch](Workflow-ci-batch) for the rules. Needs a token that
+Merges a PR with the opt-in label directly when it is CI-only and the `required-check` is green;
+otherwise disables any auto-merge, removes the label and comments why. With the check not green yet it
+does nothing. See [ci-batch](Workflow-ci-batch) for the rules. Needs a token that
 writes pull requests (a GitHub App token).
 
 ## Inputs
 
 | Name | Required | Default | Description |
 |---|---|---|---|
-| `pr-number` | Yes | | Number of the PR |
-| `github-token` | Yes | | Token that reads the PR, edits labels and enables auto-merge |
+| `pr-number` | No | | Number of the PR; empty to use `head-sha` |
+| `head-sha` | No | | Head commit whose open PRs are handled when `pr-number` is empty |
+| `required-check` | No | `pipeline / Result` | Check run that must be successful before the merge |
+| `github-token` | Yes | | Token that reads the PR, edits labels and merges |
 | `allowed-authors` | Yes | | Comma-separated logins that may use the label |
 | `label` | No | `ci-batch` | Opt-in label |
 | `allowed-paths` | No | `.github/` | Comma-separated path prefixes |
