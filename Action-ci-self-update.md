@@ -5,8 +5,8 @@
 Merges a CI-only PR directly, with no label, if **all** hold: the author is in `allowed-authors`, the PR
 is not a draft, every changed path (a rename counts both paths) starts with one of `allowed-paths` and the
 title has no `[MAJOR]`, `[MINOR]` or `[PATCH]`. Anything else is left alone, silently (no comment, no
-label). The merge is direct (a direct merge uses the GitHub App's ruleset bypass; GitHub auto-merge does
-not) and pinned to the head commit it read.
+label). The merge is direct, with `--admin` (`gh` applies the GitHub App's ruleset bypass only with it; GitHub
+auto-merge does not) and pinned to the head commit it read.
 
 It is meant to be the **last job of the PR pipeline**, after the job that is the required check
 (`needs: [result]`, `if: success() && github.event_name == 'pull_request'`). The run itself proves the check
