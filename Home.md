@@ -104,6 +104,8 @@ steps:
 | [dev-dependency-check](Action-dev-dependency-check) | Fails when a `pyproject.toml` dependency pins a pre-release version; skips PR bases that are not guarded |
 | [artifact-link](Action-artifact-link) | Puts the link of a browsable artifact in the run summary and in one PR comment |
 | [ci-self-update](Action-ci-self-update) | Merges a CI-only PR directly, as the last job of the PR pipeline |
+| [gitflow-sync-open](Action-gitflow-sync-open) | Opens or updates the PR that carries one branch back into another (main → develop) |
+| [gitflow-sync-merge](Action-gitflow-sync-merge) | Merges that PR with a merge commit, as the last job of its pipeline |
 | [app-ci-inputs](Action-app-ci-inputs) | Fails early when the app's CI is on but `runs-on` or `package` is empty |
 | [dev-release-notes](Action-dev-release-notes) | Writes the notes of a dev build; opens with a warning when CI was skipped and who started the run |
 | [dev-version](Action-dev-version) | Builds the dev release version `X.Y.Z-dev.<run>` plus its PEP 440 and numeric forms (alias `snapshot-version`) |

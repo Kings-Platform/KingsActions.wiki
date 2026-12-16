@@ -85,6 +85,8 @@
 - [docs-eval](Action-docs-eval)
 - [artifact-link](Action-artifact-link)
 - [ci-self-update](Action-ci-self-update)
+- [gitflow-sync-open](Action-gitflow-sync-open)
+- [gitflow-sync-merge](Action-gitflow-sync-merge)
 
 ### UI snapshots
 - [snapshot-report](Actions-ui-snapshot#snapshot-report)
