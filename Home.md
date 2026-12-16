@@ -102,6 +102,7 @@ steps:
 | [build](Action-build) | Runs the repo's `build.bat`/`build.sh` and exposes the Python of the venv it created |
 | [check-version](Action-check-version) | Compares the `pyproject.toml` version with the latest published release |
 | [dev-dependency-check](Action-dev-dependency-check) | Fails when a `pyproject.toml` dependency pins a pre-release version; skips PR bases that are not guarded |
+| [artifact-link](Action-artifact-link) | Puts the link of a browsable artifact in the run summary and in one PR comment |
 | [ci-self-update](Action-ci-self-update) | Merges a CI-only PR directly, as the last job of the PR pipeline |
 | [app-ci-inputs](Action-app-ci-inputs) | Fails early when the app's CI is on but `runs-on` or `package` is empty |
 | [dev-release-notes](Action-dev-release-notes) | Writes the notes of a dev build; opens with a warning when CI was skipped and who started the run |

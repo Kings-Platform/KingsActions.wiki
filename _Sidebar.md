@@ -83,6 +83,7 @@
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
 - [docs-eval](Action-docs-eval)
+- [artifact-link](Action-artifact-link)
 - [ci-self-update](Action-ci-self-update)
 
 ### UI snapshots
