@@ -90,6 +90,7 @@ steps:
 | [scripts-ci](Workflow-scripts-ci) | Checks a repo of shell, Python and Node scripts |
 | [ui-snapshot](Workflow-ui-snapshot) | Runs the UI snapshot tests of a PR: new images become baselines, changed ones wait for acceptance in a sticky comment |
 | [ui-snapshot-accept](Workflow-ui-snapshot-accept) | Accepts the listed changes (checkbox or label): regenerates, proves and commits the baselines as the bot |
+| [python-quality](Workflow-python-quality) | Python checks as one job: Ruff (opt-in) and unit tests |
 | [workflow-audit](Workflow-workflow-audit) | Audits workflows and actions with zizmor, failing at or above a severity |
 
 ## Composite actions
