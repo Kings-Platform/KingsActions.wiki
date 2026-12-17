@@ -92,7 +92,7 @@ the images of anything not `same` as the artifact `ui-snapshot` (7 days).
 One comment per PR, owned by the bot and recognized by the marker `<!-- ui-snapshot -->`. It is
 edited in place on every run, never duplicated.
 
-- Under the title, `Rodada de <short sha>, <dd/mm HH:MM>` (São Paulo time): the PR head commit the run
+- Under the title, `Rodada de <short sha>, <dd/mm HH:MM>` (UTC-3): the PR head commit the run
   tested, linked, and when the comment was written. GitHub shows only the creation date of an edited
   comment, so this line is what tells a fresh comment from an old one.
 - Every run rebuilds the comment with the checkbox unticked: a tick given to older images never
@@ -105,8 +105,8 @@ edited in place on every run, never duplicated.
 - The images are committed to the orphan branch `snapshots-preview`, under `<pr>/<run>/<id>/`, and
   read through `raw.githubusercontent.com`. A private repository does not render them there, so the
   comment shows broken images: use the artifact instead.
-- When the tests pass again the comment is reset; after an accept it says which commit holds the
-  new baselines.
+- When a round passes, any earlier comment (pending, accepted or an older round) is rewritten to "no
+  differences" with the new round; after an accept it says which commit holds the new baselines.
 
 ## When to accept
 
