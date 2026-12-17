@@ -3,8 +3,7 @@
 `Kings-Platform/KingsActions/actions/ruff@v2`
 
 Installs a pinned [Ruff](https://docs.astral.sh/ruff/) and lints the caller's Python, with GitHub
-annotations; optionally checks the formatting too. Used by
-[plugin-pipeline](Workflow-plugin-pipeline) when `python-lint` is on.
+annotations; optionally checks the formatting too.
 
 ## Inputs
 
