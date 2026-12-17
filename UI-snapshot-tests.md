@@ -92,6 +92,12 @@ the images of anything not `same` as the artifact `ui-snapshot` (7 days).
 One comment per PR, owned by the bot and recognized by the marker `<!-- ui-snapshot -->`. It is
 edited in place on every run, never duplicated.
 
+- Under the title, `Rodada de <short sha>, <dd/mm HH:MM>` (São Paulo time): the PR head commit the run
+  tested, linked, and when the comment was written. GitHub shows only the creation date of an edited
+  comment, so this line is what tells a fresh comment from an old one.
+- Every run rebuilds the comment with the checkbox unticked: a tick given to older images never
+  carries over to a new push.
+
 - Each changed story is a collapsible block with the before, after and diff images; new ones are
   listed under their own heading. At most 40 stories are shown, the rest is in the artifact.
 - The last line is the checkbox `- [ ] Aceitar as alterações acima`, which carries the ids to accept
