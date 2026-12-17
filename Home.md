@@ -132,6 +132,7 @@ steps:
 | [snapshot-version](Action-snapshot-version) | Old name of `dev-version` (alias until the next major) |
 | [to-zip](Action-to-zip) | Compresses a file into a `.zip` next to it |
 | [version-bump](Action-version-bump) | Computes the next version from the latest release tag (optionally per suffix) plus a bump type |
+| [ruff](Action-ruff) | Installs a pinned Ruff and lints the caller's Python with its own config |
 | [zizmor](Action-zizmor) | Installs a pinned zizmor and audits workflows and actions offline |
 | [git/actions-cache-clear](Action-git#actions-cache-clear) | Deletes an Actions cache entry by key |
 | [git/actions-notice](Action-git#actions-notice) | Emits a notice annotation when the message is set |

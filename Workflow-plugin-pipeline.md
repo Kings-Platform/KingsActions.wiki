@@ -15,7 +15,7 @@ Verify  ->  Eval (<plugin>) ...  ->  Result
 
 | Job | What it does |
 |---|---|
-| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Python tests`, `Workflow audit`, `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
+| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Python lint` (with `python-lint`), `Python tests`, `Workflow audit`, `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
 | `Eval (<plugin>)` | Matrix over `plugins`, `needs: Verify`, runs only when `Eval scope` said `true`. Each leg calls [plugin-eval](Workflow-plugin-eval) (cost ceiling, usage report, artifact) |
 | `Result` | `if: always()`; runs [jobs-result](Action-jobs-result) over `toJSON(needs)` with `allow-skipped: eval`. `Eval` may be skipped; anything else not green is red |
 
@@ -35,7 +35,8 @@ legs show as `pipeline / Eval (<plugin>) / eval`. Do not use `paths:` filters on
 
 ## Inputs
 
-`strict` (`true`) and `python-tests` (`tests`) as [plugin-ci](Workflow-plugin-ci); `pr-title` (`true`),
+`strict` (`true`) and `python-tests` (`tests`) as [plugin-ci](Workflow-plugin-ci); `python-lint` (`false`) runs [ruff](Action-ruff) with the repo's own
+Ruff config, `python-format` (`false`) also checks the formatting; `pr-title` (`true`),
 `pr-title-pattern`, `pr-title-none-keyword`, `pr-title-no-version-label`; `audit` (`true`),
 `audit-min-severity` (`high`), `audit-config`; `eval` (`false`), `eval-paths` (`''` = any change),
 `plugins` (`["."]`), `eval-max-cost-usd` (`2`), `eval-threshold`, `eval-case`, `eval-tag`,
