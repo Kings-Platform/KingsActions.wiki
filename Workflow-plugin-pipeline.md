@@ -10,13 +10,15 @@ and the PR-triggered use of [plugin-eval](Workflow-plugin-eval) for plugin repos
 ## Graph
 
 ```text
-Verify  ->  Eval (<plugin>) ...  ->  Result
+Verify ─┬─>  Eval (<plugin>) ...  ->  Result
+Python ─┘
 ```
 
 | Job | What it does |
 |---|---|
-| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Python tests`, `Workflow audit`, `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
-| `Eval (<plugin>)` | Matrix over `plugins`, `needs: Verify`, runs only when `Eval scope` said `true`. Each leg calls [plugin-eval](Workflow-plugin-eval) (cost ceiling, usage report, artifact) |
+| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Workflow audit`, `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
+| `Python` | In parallel with `Verify`: calls [python-quality](Workflow-python-quality) (Ruff with `python-lint`, then the `python-tests` folder) |
+| `Eval (<plugin>)` | Matrix over `plugins`, `needs: [Verify, Python]`, runs only when `Eval scope` said `true`. Each leg calls [plugin-eval](Workflow-plugin-eval) (cost ceiling, usage report, artifact) |
 | `Result` | `if: always()`; runs [jobs-result](Action-jobs-result) over `toJSON(needs)` with `allow-skipped: eval`. `Eval` may be skipped; anything else not green is red |
 
 ## The eval spends quota
@@ -35,7 +37,8 @@ legs show as `pipeline / Eval (<plugin>) / eval`. Do not use `paths:` filters on
 
 ## Inputs
 
-`strict` (`true`) and `python-tests` (`tests`) as [plugin-ci](Workflow-plugin-ci); `pr-title` (`true`),
+`strict` (`true`) and `python-tests` (`tests`) as [plugin-ci](Workflow-plugin-ci), now run by the `Python` job; `python-lint` (`false`) and
+`python-format` (`false`) turn on Ruff there; `pr-title` (`true`),
 `pr-title-pattern`, `pr-title-none-keyword`, `pr-title-no-version-label`; `audit` (`true`),
 `audit-min-severity` (`high`), `audit-config`; `eval` (`false`), `eval-paths` (`''` = any change),
 `plugins` (`["."]`), `eval-max-cost-usd` (`2`), `eval-threshold`, `eval-case`, `eval-tag`,

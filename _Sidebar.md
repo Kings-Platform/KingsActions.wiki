@@ -27,6 +27,7 @@
 - [plugin-pipeline](Workflow-plugin-pipeline)
 - [plugin-ci](Workflow-plugin-ci) (superseded)
 - [plugin-eval](Workflow-plugin-eval)
+- [python-quality](Workflow-python-quality)
 - [workflow-audit](Workflow-workflow-audit)
 - [dev-dependency-check](Workflow-dev-dependency-check)
 - [docs-ci](Workflow-docs-ci)
