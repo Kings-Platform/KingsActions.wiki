@@ -79,6 +79,7 @@
 - [pyqt-app-ci](Actions-pyqt#pyqt-app-ci)
 - [assets-check](Action-assets-check)
 - [actionlint](Action-actionlint)
+- [ruff](Action-ruff)
 - [zizmor](Action-zizmor)
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
