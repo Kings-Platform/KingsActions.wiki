@@ -87,6 +87,7 @@
 - [ci-self-update](Action-ci-self-update)
 - [gitflow-sync-open](Action-gitflow-sync-open)
 - [gitflow-sync-merge](Action-gitflow-sync-merge)
+- [ci-distribute](Action-ci-distribute)
 
 ### UI snapshots
 - [snapshot-report](Actions-ui-snapshot#snapshot-report)
