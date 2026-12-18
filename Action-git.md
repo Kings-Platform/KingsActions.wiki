@@ -158,7 +158,7 @@ credentials.
 - uses: actions/checkout@v7  # zizmor: ignore[artipacked]
 - uses: Kings-Platform/KingsActions/actions/git/commit-bot@v2
   with:
-    message: "chore: isort + graphify [skip ci]"
+    message: "chore: isort + graphify"
 ```
 
 > [!NOTE]

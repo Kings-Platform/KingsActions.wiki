@@ -4,7 +4,8 @@
 
 Sorts Python imports with [isort-fix](Action-isort-fix), updates the graphify graph with
 [graphify-update](Action-graphify-update), emits a summary notice and commits the result with
-[commit-bot](Action-git#commit-bot) (`chore: isort + graphify [skip ci]`). Python 3.13.
+[commit-bot](Action-git#commit-bot) (`chore: isort + graphify`, no `[skip ci]`: it may become a PR head, which must get its
+required checks). Python 3.13.
 
 ## Inputs
 
@@ -41,4 +42,4 @@ jobs:
 > [!WARNING]
 > It pushes a commit to the checked-out branch: run it on a branch event, not on a `pull_request`
 > (a detached merge ref). Without the bot key the push uses the default token: it does not trigger
-> other workflows (a `[skip ci]` commit never does) and a ruleset that requires status checks rejects it.
+> other workflows and a ruleset that requires status checks rejects it.
