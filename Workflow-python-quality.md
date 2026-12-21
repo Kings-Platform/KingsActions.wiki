@@ -2,7 +2,7 @@
 
 `Kings-Platform/KingsActions/.github/workflows/python-quality.yml@v2`
 
-The Python checks of any repo type as one `Python` job: [ruff](Action-ruff) lint (and optionally
+The Python checks of any repo type as one `Python` job: [python-ruff-lint](Action-python-ruff-lint) lint (and optionally
 format) with the repo's own Ruff config, then the `unittest` folder. A pipeline calls it as a job, in
 parallel with its own checks; another language gets its own `<lang>-quality` workflow in the same shape.
 

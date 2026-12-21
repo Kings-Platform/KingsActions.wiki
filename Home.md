@@ -113,7 +113,7 @@ steps:
 | [evidence-check](Action-evidence-check) | The Notion evidence gate behind the workflow of the same name |
 | [graphify-update](Action-graphify-update) | Updates the knowledge graph with graphify, forcing the rebuild when refused |
 | [import-all](Actions-pyqt#import-all) | Imports every module of a package and fails when any import raises |
-| [isort-fix](Action-isort-fix) | Sorts Python imports with isort and reports how many files changed |
+| [python-isort-imports](Action-python-isort-imports) | Sorts Python imports with isort and reports how many files changed |
 | [installer-test](Action-installer-test) | Installs, starts, updates and uninstalls the real Windows installer and fails with the step that broke |
 | [installer-previous](Action-installer-previous) | Downloads the installer of the latest release that ships one, for the update test |
 | [inno-setup](Action-inno-setup) | Packages a Nuitka standalone folder into a per-user Windows installer with Inno Setup |
@@ -132,7 +132,7 @@ steps:
 | [snapshot-version](Action-snapshot-version) | Old name of `dev-version` (alias until the next major) |
 | [to-zip](Action-to-zip) | Compresses a file into a `.zip` next to it |
 | [version-bump](Action-version-bump) | Computes the next version from the latest release tag (optionally per suffix) plus a bump type |
-| [ruff](Action-ruff) | Installs a pinned Ruff and lints the caller's Python with its own config |
+| [python-ruff-lint](Action-python-ruff-lint) | Installs a pinned Ruff and lints the caller's Python with its own config |
 | [openapi-lint](Action-openapi-lint) | Lints an OpenAPI description with a pinned Redocly CLI |
 | [python-ruff-imports](Action-python-ruff-fix#python-ruff-imports) | Sorts Python imports with a pinned Ruff |
 | [python-ruff-format](Action-python-ruff-fix#python-ruff-format) | Formats Python files with a pinned Ruff |

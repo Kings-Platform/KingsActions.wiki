@@ -1,6 +1,8 @@
-# Action: ruff
+# Action: python-ruff-lint
 
-`Kings-Platform/KingsActions/actions/ruff@v2`
+`Kings-Platform/KingsActions/actions/python-ruff-lint@v2`
+
+> The old name `actions/ruff@v2` still works as a deprecated alias (same inputs and outputs); it is removed in the next major.
 
 Installs a pinned [Ruff](https://docs.astral.sh/ruff/) and lints the caller's Python, with GitHub
 annotations; optionally checks the formatting too.
@@ -19,7 +21,7 @@ annotations; optionally checks the formatting too.
 - uses: actions/checkout@v7
   with:
     persist-credentials: false
-- uses: Kings-Platform/KingsActions/actions/ruff@v2
+- uses: Kings-Platform/KingsActions/actions/python-ruff-lint@v2
   with:
     format: 'true'
 ```

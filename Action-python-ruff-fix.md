@@ -11,7 +11,7 @@ commits the result. Both read the caller's Ruff config and expect Python set up 
 | `python-ruff-format` | `ruff format` | The whole file, Black-compatible: quotes, spacing, line breaks, trailing commas |
 
 Ruff wraps a long import one name per line; isort's grid style has no Ruff equivalent. A project that wants
-the grid keeps `isort-fix`.
+the grid keeps `python-isort-imports`.
 
 ## Inputs
 

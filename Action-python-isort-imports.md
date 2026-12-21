@@ -1,6 +1,8 @@
-# Action: isort-fix
+# Action: python-isort-imports
 
-`Kings-Platform/KingsActions/actions/isort-fix@v2`
+`Kings-Platform/KingsActions/actions/python-isort-imports@v2`
+
+> The old name `actions/isort-fix@v2` still works as a deprecated alias (same inputs and outputs); it is removed in the next major.
 
 Sorts Python imports with isort (`isort==9.0.2`) and reports how many files changed. Python must be
 set up beforehand.
@@ -25,7 +27,7 @@ set up beforehand.
   with:
     python-version: '3.13'
 - id: isort
-  uses: Kings-Platform/KingsActions/actions/isort-fix@v2
+  uses: Kings-Platform/KingsActions/actions/python-isort-imports@v2
 ```
 
 Meant for a code-standardization job of the caller's organization, which commits the result.

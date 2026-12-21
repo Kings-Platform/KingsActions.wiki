@@ -79,7 +79,7 @@
 - [pyqt-app-ci](Actions-pyqt#pyqt-app-ci)
 - [assets-check](Action-assets-check)
 - [actionlint](Action-actionlint)
-- [ruff](Action-ruff)
+- [python-ruff-lint](Action-python-ruff-lint)
 - [openapi-lint](Action-openapi-lint)
 - [python-ruff-imports / python-ruff-format](Action-python-ruff-fix)
 - [zizmor](Action-zizmor)
@@ -121,7 +121,7 @@
 - [git/* (bot-token, commit-bot, tags, releases…)](Action-git)
 
 ### Code standardization
-- [isort-fix](Action-isort-fix)
+- [python-isort-imports](Action-python-isort-imports)
 - [graphify-update](Action-graphify-update)
 
 ### Pull requests
