@@ -82,6 +82,7 @@
 - [actionlint](Action-actionlint)
 - [ruff](Action-ruff)
 - [openapi-lint](Action-openapi-lint)
+- [python-ruff-imports / python-ruff-format](Action-python-ruff-fix)
 - [zizmor](Action-zizmor)
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)

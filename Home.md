@@ -135,6 +135,8 @@ steps:
 | [version-bump](Action-version-bump) | Computes the next version from the latest release tag (optionally per suffix) plus a bump type |
 | [ruff](Action-ruff) | Installs a pinned Ruff and lints the caller's Python with its own config |
 | [openapi-lint](Action-openapi-lint) | Lints an OpenAPI description with a pinned Redocly CLI |
+| [python-ruff-imports](Action-python-ruff-fix#python-ruff-imports) | Sorts Python imports with a pinned Ruff |
+| [python-ruff-format](Action-python-ruff-fix#python-ruff-format) | Formats Python files with a pinned Ruff |
 | [zizmor](Action-zizmor) | Installs a pinned zizmor and audits workflows and actions offline |
 | [git/actions-cache-clear](Action-git#actions-cache-clear) | Deletes an Actions cache entry by key |
 | [git/actions-notice](Action-git#actions-notice) | Emits a notice annotation when the message is set |
