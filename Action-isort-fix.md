@@ -28,4 +28,4 @@ set up beforehand.
   uses: Kings-Platform/KingsActions/actions/isort-fix@v2
 ```
 
-Used by [code-standardize](Workflow-code-standardize), which commits the result.
+Meant for a code-standardization job of the caller's organization, which commits the result.

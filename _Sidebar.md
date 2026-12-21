@@ -56,7 +56,6 @@
 - [pr-title](Workflow-pr-title)
 - [pr-title-recheck](Workflow-pr-title-recheck)
 - [evidence-check](Workflow-evidence-check)
-- [code-standardize](Workflow-code-standardize)
 
 ### Wiki
 - [wiki-sync](Workflow-wiki-sync)

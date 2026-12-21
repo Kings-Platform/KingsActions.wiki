@@ -29,4 +29,4 @@ when the update is refused. Python must be set up beforehand.
   uses: Kings-Platform/KingsActions/actions/graphify-update@v2
 ```
 
-Runs with `GRAPHIFY_NO_BACKUP=1`. Used by [code-standardize](Workflow-code-standardize).
+Runs with `GRAPHIFY_NO_BACKUP=1`. Meant for a code-standardization job of the caller's organization.

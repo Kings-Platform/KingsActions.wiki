@@ -28,7 +28,7 @@ jobs:
 ```
 
 The secret is optional on `app-distribution`, `app-dev-release` (and its alias `app-snapshot`),
-`code-standardize`, `plugin-release`, `pr-release`, `publish-release`, `python-module-release`,
+`plugin-release`, `pr-release`, `publish-release`, `python-module-release`,
 `python-module-dev-release`, `ui-snapshot` and `ui-snapshot-accept`.
 
 ## Fallback
@@ -36,7 +36,7 @@ The secret is optional on `app-distribution`, `app-dev-release` (and its alias `
 Without the key, [git/bot-token](Action-git#bot-token) returns `github.token`: existing callers keep
 working, but they hit the rulesets and their commits do not start checks. Consequences without the
 key: `pr-release` needs the repo setting **Allow GitHub Actions to create and approve pull requests**,
-and a commit by `code-standardize` never triggers workflows.
+and a commit by `git/commit-bot` never triggers workflows.
 
 ## Who signs
 
