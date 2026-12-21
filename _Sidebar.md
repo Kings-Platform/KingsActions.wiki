@@ -81,6 +81,7 @@
 - [assets-check](Action-assets-check)
 - [actionlint](Action-actionlint)
 - [ruff](Action-ruff)
+- [openapi-lint](Action-openapi-lint)
 - [zizmor](Action-zizmor)
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
