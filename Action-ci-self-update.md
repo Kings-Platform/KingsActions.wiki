@@ -2,11 +2,11 @@
 
 `Kings-Platform/KingsActions/actions/ci-self-update@v2`
 
-Merges a CI-only PR directly, with no label, if **all** hold: the PR targets the repository's default branch (read from the PR itself, nothing is hardcoded; a sync PR into another branch is left alone), the author is in `allowed-authors`, the PR
+Merges a CI-only PR directly, with no label, if **all** hold: the PR targets the repository's default branch (read from the PR itself, nothing is hardcoded; a sync PR into another branch is left alone), the author of the PR and of every commit in it is in `allowed-authors` (a commit whose email maps to no account fails), the head is still the commit the pipeline tested (`head-sha`), the PR
 is not a draft, it changes at least one file (an empty file list never qualifies), every changed path (a rename counts both paths) starts with one of `allowed-paths` and the
 title has no `[MAJOR]`, `[MINOR]` or `[PATCH]`. Anything else is left alone, silently (no comment, no
 label). The merge is direct, with `--admin` (`gh` applies the GitHub App's ruleset bypass only with it; GitHub
-auto-merge does not) and pinned to the head commit it read.
+auto-merge does not) and pinned to the tested commit, so a push that lands meanwhile is never merged untested.
 
 It is meant to be the **last job of the PR pipeline**, after the job that is the required check
 (`needs: [result]`, `if: success() && github.event_name == 'pull_request'`). The run itself proves the check
@@ -28,6 +28,7 @@ The base and the default branch come from the same call that reads the PR, so th
 | `github-token` | Yes | | GitHub App token that reads the PR and merges it |
 | `allowed-authors` | Yes | | Comma-separated logins whose PRs may be merged |
 | `allowed-paths` | No | `.github/` | Comma-separated path prefixes |
+| `head-sha` | No | the event's PR head | Commit the pipeline tested; a PR whose head moved past it is left alone |
 | `merge-method` | No | `squash` | `squash`, `merge` or `rebase` |
 | `repository` | No | current repo | Repository of the PR |
 
