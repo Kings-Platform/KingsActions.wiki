@@ -8,6 +8,10 @@ title has no `[MAJOR]`, `[MINOR]` or `[PATCH]`. Anything else is left alone, sil
 label). The merge is direct, with `--admin` (`gh` applies the GitHub App's ruleset bypass only with it; GitHub
 auto-merge does not) and pinned to the tested commit, so a push that lands meanwhile is never merged untested.
 
+A temporary failure of GitHub (a 5xx, a rate limit, a timeout, a base branch that another merge just moved) is
+tried again up to three times, after 5, 15 and 30 seconds. A refusal (permission, branch rule, a new commit
+in the PR) fails at once.
+
 It is meant to be the **last job of the PR pipeline**, after the job that is the required check
 (`needs: [result]`, `if: success() && github.event_name == 'pull_request'`). The run itself proves the check
 is green, so the action reads no check. There is no `workflow_run` workflow: it only fires for workflows
@@ -19,6 +23,10 @@ needs `Pull requests` and `Contents` write on the repository and must be a bypas
 ruleset (`pull_request` mode). If the base branch or the default branch cannot be read from the PR, the action fails and merges nothing.
 
 The base and the default branch come from the same call that reads the PR, so the permissions are unchanged: the App token needs contents write, pull requests write and metadata read; the job token only `pull-requests: read`.
+
+The [`self-update`](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/self-update.yml) workflow
+wraps this action with the Kings Actions Bot. A repository that keeps code under `.github/` narrows it with
+`allowed-paths: .github/workflows/`.
 
 ## Inputs
 
