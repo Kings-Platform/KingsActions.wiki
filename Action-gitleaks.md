@@ -41,7 +41,7 @@ steps:
   already has the line, add the fingerprint shown in the annotation to `.gitleaksignore`.
 - The repo's own `.gitleaks.toml` and `.gitleaksignore` apply. A custom `.gitleaks.toml` needs
   `[extend] useDefault = true`, or the default rules are dropped.
-- Not scanned: paths gitleaks skips by default (images, for example) and UTF-16 text.
+- Not scanned: paths gitleaks skips by default (images, for example) and UTF-16 text, files that start with a NUL byte.
 - `pull_request_target` is not treated as a pull request: the history of the checkout is scanned.
 - Files marked `-diff` or `binary`, or holding a NUL, are scanned too (`git log --text`).
 - Lines typed while resolving a merge conflict are scanned too (`git log --remerge-diff`).
