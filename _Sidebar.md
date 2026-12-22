@@ -84,6 +84,7 @@
 - [openapi-lint](Action-openapi-lint)
 - [python-ruff-imports / python-ruff-format](Action-python-ruff-fix)
 - [zizmor](Action-zizmor)
+- [gitleaks](Action-gitleaks)
 - [dev-dependency-check](Action-dev-dependency-check)
 - [docs-ci-config](Action-docs-ci-config)
 - [docs-eval](Action-docs-eval)
