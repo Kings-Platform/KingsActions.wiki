@@ -14,7 +14,7 @@ Verify  ->  Tests (<os>) ...  ->  Result
 
 | Job | What it does |
 |---|---|
-| `Verify` (Linux) | Steps `PR title` (PR events), `Shell lint`, `Text guard`, `Extra script`, `Workflow audit`, `Secret scan` (PR events, the [gitleaks](Action-gitleaks) action; no input turns it off). Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
+| `Verify` (Linux) | Steps `PR title` (PR events), `Shell lint`, `Text guard`, `Extra script`, `Workflow audit`, `Secret scan` (PR events, the [gitleaks](Action-gitleaks) action; no input turns it off), `Dependency review` (PR events, high and critical only, in any scope; see [the README](https://github.com/Kings-Platform/KingsActions#a-red-dependency-review)). Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
 | `Tests (<os>)` | Matrix over `os`, `needs: Verify`. Steps `Shell syntax` (non-Linux only), `Bats`, `Python`, `Node`, `Extra script` (non-Linux only) |
 | `Result` | `if: always()`; runs [jobs-result](Action-jobs-result) over `toJSON(needs)`. Green only if every job succeeded; skipped counts as red |
 
