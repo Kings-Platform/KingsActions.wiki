@@ -16,7 +16,7 @@ Python ─┘
 
 | Job | What it does |
 |---|---|
-| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Workflow audit`, `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
+| `Verify` (Linux) | Steps `PR title` (PR events), `Setup Node`, `Install Claude Code`, `Validate plugins`, `Lint plugins`, `Workflow audit`, `Secret scan` (PR events, the [gitleaks](Action-gitleaks) action; no input turns it off), `Eval scope`. Each runs after a successful checkout even if an earlier one failed; the job fails if any did |
 | `Python` | In parallel with `Verify`: calls [python-quality](Workflow-python-quality) (Ruff with `python-lint`, then the `python-tests` folder) |
 | `Eval (<plugin>)` | Matrix over `plugins`, `needs: [Verify, Python]`, runs only when `Eval scope` said `true`. Each leg calls [plugin-eval](Workflow-plugin-eval) (cost ceiling, usage report, artifact) |
 | `Result` | `if: always()`; runs [jobs-result](Action-jobs-result) over `toJSON(needs)` with `allow-skipped: eval`. `Eval` may be skipped; anything else not green is red |
