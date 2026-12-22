@@ -7,6 +7,7 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 
 - [The boxes](#the-boxes)
 - [Hardening](#hardening)
+- [Environments](#environments)
 - [Who follows it](#who-follows-it)
 - [PyPI exception](#pypi-exception)
 
@@ -37,9 +38,24 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
   order instead of a pending one being replaced. actionlint 1.7.12 rejects the key, so the repo's
   `.github/actionlint.yaml` ignores that one message until a release knows it.
 - Every `deploy` declares an `environment` with `name` and `url` (the release page or the package
-  page), created on first use without protection rules. [plugin-release](Workflow-plugin-release)
-  takes the name as the optional `environment` input (default `release`).
+  page): see [Environments](#environments).
 - Writes are made as the [Kings Actions Bot](Kings-Actions-Bot).
+
+## Environments
+
+The name says **where the delivery goes**, never what the job does (`pypi`, not `publish`), in lowercase:
+
+| Use | Name | Protection |
+|---|---|---|
+| Publish to a destination outside the repository | The destination: `pypi`, `github-pages` (the name GitHub gives to Pages) | Deployment branches limited to the release branch (`main`) |
+| GitHub Release or moved major tag | `release` ([plugin-release](Workflow-plugin-release) takes another name in its `environment` input) | None |
+| Wait for a person's approval | What is approved: `release-evidence` | Required reviewer |
+
+GitHub creates an environment on its first use with no protection, so create a publishing one **before**
+the first deploy: Settings → Environments → New environment → Deployment branches and tags → Selected
+branches and tags → `main`. Without the limit, anyone who can push a branch could publish from it.
+
+The PyPI trusted publisher holds the environment name: renaming it means changing it on PyPI too.
 
 ## Who follows it
 
