@@ -224,6 +224,7 @@ assets.
 | `prerelease` | No | `'false'` | `'true'` marks it as a pre-release |
 | `target` | No | `''` | Commit or branch the tag is created on when it does not exist yet (empty = default branch) |
 | `notes` | No | `''` | Release notes (empty = body of the merged PR of the commit, if any) |
+| `footer` | No | `''` | Markdown added after the notes this run writes, a link to the documentation for instance. A release that already has notes is not changed |
 
 Needs `contents: write` (and `pull-requests: read` for the PR body) and `GH_TOKEN` in the step's
 environment.
