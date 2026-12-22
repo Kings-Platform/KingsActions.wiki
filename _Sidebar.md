@@ -76,6 +76,7 @@
 ### Code checks
 - [Shell lint and text guard](Actions-scripts)
 - [python-check](Actions-python#python-check)
+- [python-lock](Action-python-lock)
 - [import-all](Actions-pyqt#import-all)
 - [pyqt-app-ci](Actions-pyqt#pyqt-app-ci)
 - [assets-check](Action-assets-check)

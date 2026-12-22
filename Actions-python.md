@@ -4,6 +4,8 @@ The actions behind [python-module-ci](Workflow-python-module-ci) and
 [python-module-release](Workflow-python-module-release); [scripts-ci](Workflow-scripts-ci) also uses
 `python-check`.
 
+To install the versions of a project's `uv.lock`, see [python-lock](Action-python-lock).
+
 #### Index
 
 - [python-check](#python-check)
