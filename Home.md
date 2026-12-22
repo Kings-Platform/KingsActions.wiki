@@ -73,6 +73,7 @@ steps:
 | [dev-dependency-check](Workflow-dev-dependency-check) | Fails a PR into `main` or `release/*` when `pyproject.toml` pins a pre-release dependency |
 | [docs-ci](Workflow-docs-ci) | Checks a Markdown docs repo offline: local links and anchors with lychee, structure with markdownlint |
 | [evidence-check](Workflow-evidence-check) | Fails the job unless every Notion evidence page linked in the PR is approved; sweeps open PRs on `schedule`/`workflow_dispatch`, re-running only the evidence job with `rerun-job` |
+| [actions-flow-diff](Workflow-actions-flow-diff) | Draws the workflows a PR changes and keeps the drawing in one comment |
 | [plugin-pipeline](Workflow-plugin-pipeline) | One graph per PR for plugin repos: `Verify` -> `Eval` -> `Result` (the one required check) |
 | [plugin-ci](Workflow-plugin-ci) | Superseded: validates and lints Claude Code plugins, no credentials |
 | [plugin-eval](Workflow-plugin-eval) | Runs `claude plugin eval` with a cost ceiling |
