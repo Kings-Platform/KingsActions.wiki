@@ -137,6 +137,7 @@ steps:
 | [openapi-lint](Action-openapi-lint) | Lints an OpenAPI description with a pinned Redocly CLI |
 | [python-ruff-imports](Action-python-ruff-fix#python-ruff-imports) | Sorts Python imports with a pinned Ruff |
 | [python-ruff-format](Action-python-ruff-fix#python-ruff-format) | Formats Python files with a pinned Ruff |
+| [gitleaks](Action-gitleaks) | Scans the commits of a pull request for secrets with a pinned, checksum-verified gitleaks |
 | [zizmor](Action-zizmor) | Installs a pinned zizmor and audits workflows and actions offline |
 | [git/actions-cache-clear](Action-git#actions-cache-clear) | Deletes an Actions cache entry by key |
 | [git/actions-notice](Action-git#actions-notice) | Emits a notice annotation when the message is set |
