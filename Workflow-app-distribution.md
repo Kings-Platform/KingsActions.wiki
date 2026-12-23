@@ -51,6 +51,15 @@ Optional `actions-bot-private-key`: the release is published as the bot (see [Ki
 
 Optional `release-signing-key`: Ed25519 private key that signs `latest.json`. Required when `installer` is `true` (the first job fails early otherwise).
 
+## Outputs
+
+For a job that runs after the release (for instance [site-publish](Action-site-publish)):
+
+| Name | Description |
+|---|---|
+| `released` | `'true'` only when this run published the release. Empty when nothing was published (version unchanged, CI red, installer test failed or skipped); `'false'` when the release already existed and was reused |
+| `tag` | The tag this run created (`<tag-prefix><version>`); empty when nothing was published |
+
 ## Jobs
 
 | Job | Runner | Permissions | Steps |
@@ -105,4 +114,4 @@ jobs:
 - With `installer: true` the release holds `<app-name>.<version>.zip` (the installer zipped) and `latest.json`; `releases/latest/download/latest.json` is the stable manifest URL. See [release-manifest](Action-release-manifest).
 
 - Runs only from `main`: `branch-check` is called with its default.
-- The version comes from `pyproject.toml` here (unlike the [PR-title flow](Versioning), which uses tags). Partly on the [Delivery graph](Delivery-graph) standard: the build and the release are still separate jobs and there is no `released` output.
+- The version comes from `pyproject.toml` here (unlike the [PR-title flow](Versioning), which uses tags). Partly on the [Delivery graph](Delivery-graph) standard: the build and the release are still separate jobs.

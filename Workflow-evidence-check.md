@@ -50,7 +50,7 @@ Three small pieces:
 ```yaml
   evidence:
     name: Evidence
-    needs: verify
+    needs: verify    # not worth a Notion call while Verify is red; skipped, the sweep leaves it alone
     if: ${{ github.event_name == 'pull_request' }}   # the merge into main runs the same file
     permissions:
       actions: write
@@ -69,7 +69,9 @@ Three small pieces:
 It shows in the PR checks as `Evidence / evidence`.
 
 **(b) `pre-merge.yml`, a file that only dispatches.** A webhook dispatches this file name when an
-evidence is approved. It runs from the default branch:
+evidence is approved, for example
+[`webhook-dispatch`](https://github.com/Kings-Platform/KingsWorkers/tree/main/workers/webhook-dispatch) of
+KingsWorkers, so the PR reacts in seconds. It runs from the default branch:
 
 ```yaml
 name: pre-merge
@@ -93,11 +95,13 @@ jobs:
 
 While open PRs still use the previous layout (the evidence as a job of a `pre-merge.yml` that also
 ran on `pull_request`), list both: `rerun-workflow: pr.yml, pre-merge.yml`. Each PR is served by the
-run its branch has. The previous layout's job, `evidence / evidence`, is also found by
+run its branch has; a file with no run for the commit is skipped. Drop `pre-merge.yml` from the list once no
+open PR uses it. The previous layout's job, `evidence / evidence`, is also found by
 `rerun-job: Evidence`.
 
 **(c) The edited helper**: [pr-title-recheck](Workflow-pr-title-recheck) with `data-source-id`
-re-evaluates the evidence after a description edit, without repeating the tests.
+re-evaluates the evidence after a description edit, without repeating the tests. Its evidence inputs must
+match what (a) passes.
 
 **Labels.** `skip-label` is read live, but nothing listens to label events (a PR opened with labels
 would start extra workflows). After changing the label, re-run the `Evidence` job by hand or edit
@@ -125,8 +129,8 @@ Triggered by `workflow_dispatch` (or `schedule`). For each open, non-fork, non-d
 `pull_request` runs of `rerun-workflow` for the PR's head commit and compares the fresh evaluation
 with their conclusion. With `rerun-job` it compares the conclusion of that job in the latest attempt
 and re-runs only that job and the jobs that need it (`POST /actions/jobs/{id}/rerun`); a job
-skipped because an earlier job failed is left alone. Runs in progress, PRs without a run and runs
-too old to re-run are skipped. Re-running needs `actions: write`. See
+skipped because an earlier job failed is left alone. A run in progress is waited for, up to 20 minutes for
+the whole sweep. PRs without a run and runs too old to re-run are skipped. Re-running needs `actions: write`. See
 [the action page](Action-evidence-check#modes) for every case.
 
 ## Notes

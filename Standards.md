@@ -1,15 +1,27 @@
 # Standards
 
-Conventions shown by the repo itself. See [Maintenance](Maintenance) for the release flow and [Versioning](Versioning) for how versions are decided.
+Conventions shown by the repo itself. When each workflow runs in a repository (pre-merge,
+`develop`/epic, `main`, dev version): [the four flows](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/README.md). See [Maintenance](Maintenance) for the release flow and [Versioning](Versioning) for how versions are decided.
 
 #### Index
 
+- [Structure](#structure)
 - [PR titles and labels](#pr-titles-and-labels)
 - [Branches](#branches)
 - [Language and comments](#language-and-comments)
 - [Pinning policy](#pinning-policy)
 - [Workflow conventions](#workflow-conventions)
 - [Adding a new action](#adding-a-new-action)
+
+## Structure
+
+| Path | What it is |
+|---|---|
+| `.github/workflows/` | Reusable workflows (`on: workflow_call`) that orchestrate the composite actions. `main.yml` (release), `pr.yml`, `pipeline.yml`, `title-recheck.yml` and `wiki-sync-caller.yml` are this repo's own CI, not for consumers |
+| `actions/` | Composite actions, one folder per action, each with an `action.yml` and its own script |
+| `actions/git/` | Composite actions for git and GitHub operations (branch, tag, commit, PR, release) |
+| `tests/` | Unit tests of the scripts, the `action.yml` files and the workflow graphs |
+| `actions-atlas.yml` | What [Actions Atlas](https://github.com/Kings-Products/actions-atlas) cannot read from the YAML when it builds the [catalog](https://kings-platform.github.io/KingsActions/) |
 
 ## PR titles and labels
 
@@ -31,7 +43,7 @@ Conventions shown by the repo itself. See [Maintenance](Maintenance) for the rel
 ## Branches
 
 Trunk-based: a short-lived branch off `main`, a PR to `main`, squash merge. The repo's own CI
-(`validate.yml`, `pr-title-check.yml`) runs on PRs targeting `main`.
+(`pr.yml`, which calls `pipeline.yml`) runs on PRs targeting `main` that are ready for review: nothing runs on a draft.
 
 ## Language and comments
 
@@ -84,7 +96,7 @@ rules:
 - Each `.yml` should be readable in 30 seconds; otherwise extract an action.
 - Inside a reusable workflow or composite action, reference this repo's actions by full path:
   `Kings-Platform/KingsActions/actions/...@v2`. A `./` path resolves in the **caller's** checkout.
-  Exception: this repo's own CI (`main.yml`, `pr-title-check.yml`, `validate.yml`) uses
+  Exception: this repo's own CI (`main.yml`, `pr.yml`, `pipeline.yml`, `title-recheck.yml`) uses
   `./actions/...`, because the action may not exist yet at the major tag.
 - Every internal `@vN` reference points to the **same** major; a unit test enforces it.
 
@@ -99,8 +111,9 @@ rules:
    The script is called from the action folder: `python3 "${{ github.action_path }}"/<script>.py`.
 4. **Tests.** A `tests/test_<name>.py` with `unittest` (load the script through `tests/loader.py`
    like the existing tests). `tests/test_action_yaml.py` parses every `action.yml`.
-5. **README.** Add a row to the *Actions* table (and to the *Workflows* table for a new reusable
-   workflow), plus a wiki page (or a section of a grouped page such as [Actions-scripts](Actions-scripts))
-   linked from [Home](Home) and the sidebar. Keep long input tables in one place and link to them.
-6. **PR.** Title `[CARD][MINOR] Add the <name> action`; `validate` must pass (actionlint,
-   compileall, tests, zizmor at `low`).
+5. **Wiki.** Add a page (or a section of a grouped page such as [Actions-scripts](Actions-scripts)),
+   linked from [Home](Home) and the sidebar. Keep long input tables in one place and link to them. The
+   [catalog](https://kings-platform.github.io/KingsActions/) needs nothing: it is generated from each
+   `action.yml` and workflow. The README lists no action.
+6. **PR.** Title `[CARD][MINOR] Add the <name> action`; `pipeline / Result` must pass
+   ([CI gates](Maintenance#ci-gates)).

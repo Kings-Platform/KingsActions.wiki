@@ -1,8 +1,8 @@
 # Claude Code plugins
 
 For repos with a marketplace at `.claude-plugin/marketplace.json` (local plugins with
-`source: ./plugins/<name>`, or `./` for a single-plugin repo). Source of truth:
-[README](https://github.com/Kings-Platform/KingsActions#claude-code-plugins).
+`source: ./plugins/<name>`, or `./` for a single-plugin repo). Callers and migration:
+[plugin-pipeline](Workflow-plugin-pipeline).
 
 | Piece | What it is |
 |---|---|

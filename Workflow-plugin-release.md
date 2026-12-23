@@ -44,6 +44,10 @@ on:
       release-type:
         type: choice
         options: [patch, minor, major]
+      plugins:
+        description: Plugin names (empty = all)
+        type: string
+        default: ''
 
 jobs:
   release:
@@ -56,6 +60,7 @@ jobs:
         kings-core=core
         kings-swift=swift
       release-type: ${{ inputs.release-type }}
+      plugins: ${{ inputs.plugins }}
     secrets:
       actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
 ```

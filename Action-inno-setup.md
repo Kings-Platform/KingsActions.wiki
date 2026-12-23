@@ -31,6 +31,8 @@ Start menu shortcut (and an optional desktop one) and registers an uninstaller i
 | Name | Description |
 |---|---|
 | `installer-path` | Path of the installer, `<output-dir>/<app-name>-<version>-setup.exe` |
+| `installer-name` | File name of the installer |
+| `installer-sha256` | sha256 of the installer, in lowercase hex |
 
 ## Upgrades and the mutex
 

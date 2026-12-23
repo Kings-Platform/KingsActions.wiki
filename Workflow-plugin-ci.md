@@ -30,6 +30,10 @@ on:
     branches: [main]
 
 jobs:
+  title:
+    permissions:
+      pull-requests: read
+    uses: Kings-Platform/KingsActions/.github/workflows/pr-title.yml@v2
   plugins:
     permissions:
       contents: read

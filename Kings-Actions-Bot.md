@@ -1,9 +1,9 @@
 # Writing as the Kings Actions Bot
 
 Every workflow here that writes to the repo (pushes a commit, creates a tag or a release, opens a PR)
-does it with a token minted from the **Kings Actions Bot** GitHub App by
-[git/bot-token](Action-git#bot-token). Source of truth:
-[README](https://github.com/Kings-Platform/KingsActions#writing-as-the-kings-actions-bot).
+can do it with a token minted from the **Kings Actions Bot** GitHub App by
+[git/bot-token](Action-git#bot-token). The bot is optional: it is only needed when a workflow has to
+write to a protected branch.
 
 ## Why not `GITHUB_TOKEN`
 
@@ -29,7 +29,10 @@ jobs:
 
 The secret is optional on `app-distribution`, `app-dev-release` (and its alias `app-snapshot`),
 `plugin-release`, `pr-release`, `publish-release`, `python-module-release`,
-`python-module-dev-release`, `ui-snapshot` and `ui-snapshot-accept`.
+`python-module-dev-release`, `ui-snapshot`, `ui-snapshot-accept` and `wiki-sync`.
+
+`plugin-pipeline`, `scripts-pipeline` and [`self-update`](Workflow-self-update) take the same optional
+secret only to merge a CI-only PR: without it they merge nothing.
 
 ## Fallback
 

@@ -13,7 +13,8 @@ tried again up to three times, after 5, 15 and 30 seconds. A refusal (permission
 in the PR) fails at once.
 
 It is meant to be the **last job of the PR pipeline**, after the job that is the required check
-(`needs: [result]`, `if: success() && github.event_name == 'pull_request'`). The run itself proves the check
+(`needs: [result]`, with the `if` of the example below: without a status function in it, a skipped job
+of the pipeline would skip this one too). The run itself proves the check
 is green, so the action reads no check. There is no `workflow_run` workflow: it only fires for workflows
 already on the default branch, and zizmor rejects it. The job is not a required check; the pipeline's
 `Result` stays the only one.
@@ -24,7 +25,7 @@ ruleset (`pull_request` mode). If the base branch or the default branch cannot b
 
 The base and the default branch come from the same call that reads the PR, so the permissions are unchanged: the App token needs contents write, pull requests write and metadata read; the job token only `pull-requests: read`.
 
-The [`self-update`](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/self-update.yml) workflow
+The [self-update](Workflow-self-update) workflow
 wraps this action with the Kings Actions Bot. With `workflows-only: true` it accepts only
 `.github/workflows/`, for a repository that keeps code elsewhere in `.github/`.
 
@@ -46,7 +47,7 @@ wraps this action with the Kings Actions Bot. With `workflows-only: true` it acc
   self-update:
     name: Self-update
     needs: [result]
-    if: ${{ success() && github.event_name == 'pull_request' }}
+    if: ${{ !cancelled() && needs.result.result == 'success' && github.event_name == 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read

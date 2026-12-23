@@ -10,8 +10,8 @@ persisted credentials.
 
 | Name | Required | Default | Description |
 |---|---|---|---|
-| `min-severity` | No | `'high'` | Lowest severity that fails: `informational`, `low`, `medium` or `high` |
-| `config` | No | `''` | zizmor config path. Empty = the repo's `zizmor.yml`, else the bundled default |
+| `min-severity` | No | `'high'` | Lowest severity that fails the job: `informational`, `low`, `medium` or `high`. Findings below it are not reported |
+| `config` | No | `''` | zizmor config path. Empty = the repo's own `zizmor.yml` or `.github/zizmor.yml`, else the [default policy](Standards#pinning-policy) bundled with the action |
 | `path` | No | `'.'` | Path to audit |
 | `version` | No | `'1.33.1'` | zizmor version to install |
 

@@ -226,6 +226,10 @@ assets.
 | `notes` | No | `''` | Release notes (empty = body of the merged PR of the commit, if any) |
 | `footer` | No | `''` | Markdown added after the notes this run writes, a link to the documentation for instance. A release that already has notes is not changed |
 
+| Output | Description |
+|---|---|
+| `created` | `'true'` when this run created the release, `'false'` when it already existed and was reused |
+
 Needs `contents: write` (and `pull-requests: read` for the PR body) and `GH_TOKEN` in the step's
 environment.
 

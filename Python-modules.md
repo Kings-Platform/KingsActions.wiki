@@ -1,8 +1,7 @@
 # Python modules
 
 Three reusable workflows cover a Python package released to GitHub (and PyPI) by tag. Nothing in them
-is specific to one project; Qt is optional (`qt: true`). Source of truth:
-[README](https://github.com/Kings-Platform/KingsActions#python-modules).
+is specific to one project; Qt is optional (`qt: true`).
 
 | Workflow | Role |
 |---|---|
@@ -44,9 +43,69 @@ install commands are in [Dev releases](Dev-releases). Dev releases are not publi
 
 ## PyPI: the caller owns `deploy`
 
-PyPI trusted publishing does not work from a reusable workflow, so the publish step lives in the
+PyPI trusted publishing does not work from a reusable workflow
+([PyPI troubleshooting](https://docs.pypi.org/trusted-publishers/troubleshooting/): "Reusable workflows cannot
+currently be used as the workflow in a Trusted Publisher";
+[pypa/gh-action-pypi-publish](https://github.com/pypa/gh-action-pypi-publish#trusted-publishing): "Trusted
+publishing cannot be used from within a reusable workflow at this time"), so the publish step lives in the
 **caller's** `deploy` job: it downloads the `python-dist` artifact and runs
 `pypa/gh-action-pypi-publish` (pinned by SHA, with `skip-existing: true` so a re-run does not fail).
-The trusted publisher on PyPI is registered with the **caller's** owner, repository, workflow file
-and `environment` name. The full job and the field table are in the
-[README](https://github.com/Kings-Platform/KingsActions#release).
+
+```yaml
+# <consumer>/.github/workflows/release.yml
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release:
+    uses: Kings-Platform/KingsActions/.github/workflows/python-module-release.yml@v2
+    permissions:
+      contents: write
+      pull-requests: read
+    # with:
+    #   tag-prefix: v          # default: tags without prefix (1.0.0)
+    #   working-directory: .
+    #   release-type: minor    # manual run only
+    secrets:
+      actions-bot-private-key: ${{ secrets.KINGS_ACTIONS_BOT_PRIVATE_KEY }}
+
+  deploy:
+    needs: release
+    if: needs.release.outputs.released == 'true'
+    runs-on: ubuntu-latest
+    environment:                 # TestPyPI: another environment and repository-url below
+      name: pypi
+      url: https://pypi.org/project/<package>/${{ needs.release.outputs.version }}
+    concurrency:
+      group: pypi-deploy
+      cancel-in-progress: false
+      queue: max                 # consecutive merges publish in order
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
+        with:
+          skip-existing: true     # a re-run must not fail on a version already on PyPI
+          # repository-url: https://test.pypi.org/legacy/
+```
+
+Pin the pypa action by its commit SHA like any third-party action and keep it up to date.
+
+PyPI trusted publisher (project settings, Publishing, GitHub), the values are the **caller's**:
+
+| Field | Value |
+|---|---|
+| Owner | the owner of the consumer repository |
+| Repository name | the consumer repository |
+| Workflow name | the caller file that contains the `deploy` job, e.g. `release.yml` |
+| Environment name | `pypi` (the `environment:` of the job; create it in the repo settings, optionally with required reviewers) |
+
+For a new project, create it as a *pending publisher* on PyPI, so the first release creates the project. Name and
+protect the environment as in [Environments](Delivery-graph#environments).

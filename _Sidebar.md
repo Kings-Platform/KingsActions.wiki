@@ -9,6 +9,7 @@
 - [Kings Actions Bot](Kings-Actions-Bot)
 
 ### Testing
+- [Dependency review](Dependency-review)
 - [UI snapshot tests](UI-snapshot-tests)
 
 ### By repository type
@@ -57,6 +58,7 @@
 - [pr-title-recheck](Workflow-pr-title-recheck)
 - [evidence-check](Workflow-evidence-check)
 - [actions-flow-diff](Workflow-actions-flow-diff)
+- [self-update](Workflow-self-update)
 
 ### Wiki
 - [wiki-sync](Workflow-wiki-sync)
@@ -83,6 +85,8 @@
 - [actionlint](Action-actionlint)
 - [python-ruff-lint](Action-python-ruff-lint)
 - [openapi-lint](Action-openapi-lint)
+- [openapi-compatibility](Action-openapi-compatibility)
+- [coverage-gate](Action-coverage-gate)
 - [python-ruff-imports / python-ruff-format](Action-python-ruff-fix)
 - [zizmor](Action-zizmor)
 - [gitleaks](Action-gitleaks)
@@ -130,6 +134,7 @@
 ### Pull requests
 - [evidence-check](Action-evidence-check)
 - [jobs-result](Action-jobs-result)
+- [job-rerun](Action-job-rerun)
 
 ### Wiki
 - [wiki-merge](Action-wiki-merge)
@@ -138,6 +143,7 @@
 
 ### Static sites
 - [site-build](Action-site-build)
+- [site-publish](Action-site-publish)
 - [pages-check](Action-pages-check)
 
 ### Claude Code plugins

@@ -3,11 +3,11 @@
 `Kings-Platform/KingsActions/actions/site-build@v2`
 
 Builds a static site in a job that already has the project checked out. Behind
-[site-build](Workflow-site-build) and [site-publish](Workflow-site-publish).
+[site-build](Workflow-site-build) and [site-publish](Action-site-publish).
 
 Steps, in order: Python, Qt libraries (`qt`), [wiki-wait](Action-wiki-wait) (`wiki-wait`),
 [wiki-checkout](Action-wiki-checkout) (`wiki`), install and build command, a check that `site-dir` has
-files, the normal artifact (`upload`) and the Pages artifact (`pages-artifact`).
+files and no HTML page is empty, the normal artifact (`upload`) and the Pages artifact (`pages-artifact`).
 
 ## Inputs
 
@@ -31,4 +31,4 @@ files, the normal artifact (`upload`) and the Pages artifact (`pages-artifact`).
 | `pages-artifact` | No | `false` | |
 | `token` | No | `${{ github.token }}` | Reads the wiki and the pull requests |
 
-Outputs: `path` (absolute path of the site) and `size` (bytes).
+Outputs: `path` (absolute path of the site), `size` (bytes) and `pages-artifact-name` (empty when `pages-artifact` is off).

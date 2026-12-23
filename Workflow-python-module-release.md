@@ -51,4 +51,4 @@ caller's `deploy` should do the same (`queue: max` is valid on GitHub; this repo
 `permissions: {}` at the top of the caller and, on the `release` job, `contents: write` and
 `pull-requests: read`. The `deploy` job the caller adds needs `id-token: write` for PyPI. The
 complete caller (release plus `deploy` with the `pypi` environment, `concurrency` and the pinned
-publish action) is in the [README](https://github.com/Kings-Platform/KingsActions#release).
+publish action) is in [Python modules](Python-modules#pypi-the-caller-owns-deploy).

@@ -1,8 +1,7 @@
 # Dev releases
 
 A dev release is a build of a branch that is published to be tried, without being a release: no
-release type, no PR title rule, no major tag. Source of truth:
-[README](https://github.com/Kings-Platform/KingsActions#pre-release-versions).
+release type, no PR title rule, no major tag.
 
 #### Index
 
@@ -10,6 +9,7 @@ release type, no PR title rule, no major tag. Source of truth:
 - [The next version and `bump`](#the-next-version-and-bump)
 - [Where each form is used](#where-each-form-is-used)
 - [Flows](#flows)
+- [Skipping CI](#skipping-ci)
 - [Dev releases never reach PyPI](#dev-releases-never-reach-pypi)
 - [hatch-vcs: ignore pre-release tags](#hatch-vcs-ignore-pre-release-tags)
 
