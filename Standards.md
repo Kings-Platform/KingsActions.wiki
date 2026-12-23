@@ -66,7 +66,7 @@ rules:
 - Third-party first-party actions use their latest major (today `actions/checkout@v7`,
   `actions/setup-python@v7`).
 - Tools installed in a step are pinned too: `isort==9.0.2`, `graphifyy==0.9.105`, zizmor `1.33.1`,
-  gitleaks `8.30.1` (with the SHA-256 of its tarballs), the actionlint installer by commit SHA.
+  uv `0.14.0`, gitleaks `8.30.1` (with the SHA-256 of its tarballs), the actionlint installer by commit SHA.
 - A finding that cannot be fixed gets an inline `# zizmor: ignore[<rule>]` with the reason on the
   line above (for example `artipacked` on a checkout that must keep credentials to push).
 

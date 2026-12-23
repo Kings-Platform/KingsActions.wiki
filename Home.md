@@ -126,6 +126,7 @@ steps:
 | [pr-title-recheck](Action-pr-title-recheck) | Workflow-side logic of the title recheck |
 | [pr-title-check](Action-pr-title-check) | Reads the release type from a PR title or squash commit subject; fails a merge that carries none |
 | [Python actions](Actions-python) | `python-check`, `python-unit-test`, `python-package-build` |
+| [python-lock](Action-python-lock) | Limits the job's `pip install` to the versions in the project's `uv.lock` |
 | [releases-file](Action-releases-file) | Keeps a `RELEASES.md` table with the current release of each component |
 | [Script checks](Actions-scripts) | `shell-lint`, `text-guard`, `shell-unit-test` (alias `bats-run`), `node-unit-test` (alias `node-test`) |
 | [snapshot-commit](Actions-ui-snapshot#snapshot-commit) | Commits only the baselines folder as the bot |
