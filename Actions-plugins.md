@@ -29,17 +29,7 @@ Then it runs [agnix](https://github.com/agent-sh/agnix) on the same plugins, whi
 not exist and an unknown field in the frontmatter. Its errors fail the run and
 its warnings only show. Its version and hashes are in the action's `requirements.txt`.
 
-Two cases need an `.agnix.toml` in the root of the repo:
-
-- A Claude Code tool newer than the pinned agnix is reported as unknown: turn the rule off until the version goes up
-- A plugin at the root of the repo has the whole repo checked, test files included: leave them out with `exclude`, which replaces agnix's default list
-
-```toml
-exclude = ["node_modules/**", "tests/fixtures/**"]
-
-[rules]
-disabled_rules = ["CC-AG-009"]
-```
+When a repo needs an `.agnix.toml`: [plugin-lint](https://kings-platform.github.io/KingsActions/actions/plugin-lint.html) on the site.
 
 ## plugin-version-set
 
