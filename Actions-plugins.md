@@ -25,6 +25,10 @@ Checks skill and agent frontmatter (valid YAML, name matches the file, descripti
 relative Markdown links, `${CLAUDE_PLUGIN_ROOT}` paths and, with `private-names`, names that must not
 appear (reported by file and line only).
 
+Then it runs [agnix](https://github.com/agent-sh/agnix) on the same plugins, which also catches a tool that does
+not exist and an unknown field in the frontmatter. Its errors fail the run and its warnings only show. To turn
+a rule off, add an `.agnix.toml` to the root of the repo. Its version and hashes are in the action's `requirements.txt`.
+
 ## plugin-version-set
 
 Writes `version` into a plugin's `.claude-plugin/plugin.json`, keeping key order, indent and the
