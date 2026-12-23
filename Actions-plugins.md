@@ -21,7 +21,7 @@ the Claude Code CLI on `PATH`; no credential. `strict` (default `true`) fails on
 
 ## plugin-lint
 
-Checks skill and agent frontmatter (name matches the file, description, agent tools and model),
+Checks skill and agent frontmatter (valid YAML, name matches the file, description, agent tools and model),
 relative Markdown links, `${CLAUDE_PLUGIN_ROOT}` paths and, with `private-names`, names that must not
 appear (reported by file and line only).
 
