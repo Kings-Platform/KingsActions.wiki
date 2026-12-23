@@ -32,10 +32,10 @@ its warnings only show. Its version and hashes are in the action's `requirements
 Two cases need an `.agnix.toml` in the root of the repo:
 
 - A Claude Code tool newer than the pinned agnix is reported as unknown: turn the rule off until the version goes up
-- A plugin at the root of the repo has the whole repo checked, test files included: leave them out with `exclude`
+- A plugin at the root of the repo has the whole repo checked, test files included: leave them out with `exclude`, which replaces agnix's default list
 
 ```toml
-exclude = ["tests/fixtures/**"]
+exclude = ["node_modules/**", "tests/fixtures/**"]
 
 [rules]
 disabled_rules = ["CC-AG-009"]
