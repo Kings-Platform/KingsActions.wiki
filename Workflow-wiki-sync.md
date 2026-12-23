@@ -23,7 +23,7 @@ merges that branch into the wiki default branch (`Merge wiki for #N`), pushes it
 
 | Name | Required | Description |
 |---|---|---|
-| `actions-bot-private-key` | Yes | Kings Actions Bot private key; the bot pushes to the wiki |
+| `actions-bot-private-key` | No | Kings Actions Bot private key; the bot pushes to the wiki. Empty = the default token |
 
 ## Caller permissions
 

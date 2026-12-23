@@ -1,8 +1,7 @@
 # Docs repositories
 
 A repo that is only Markdown (no code, no deploy) is checked by one reusable workflow,
-[docs-ci](Workflow-docs-ci). It makes no network call, so it cannot flake on an outside site. Source of
-truth: [README](https://github.com/Kings-Platform/KingsActions#docs-repositories).
+[docs-ci](Workflow-docs-ci). It makes no network call, so it cannot flake on an outside site.
 
 | Part | Tool | What it checks |
 |---|---|---|
@@ -14,9 +13,10 @@ Both jobs get their settings from [docs-ci-config](Action-docs-ci-config).
 ## Markdownlint config
 
 When the repo has its own config (`.markdownlint-cli2.*` or `.markdownlint.*`) it is the only one
-used. Otherwise the default applies: the stock rules, with prose wrapped at 120 columns (`MD013`,
-tables and code excluded), compact table separators `| --- |` (`MD060`), inline HTML allowed (`MD033`)
-and `MD024` (duplicate headings) only for sibling headings.
+used. Otherwise the [light default](https://github.com/Kings-Platform/KingsActions/blob/main/actions/docs-ci-config/markdownlint.jsonc)
+applies: every rule on except `MD013` (line length), `MD033` (inline HTML), `MD041` (first line a heading) and
+`MD060` (table column alignment), with `MD024` (duplicate headings) only for sibling headings. Heading levels,
+list style, fenced code language (`MD040`), trailing spaces and table shape stay enforced.
 
 ## Caller
 

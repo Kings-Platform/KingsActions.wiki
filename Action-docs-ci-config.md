@@ -49,8 +49,7 @@ None.
 - A caller config is any of `.markdownlint-cli2.{jsonc,yaml,cjs,mjs}` or
   `.markdownlint.{jsonc,json,yaml,yml,cjs,mjs}` in the workspace root. When one exists the `config`
   output is empty and markdownlint-cli2 finds it by itself, so the default is not merged in.
-- The default is the stock rule set with prose limits: `MD013` wraps prose at 120 columns (tables and
-  code excluded), `MD060` asks for compact separators `| --- |`, `MD033` allows inline HTML (badges,
-  author blocks) and `MD024` (duplicate headings) only looks at siblings.
+- The default has every rule on except `MD013` (line length), `MD033` (inline HTML), `MD041` (first line a
+  heading) and `MD060` (table column alignment); `MD024` (duplicate headings) only looks at siblings.
 - `exclude` globs become `--exclude-path` regexes for lychee (`**` crosses folders, `*` and `?` stay in
   one) and `!glob` entries for markdownlint.

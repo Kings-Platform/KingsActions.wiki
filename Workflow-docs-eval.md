@@ -29,6 +29,9 @@ OAuth token). The work is done by the [docs-eval](Action-docs-eval) action. Over
 | `claude-code-oauth-token` | Claude Code OAuth token (this or `anthropic-api-key`) |
 | `anthropic-api-key` | Anthropic API key |
 
+Pass one, or both and choose with the variable `CLAUDE_BILLING`:
+[Plan or API credit](Workflow-plugin-eval#plan-or-api-credit).
+
 ## Caller permissions
 
 `contents: read`.
@@ -69,6 +72,9 @@ jobs:
 - With `changed-only`, a case runs when one of its sources or its own case file changed in the PR;
   outside a pull request every case runs.
 - A case passes when at least `min-pass` of its `runs` pass; a run passes only when every expected
-  point is stated (the judge's points, not just its verdict).
+  point is stated (the judge's points, not just its verdict). A paraphrase passes, a contradiction fails.
 - The ceiling is checked before each call; cases left out are reported `not-run`.
 - Results go to the job summary (one row per case, with cost) and to the `docs-eval-report` artifact.
+
+> [!WARNING]
+> Every run spends credit. Keep the trigger narrow (a PR touching the docs or the cases) and prefer `haiku`.

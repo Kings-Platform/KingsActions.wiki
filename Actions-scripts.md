@@ -2,7 +2,7 @@
 
 The actions behind [scripts-ci](Workflow-scripts-ci), each usable on its own. Inputs are listed in
 each `action.yml`; the common ones are in the
-[README table](https://github.com/Kings-Platform/KingsActions#script-repositories).
+[scripts-ci table](Workflow-scripts-ci#inputs).
 
 #### Index
 

@@ -27,7 +27,7 @@ use the action directly to pass a custom `github-token`.
 | `section` | No | `Evidence` | Heading of the PR description section that holds the links |
 | `status-property` | No | `Status` | Status property of the evidence page (`status` or `select` type) |
 | `approved-status` | No | `Approved` | Value that counts as approved |
-| `pr-property` | No | `''` | Optional property that must reference the PR URL. Missing or unreadable = not approved |
+| `pr-property` | No | `''` | Optional property that must reference the PR URL (`url`, `rich_text` or `title`; the PR number is matched exactly). Missing or unreadable = not approved |
 | `skip-label` | No | `no-evidence` | PR label that skips the check (reported as success) |
 | `require-evidence` | No | `'false'` | `'true'` fails a PR with no evidence link in the section |
 | `base` | No | `''` | Sweep only open PRs targeting this branch (empty = all) |
@@ -35,7 +35,7 @@ use the action directly to pass a custom `github-token`.
 | `rerun-workflow` | No | `''` | File name of the caller workflow the sweep re-runs (e.g. `pr.yml`), or a comma or newline separated list when branches use different layouts (`pr.yml, pre-merge.yml`); a file that does not exist is skipped when there is more than one. Empty = the running workflow, from `GITHUB_WORKFLOW_REF` |
 | `rerun-job` | No | `''` | Name of the evidence job in the caller workflow (e.g. `Evidence`). Set: the sweep judges that job's conclusion, not the run's, and re-runs only that job and its dependents. Matched by ` / ` segments, ignoring case, so `Evidence` finds `Evidence`, `Evidence / evidence`, `pipeline / Evidence / evidence`. Empty = judge and re-run the whole run |
 | `pr-number` | No | `''` | Sweep only this PR on any event (used by the edited helper after a description edit) |
-| `wait-seconds` | No | `'0'` | How long the sweep waits for an unfinished run of the PR before skipping it |
+| `wait-seconds` | No | `'1200'` | How long the sweep waits for unfinished runs, shared by the whole sweep, before skipping them with a warning. `0` = do not wait |
 | `notion-sync` | No | `'false'` | `'true'` adds the second step that writes the PR on each evidence page |
 | `notion-sync-token` | No | `''` | Notion token with **write** access to the evidence database; required when `notion-sync` is `'true'` |
 | `pr-url-property` | No | `PR` | URL property that receives the PR link |
@@ -62,7 +62,8 @@ Sweep details, per PR:
 | PR from a fork | `skipped (fork)` |
 | Draft PR | `skipped (draft)` |
 | No `pull_request` run for the head commit | `skipped (no run)`, with a warning |
-| Run not completed | `skipped (run in progress)` |
+| Run not completed | Waited for, up to `wait-seconds`; still running then: `skipped (run in progress)`, with a warning |
+| PR closed while the sweep waited | `skipped (closed)` |
 | Run conclusion matches the evaluation | `up to date` |
 | Run differs | `re-run` (`POST /actions/runs/{id}/rerun`) |
 | `rerun-job` set, job conclusion matches | `up to date` |
@@ -70,6 +71,12 @@ Sweep details, per PR:
 | `rerun-job` set, job skipped (an earlier job failed) | `skipped (job skipped)` |
 | `rerun-job` set, no job of that name in the run | `skipped (no such job)`, with a warning |
 | Run too old to re-run (403/422) | `skipped (cannot be re-run)`, with a warning |
+
+**Waiting for a run.** A re-run needs the run to be complete, so the sweep (one PR with `pr-number`
+included) first judges every PR whose runs are finished, then polls the others together every 15 s, up to
+`wait-seconds` in all. Each poll reads the PR again: a push brings new runs to judge, a closed PR is
+dropped. This is how an approval that arrives while the PR's run is still in `Tests` reaches an `Evidence`
+job that already failed.
 
 The sweep never fails because a PR is not approved; only on errors (one PR's error does not hide
 the others, the job fails at the end). The result is a table in the job summary. This is how an
@@ -87,7 +94,9 @@ approval made in Notion reaches the PR: a schedule, or a webhook calling `workfl
 | Notion or GitHub unreachable, bad token | **Fails as an error**, never as "not approved" |
 
 A linked page that is not an evidence (404/403 for the integration, or outside `data-source-id`) is
-ignored with a `::warning` and listed in the summary as "ignored (not an evidence)".
+ignored with a `::warning` and listed in the summary, by id only, as "ignored (not an evidence)": a task card
+or a tracker page, for example. Prefer keeping those links in their own section. Evidence rows show the page's
+unique ID when it has one (`EVD-7 — <title>`).
 
 ## Optional step: notion-sync
 

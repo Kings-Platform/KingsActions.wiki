@@ -70,9 +70,11 @@ unchanged). Then:
 
 1. [app-build](Action-app-build) runs with `mode: standalone` and [inno-setup](Action-inno-setup)
    packages the folder (publisher = `__company__`, `app-id` = the workflow input);
-2. the installer is renamed `<app-name> <version>.exe` and zipped with [to-zip](Action-to-zip);
-3. this action writes `latest.json` (`stable` in `app-distribution`, `dev` in `app-dev-release`);
-4. [release-publish](Action-git#release-publish) uploads the zip and `latest.json` together.
+2. [installer-test](Action-installer-test) tests that installer for real; a failure stops here and nothing is
+   published;
+3. the installer is renamed `<app-name> <version>.exe` and zipped with [to-zip](Action-to-zip);
+4. this action writes `latest.json` (`stable` in `app-distribution`, `dev` in `app-dev-release`);
+5. [release-publish](Action-git#release-publish) uploads the zip and `latest.json` together.
 
 `app-id` and the secret `release-signing-key` are required with `installer`; the first job fails
 before any build otherwise. The dev manifest is an asset of the pre-release only, so

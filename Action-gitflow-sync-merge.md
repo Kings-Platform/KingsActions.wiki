@@ -3,7 +3,7 @@
 `Kings-Platform/KingsActions/actions/gitflow-sync-merge@v2`
 
 Merges, with a merge commit and no human, the PR that carries a source branch back into a target branch (default `main` into `develop`),
-opened by [gitflow-sync-open](Action-gitflow-sync-open). The safety rule: it merges only when the PR carries nothing that is not already on the source.
+opened by [gitflow-sync-open](Action-gitflow-sync-open). The safety rule: it merges only when the PR carries nothing that is not already on the source, so a PR where someone resolved a conflict stays for a person.
 
 All must hold:
 

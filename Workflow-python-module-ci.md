@@ -41,5 +41,7 @@ jobs:
     with:
       os: '["ubuntu-latest", "macos-latest"]'
       ruff: true
-      build-check: true
+      qt: true                          # Qt runtime libs on Linux + QT_QPA_PLATFORM=offscreen
+      artifacts: tests/**/diff_*.png    # uploaded only when the tests fail
+      build-check: true                 # builds the package once, without publishing
 ```

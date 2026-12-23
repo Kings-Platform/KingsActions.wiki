@@ -31,4 +31,4 @@ findings at or above the minimum severity. Wrapped by [workflow-audit](Workflow-
 - The bundled default policy ([Standards → Pinning policy](Standards#pinning-policy)): `actions/*`
   and `Kings-Platform/*` may use a moving tag, everything else must be pinned by commit SHA; the
   `self-repository` rule is disabled.
-- This repo runs it at `min-severity: low` in `validate.yml`.
+- This repo runs it at `min-severity: low` in the [`Verify` job](Maintenance#ci-gates) of `pipeline.yml`.

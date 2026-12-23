@@ -67,4 +67,5 @@ jobs:
           github-token: ${{ steps.app.outputs.token }}
 ```
 
-Pair it with [gitflow-sync-merge](Action-gitflow-sync-merge) in the PR pipeline.
+Pair it with [gitflow-sync-merge](Action-gitflow-sync-merge) in the PR pipeline. The sync branch needs no protection; the App must be a
+bypass actor of the target branch ruleset.

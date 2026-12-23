@@ -50,9 +50,17 @@ and the JSON result to `output-dir`. Fails when no credential is set.
 
 ## plugin-eval-usage
 
-Reports the tokens and the cost of an eval run as a notice, a step summary table and the outputs
-`tokens` and `cost-usd`. Never fails the job. The cost is the CLI's list-price estimate; when the
-result has no token count it reads the transcripts, and otherwise says `Token count not reported`.
+Reports the tokens and the cost of an eval run, read from the eval's `--json` result. It runs even when the eval
+was stopped by the cost ceiling or by a failing score, and never fails the job.
+
+- A notice: `Eval usage: 1,266,967 tokens used (input 1,234,567 · output 2,000 · cache read 30,000 · cache write 400) ≈ US$ 1.23`,
+  with `(stopped: cost_ceiling)` appended to a partial run.
+- A step summary table: score, runs and errors per case, a total row with tokens and cost, the overall score and the duration.
+- Outputs `tokens` and `cost-usd`.
+
+The cost is the CLI's list-price estimate, judge calls included. Tokens are not a documented field of the
+result: the action takes them from the result when present and otherwise from the transcripts written
+during the eval; with neither it says `Token count not reported` instead of estimating.
 
 ## eval-scope
 

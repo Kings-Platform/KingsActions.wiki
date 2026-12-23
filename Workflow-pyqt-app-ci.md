@@ -72,5 +72,6 @@ jobs:
 
 ## Notes
 
-- Concurrency: a newer push to a PR replaces its run; on a branch such as `main` every run finishes.
+- Concurrency: a newer push to a PR replaces its run; on a branch such as `main` a run in progress
+  finishes. GitHub still drops a run that is *pending* behind two newer ones.
 - Not on the [Delivery graph](Delivery-graph): it only checks, it does not release.

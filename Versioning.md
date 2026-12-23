@@ -1,7 +1,6 @@
 # Versioning
 
-How a version is decided, for this repo and for consumers. Source of truth:
-[README](https://github.com/Kings-Platform/KingsActions#versioning). How this repo's own release runs: [Maintenance](Maintenance).
+How a version is decided, for this repo and for consumers. How this repo's own release runs: [Maintenance](Maintenance).
 
 #### Index
 
@@ -13,6 +12,7 @@ How a version is decided, for this repo and for consumers. Source of truth:
 - [Suffix tags](#suffix-tags)
 - [RELEASES.md](#releasesmd)
 - [Where each flow reads the type](#where-each-flow-reads-the-type)
+- [Migrating from v1 to v2](#migrating-from-v1-to-v2)
 
 ## Type by PR title
 
@@ -87,3 +87,22 @@ multi-component repo. It only writes the file; the caller commits it with the ru
 | [publish-release](Workflow-publish-release), [app-distribution](Workflow-app-distribution) | The `pyproject.toml` version compared with the latest release (app flow) |
 | [pr-release](Workflow-pr-release) | The `bump` input |
 | [python-module-dev-release](Workflow-python-module-dev-release), [app-dev-release](Workflow-app-dev-release) | No type: the `bump` input only decides how far the next version is ([Dev releases](Dev-releases)) |
+
+## Migrating from v1 to v2
+
+Breaking changes for consumers that move from `@v1` to `@v2`:
+
+| Change | What to do |
+|---|---|
+| `evidence-check` publishes no check run; the job itself is the gate | Require the **job** (of your own workflow) in the branch protection instead of the `evidence-approved` check |
+| `evidence-check` input `check-name` removed | Delete it from `with:` (a reusable workflow rejects unknown inputs) |
+| `evidence-check` permissions: `checks: write` no longer needed; `actions: write` is | Grant `actions: write`, `pull-requests: read`, `contents: read` |
+| `evidence-check` with no evidence link passes by default (v1 failed) | Pass `require-evidence: 'true'` to keep the old rule |
+| `evidence-check` input `pr-property` now fails when the property is missing or unreadable (v1 approved with a warning) | Use a `url` or `rich_text` property |
+| `evidence-check` fails the job on Notion or GitHub errors (outage, bad token) | Nothing: it used to report "not approved" |
+| Actions `release-label` and the `release:*` labels are gone | Put the type in the PR title |
+| `version-bump` no longer writes `pyproject.toml`; outputs `version` and `reused` (no `changed`) | Read the version from its output |
+| `check-version` fails when `gh release list` fails (it used to assume no release) | Give the job `GH_TOKEN` and `contents: read` |
+| `release-publish`, `publish-release` and `app-distribution` create the tag on the triggering commit (`target`) | Nothing, unless the release was meant to come from the default branch tip |
+| `tag-create` moves a tag with a forced push instead of deleting it first | Nothing |
+| `isort` and `graphifyy` installs are pinned | Nothing |

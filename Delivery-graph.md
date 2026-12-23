@@ -1,12 +1,15 @@
 # Delivery graph standard
 
 Every workflow that delivers on a push to `main` shows the same boxes, in this order:
-`ci` → `release` → `deploy`. Source of truth: [README](https://github.com/Kings-Platform/KingsActions#delivery-graph-standard).
+`ci` → `release` → `deploy`. This is the detail of flows 3 and 4 of
+[the four flows](https://github.com/Kings-Platform/KingsActions/blob/main/.github/workflows/README.md), the standard every
+repository follows.
 
 #### Index
 
 - [The boxes](#the-boxes)
 - [Hardening](#hardening)
+- [Concurrency groups](#concurrency-groups)
 - [Environments](#environments)
 - [Who follows it](#who-follows-it)
 - [PyPI exception](#pypi-exception)
@@ -28,7 +31,8 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
 - A repo with nothing to deploy stops at `ci` → `release`. There is no separate `plan` job and no
   job mixes testing with version, tag, release or publish.
 - A workflow may have **several `deploy` boxes in parallel** (for example a package and a docs site),
-  each with its own `needs: release` and `if:`.
+  each with its own `needs: release` and `if:`. Each box is then named after where it takes the release:
+  `deploy / tag`, `deploy / package`, `deploy / site`.
 
 ## Hardening
 
@@ -37,9 +41,20 @@ Every workflow that delivers on a push to `main` shows the same boxes, in this o
   merge never cancels a release in flight. They also set `queue: max`, so consecutive runs wait in
   order instead of a pending one being replaced. actionlint 1.7.12 rejects the key, so the repo's
   `.github/actionlint.yaml` ignores that one message until a release knows it.
+- Where the group sits differs: see [Concurrency groups](#concurrency-groups).
 - Every `deploy` declares an `environment` with `name` and `url` (the release page or the package
   page): see [Environments](#environments).
 - Writes are made as the [Kings Actions Bot](Kings-Actions-Bot).
+
+## Concurrency groups
+
+| Workflow | Group | Level |
+|---|---|---|
+| `main` (this repo) | `release` | Workflow: covers `ci`, `release`, `deploy / tag` and `deploy / site`; the last two set none |
+| `plugin-release` | `plugin-release-<repo>` on `release`; `plugin-deploy-<repo>-<suffix>` on each `deploy` matrix entry | Job |
+| `python-module-release` | `python-module-release-<repo>` on `release` (it has no `deploy` job) | Job |
+| `python-module-dev-release` | none: a manual run, and the run number keeps each pre-release unique | n/a |
+| `app-dev-release` | none: a manual run, same reason | n/a |
 
 ## Environments
 
@@ -61,12 +76,12 @@ The PyPI trusted publisher holds the environment name: renaming it means changin
 
 | Workflow | Graph |
 |---|---|
-| `main` (this repo) | `ci` (`validate`) → `release` → `deploy` (`major-tag-move`) |
+| `main` (this repo) | `ci` (`pipeline`) → `release` → `deploy / tag` (`major-tag-move`) → `deploy / site` ([site-publish](Action-site-publish)) |
 | [plugin-release](Workflow-plugin-release) | `ci` ([plugin-ci](Workflow-plugin-ci)) → `release` (one bot commit) → `deploy` (matrix: tag and Release of each plugin) |
 | [python-module-release](Workflow-python-module-release) | `ci` ([python-module-ci](Workflow-python-module-ci)) → `release`; the caller adds `deploy` (PyPI) |
 | [python-module-dev-release](Workflow-python-module-dev-release) | `ci` (skippable with `skip-ci`) → `dev-release` (tag, pre-release, package); no PyPI deploy. Manual run, so no `concurrency` group |
-| [site-publish](Workflow-site-publish) | The `deploy` box of a caller, after its `release`: `check` (Pages is on) → `build` ([site-build](Workflow-site-build) on the release tag) → `deploy` (GitHub Pages). Skipped unless `released` is `'true'` |
-| [app-distribution](Workflow-app-distribution) | `validation` → `app-distribution` (one Windows job, only when the version changed: the [pyqt-app-ci](Actions-pyqt#pyqt-app-ci) steps with `ci`, opt-in and unskippable, then build, installer and its test with `installer`, unskippable) → `release-publish`. Partly on the standard: build and release are still separate jobs without the `released` output |
+| [site-publish](Workflow-site-publish) | The `deploy` box of a caller, after its `release`: one job, `site`: check that Pages is on → [site-build](Action-site-build) on the release tag → deploy to GitHub Pages. Skipped unless `released` is `'true'`. A caller that wants its own job name uses the [site-publish action](Action-site-publish) |
+| [app-distribution](Workflow-app-distribution) | `validation` → `app-distribution` (one Windows job, only when the version changed: the [pyqt-app-ci](Actions-pyqt#pyqt-app-ci) steps with `ci`, opt-in and unskippable, then build, installer and its test with `installer`, unskippable) → `release-publish`. Partly on the standard: build and release are still separate jobs; the workflow exposes `released` and `tag` |
 | [app-dev-release](Workflow-app-dev-release), [app-snapshot](Workflow-app-snapshot) | `dev-version` → `ci` (opt-in, skippable with `skip-ci`) → build → `installer-test` (with `installer`, skippable with `skip-installer-test`) → `release-publish`. Same caveat |
 | [publish-release](Workflow-publish-release), [pr-release](Workflow-pr-release) | Not on the standard yet: check and publish in one job, or a release branch |
 

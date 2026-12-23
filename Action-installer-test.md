@@ -4,7 +4,7 @@
 
 Tests the **real** Windows installer built by [inno-setup](Action-inno-setup) before anything is
 published. A green Nuitka build says nothing about whether the app starts: package data missing from
-the `.exe` or a wrong version in the installer both pass the build. Needs a Windows runner with an
+the `.exe`, a DLL that was not bundled or a wrong version in the installer all pass the build. Needs a Windows runner with an
 interactive desktop (GitHub-hosted ones have it). [app-distribution](Workflow-app-distribution) and
 [app-dev-release](Workflow-app-dev-release) run it between the build and the release;
 [installer-check](Workflow-installer-check) runs it on a pull request.
@@ -22,7 +22,7 @@ The first step that fails ends the run, the rest are marked skipped, the job nam
 | `uninstall` | Silent uninstall. Folder and uninstall entry gone, shortcut gone, and the user data outside the install folder untouched (a marker file and everything that was there) |
 
 Timeouts: `step-timeout` for an install or uninstall, `update-timeout` for the update, `alive-seconds`
-for the start.
+for the start. Processes are stopped and the app uninstalled at the end, whatever happened.
 
 ## Telling an error dialog from the app
 
@@ -34,9 +34,12 @@ nothing. Every visible window of the app is classified; a `WerFault.exe` window 
 | Title matches `window-title` | Main window |
 | Title matches `allow-dialog` | Expected, ignored |
 | Native dialog (class `#32770`) | Error, with its text |
-| Title or dialog text matches the error list (`error`, `fatal`, `exception`, `traceback`, `failed`, `cannot`, `unable`, `crash`, `stopped working`, `not responding`, `missing`, `not found`, `could not`) | Error |
-| Dialog-like window (owned, modal frame or no minimise and maximise box) | Error: an unexpected dialog |
+| Title or dialog text matches the error list (`error`, `fatal`, `exception`, `traceback`, `failed`, `cannot`, `unable`, `crash`, `stopped working`, `not responding`, `missing`, `not found`, `could not`; `error-title` replaces the list) | Error |
+| Dialog-like window (owned, modal frame or no minimise and maximise box), such as a `QMessageBox` titled with the app name | Error: an unexpected dialog |
 | Any other window with a title | Main window |
+
+The test needs at least one main window and no error window. An app with a first-run dialog or an unusual
+title sets `allow-dialog` or `window-title`.
 
 ## Inputs
 
@@ -73,3 +76,43 @@ seen, the app's stdout and stderr, screenshots and `installer-test.json`.
     app-id: A1B2C3D4-0000-4000-8000-000000000000
     previous-setup: ${{ steps.previous.outputs.setup-path }}
 ```
+
+## In the app workflows
+
+With `installer: true`, both release workflows test the very file they publish:
+
+```text
+validation  -> app-distribution (ci, build, installer, test) -> release-publish   (app-distribution)
+dev-version -> ci -> build -> installer-test -> release-publish                   (app-dev-release)
+```
+
+[app-distribution](Workflow-app-distribution) runs the action as a step of its single Windows job, before the
+file is uploaded; an official release has no way to skip it. [app-dev-release](Workflow-app-dev-release) runs it
+as a job on the `exe` artifact, and `skip-installer-test` publishes without it, with a warning in the notes.
+`skip-ci` does not skip this test: the two are independent.
+
+The defaults need nothing from the app. The `installer-test-*` inputs tune it:
+
+```yaml
+# <consumer>/.github/workflows/release.yml: the defaults need nothing more
+jobs:
+  release:
+    uses: Kings-Platform/KingsActions/.github/workflows/app-distribution.yml@v2
+    with:
+      installer: true
+      app-id: A1B2C3D4-0000-4000-8000-000000000000
+      # Only when the defaults do not fit the app:
+      installer-test-window-title: '^My App'
+      installer-test-seconds: 20
+      installer-test-app-log: '%APPDATA%\My App\app.log'
+```
+
+**The previous version.** [installer-previous](Action-installer-previous) finds it. `app-distribution` looks at
+official releases only; `app-dev-release` also at pre-releases, since a tester updates from whatever was
+published last. With none, the update test is skipped with a notice; `installer-test-update: false` turns it
+off. The previous version must differ from the new one, or the update cannot be proven.
+
+**What publishes.** `release-publish` of `app-dev-release` runs when the build passed and there is no
+installer, the test was skipped on purpose or it passed. A failed, cancelled or skipped-by-accident test never
+publishes: the jobs after a skipped `ci` test their ancestors with `!cancelled()`, because GitHub's implicit
+`success()` would skip them.

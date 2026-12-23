@@ -2,9 +2,8 @@
 
 Two reusable workflows compare the images a UI test run renders against the baselines committed in
 the repo, and move the review of a changed image to the PR. They know nothing about the toolkit or
-the language: the caller passes the commands, and the test run reports through a JSON file. Source
-of truth for the inputs: the pages of the two workflows and the
-[README](https://github.com/Kings-Platform/KingsActions#ui-snapshot-tests).
+the language: the caller passes the commands, and the test run reports through a JSON file. The
+inputs are on the pages of the two workflows.
 
 | Workflow | Runs | Role |
 |---|---|---|
@@ -85,7 +84,7 @@ second run guards against flaky output: a baseline is only kept when a repeat ru
 matches it. The bot comment shows the generated images so they can still be reviewed.
 
 Every run writes the job summary (a table of the statuses and the ids) and uploads the report and
-the images of anything not `same` as the artifact `ui-snapshot` (7 days).
+the images of anything not `same` as the artifact `ui-snapshot` (7 days; a re-run of the job replaces it).
 
 ## The sticky comment
 
@@ -154,8 +153,8 @@ was not allowed.
 
 ## Setting it up in a repo
 
-A consumer adds two thin workflows (full examples in the
-[README](https://github.com/Kings-Platform/KingsActions#callers)): one on `pull_request` that calls
+A consumer adds two thin workflows (full examples in
+[ui-snapshot](Workflow-ui-snapshot#usage) and [ui-snapshot-accept](Workflow-ui-snapshot-accept#usage)): one on `pull_request` that calls
 `ui-snapshot`, and one that calls `ui-snapshot-accept` on `issue_comment` (`edited`) and on
 `pull_request` (`labeled`), with an `if:` so that it only starts for a PR comment or a `snapshots:`
 label. Both grant `contents: write`, `pull-requests: write` and `issues: write`, pass the commands,
