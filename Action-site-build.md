@@ -9,6 +9,12 @@ Steps, in order: Python, Qt libraries (`qt`), [wiki-wait](Action-wiki-wait) (`wi
 [wiki-checkout](Action-wiki-checkout) (`wiki`), install and build command, a check that `site-dir` has
 files and no HTML page is empty, the normal artifact (`upload`) and the Pages artifact (`pages-artifact`).
 
+When `pip install` finds the package but not the version (`Could not find a version that satisfies the
+requirement ... (from versions: ...)`: one published minutes ago can be missing from the index PyPI still
+serves), it tries again after 30, 60, 90 and 120 s. These waits add up to less than the 600 s PyPI's CDN may
+keep the old index. Any other pip failure fails at once, `from versions: none` included (a typo, an
+unreachable index or a brand-new package).
+
 ## Inputs
 
 | Name | Required | Default | Description |

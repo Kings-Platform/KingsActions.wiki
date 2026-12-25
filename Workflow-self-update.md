@@ -3,7 +3,9 @@
 `Kings-Platform/KingsActions/.github/workflows/self-update.yml@v2`
 
 Last job of a PR pipeline: merges a PR of the Kings Agent that only touches `.github/` and asks for no
-release, once the required check passed in the same run. Any other PR is left alone, silently. The merge
+release, once the required check passed in the same run. Any other PR is left alone, silently. The other
+Actions runs of the commit and the other jobs of its run must pass too, required or not: a red one, or one still
+unfinished after 5 minutes, leaves the PR open with a warning. The merge
 is made by the [Kings Actions Bot](Kings-Actions-Bot), through the
 [ci-self-update](Action-ci-self-update) action, which has the full rules.
 
